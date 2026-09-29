@@ -1,0 +1,3 @@
+trivial:
+  - zabbix_agent - Remove the unused ``zabbix_agent``, ``zabbix_agent_conf`` and ``zabbix_agent2_conf`` platform variables
+    (https://github.com/ansible-collections/community.zabbix/pull/1820).
