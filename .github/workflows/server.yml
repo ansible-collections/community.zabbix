@@ -6,7 +6,7 @@ on:
     paths:
       - "roles/zabbix_server/**"
       - "molecule/zabbix_server/**"
-      - "molecule/default/create.docker.yml"
+      - "molecule/default/*"
       - "molecule/requirements.txt"
       - ".github/workflows/server.yml"
       - "roles/zabbix_repo/**"
@@ -14,7 +14,7 @@ on:
     paths:
       - "roles/zabbix_server/**"
       - "molecule/zabbix_server/**"
-      - "molecule/default/create.docker.yml"
+      - "molecule/default/*"
       - "molecule/requirements.txt"
       - ".github/workflows/server.yml"
       - "roles/zabbix_repo/**"

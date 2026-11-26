@@ -185,6 +185,7 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ zabbix_server_allowunsupporteddbversions | ternary('', '# ') }}AllowUnsupportedDBVersions={{ zabbix_server_allowunsupporteddbversions | ternary('1', '0') }}
 
+{% if zabbix_server_version is version('8.0', '<') or not zabbix_server_historyproviders %}
 ### Option: HistoryStorageURL{% if zabbix_server_version is version('8.0', '>=') %} - Deprecated, use HistoryProvider url option{% endif +%}
 #	History storage HTTP[S] URL.
 #
@@ -213,6 +214,7 @@ DBHost={{ zabbix_server_dbhost }}
 # HistoryStorageDateIndex=0
 
 {{ zabbix_server_historystoragedateindex | ternary('', '# ') }}HistoryStorageDateIndex={{ zabbix_server_historystoragedateindex | ternary('1', '0') }}
+{% endif %}
 
 {% if zabbix_server_version is version('8.0', '>=') %}
 ### Option: HistoryProvider
@@ -242,6 +244,36 @@ DBHost={{ zabbix_server_dbhost }}
 # Default:
 # HistoryProvider=
 
+{% set option_types = {
+  'date_index': 'integer',
+  'db': 'string',
+  'password': 'string',
+  'precache': 'integer',
+  'ssl_ca_location': 'string',
+  'ssl_cert_file': 'string',
+  'ssl_cert_location': 'string',
+  'ssl_key_file': 'string',
+  'ssl_key_location': 'string',
+  'ssl_key_password': 'string',
+  'ssl_verify_host': 'integer',
+  'ssl_verify_peer': 'integer',
+  'url': 'string',
+  'username': 'string',
+  'value_types': 'list'
+} %}
+{% for provider in zabbix_server_historyproviders %}
+{% set options = [] %}
+{% for name, kind in option_types.items() if provider[name] is defined and provider[name] is not none %}
+{% set value = provider[name] %}
+{% if kind == 'integer' %}
+{% set _ = options.append(name ~ '=' ~ (value | int)) %}
+{% else %}
+{% set _ = options.append(name ~ '="' ~ (value | join(',') if kind == 'list' else value) ~ '"') %}
+{% endif %}
+{% endfor %}
+HistoryProvider={{ provider.provider }}{{ ';' ~ (options | join(',')) if options else '' }}
+{% endfor %}
+
 ### Option: TelemetryProvider
 #	Configuration of telemetry data source using format <provider>[;<options>] where:
 #		<provider> - one of supported telemetry data sources - clickhouse.
@@ -259,6 +291,34 @@ DBHost={{ zabbix_server_dbhost }}
 # Mandatory: no
 # Default:
 # TelemetryProvider=
+
+{% set option_types = {
+  'db': 'string',
+  'password': 'string',
+  'source_ip': 'string',
+  'ssl_ca_location': 'string',
+  'ssl_cert_file': 'string',
+  'ssl_cert_location': 'string',
+  'ssl_key_file': 'string',
+  'ssl_key_location': 'string',
+  'ssl_key_password': 'string',
+  'ssl_verify_host': 'integer',
+  'ssl_verify_peer': 'integer',
+  'url': 'string',
+  'username': 'string',
+  'vault_path': 'string'
+} %}
+{% for provider in zabbix_server_telemetryprovider %}
+{% set options = [] %}
+{% for name, kind in option_types.items() if provider[name] is defined and provider[name] is not none %}
+{% if kind == 'integer' %}
+{% set _ = options.append(name ~ '=' ~ (provider[name] | int)) %}
+{% else %}
+{% set _ = options.append(name ~ '="' ~ provider[name] ~ '"') %}
+{% endif %}
+{% endfor %}
+TelemetryProvider={{ provider.provider }}{{ ';' ~ (options | join(',')) if options else '' }}
+{% endfor %}
 {% endif %}
 
 ### Option: ExportDir
@@ -357,6 +417,8 @@ DBHost={{ zabbix_server_dbhost }}
 # Range: 0-1000
 # Default:
 # StartTelemetryQueryPollers=1
+
+StartTelemetryQueryPollers={{ zabbix_server_starttelemetryquerypollers }}
 {% endif %}
 
 {% if zabbix_server_version is version('7.0', '>=') %}
