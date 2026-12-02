@@ -189,25 +189,21 @@ Values containing double quotes or backslashes must already use Zabbix provider 
 
 Zabbix 8.0 and later can query telemetry stored in a ClickHouse database. The role imports missing ClickHouse history and telemetry tables using the installed `zabbix-sql-scripts` package when `zabbix_server_database_telemetry_sqlload` is `true`. History imports cover only the provider's configured `value_types` (all six types if omitted); telemetry imports cover traces, logs and all four metric types. Existing tables and data are preserved, including when only part of the schema is missing. Existing schemas are not upgraded.
 
-ClickHouse, its databases and its users must already exist. The role uses each provider's connection credentials, which need permission to inspect tables and create missing schemas. For Vault-backed connections, provision the schema separately and set `zabbix_server_database_telemetry_sqlload: false`. A global data source configured only through the Zabbix API is not initialized by the role; supply an explicit provider dictionary to initialize it. HTTPS schema loading verifies both the certificate and hostname unless both `ssl_verify_peer` and `ssl_verify_host` are disabled. MySQL or PostgreSQL is still required for the Zabbix database.
+ClickHouse, its databases and its users must already exist. The role uses each provider's connection credentials, which need permission to inspect tables and create missing schemas. For Vault-backed connections, provision the schema separately and set `zabbix_server_database_telemetry_sqlload: false`. A global data source configured only through the Zabbix API is not initialized by the role; supply an explicit provider dictionary to initialize it. HTTPS schema loading verifies both the certificate and hostname unless both `ssl_verify_peer` and `ssl_verify_host` are set to `false`. MySQL or PostgreSQL is still required for the Zabbix database.
 
-Provide the ClickHouse endpoint as a full `url`, for example `https://clickhouse.example.com:8443` or `http://clickhouse.example.com:8123`. Schema initialization requires an explicit port so table checks and the official import scripts use the same endpoint. The URL is passed through unchanged, including paths and query strings. Provider values override the schema-initialization defaults below, and null provider options use those defaults.
+Provide the ClickHouse endpoint as a full `url`, for example `https://clickhouse.example.com:8443` or `http://clickhouse.example.com:8123`. Include an explicit port so table checks and the official import scripts use the same endpoint. The URL is passed through unchanged, including paths and query strings. Schema initialization uses the provider's `url` and `db`, so both are required when `zabbix_server_database_telemetry_sqlload` is `true`.
 
 Table checks and the official packaged schema scripts use the same temporary curl configuration, so credentials, TLS options and source-IP settings apply consistently to both. The scripts require Bash and curl. Temporary credential files are private and removed after each provider is initialized.
 
-Set credentials and TLS files in the provider dictionary. Source IP, CA location and client certificate/key directories inherit the existing server settings when omitted. These role defaults control schema initialization; the configuration template renders the provider dictionary directly.
+Set credentials and TLS files in the provider dictionary. Source IP, CA location and client certificate/key directories inherit the existing server settings when omitted.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `zabbix_server_clickhouse_dependencies` | `['bash', 'curl']`; Red Hat uses `/usr/bin/curl` instead of a package name | Import-script prerequisites. The Red Hat file dependency accepts either curl or curl-minimal without switching an existing installation. |
-| `zabbix_server_clickhouse_url` | `http://localhost:8123` | Full HTTP(S) endpoint URL, including the port. |
-| `zabbix_server_clickhouse_db` | `zabbix` | Existing database to initialize. |
-| `zabbix_server_clickhouse_ssl_verify_peer` | `true` | Verify the server certificate. |
-| `zabbix_server_clickhouse_ssl_verify_host` | `true` | Verify the server hostname. Both verification options must be disabled to turn off verification. |
 
 Use a ClickHouse version that meets the [Zabbix requirements for a telemetry data source](https://www.zabbix.com/documentation/8.0/en/manual/installation/requirements).
 
-* `zabbix_server_telemetryprovider`: List containing zero or one provider dictionary configuring `TelemetryProvider`. Default: `[]`, which leaves Zabbix using the global data source configured in **Administration > Data source**. Multiple telemetry providers are rejected. Set `provider: clickhouse` and define `url`, connection, TLS or Vault options using their names in the [server documentation](https://www.zabbix.com/documentation/8.0/en/manual/concepts/server/server_params#telemetryprovider). YAML booleans are rendered as `1` or `0`, and string values are quoted and rendered directly.
+* `zabbix_server_telemetryprovider`: List containing zero or one provider dictionary configuring `TelemetryProvider`. Default: `[]`, which leaves Zabbix using the global data source configured in **Administration > Data source**. Set `provider: clickhouse` and define `url`, connection, TLS or Vault options using their names in the [server documentation](https://www.zabbix.com/documentation/8.0/en/manual/concepts/server/server_params#telemetryprovider). YAML booleans are rendered as `1` or `0`, and string values are quoted and rendered directly.
 * `zabbix_server_starttelemetryquerypollers`: Number of telemetry query pollers. Default: `1`. Set to `0` to disable these pollers.
 
 ```yaml

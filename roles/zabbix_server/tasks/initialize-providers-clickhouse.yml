@@ -4,27 +4,15 @@
   tags:
     - database
   vars:
-    # Null provider options use the same defaults as omitted options.
-    _clickhouse_options: "{{ _backend | dict2items | rejectattr('value', 'none') | items2dict }}"
-    _clickhouse_db: "{{ _clickhouse_options.db | default(zabbix_server_clickhouse_db) }}"
-    _clickhouse_url: "{{ _clickhouse_options.url | default(zabbix_server_clickhouse_url) }}"
-    _clickhouse_ca_location: "{{ _clickhouse_options.ssl_ca_location | default(zabbix_server_sslcalocation | default(none)) }}"
+    # Like the server, the CA location falls back to SSLCALocation.
+    _clickhouse_ca_location: "{{ _backend.ssl_ca_location | default(zabbix_server_sslcalocation | default(none), true) }}"
     _clickhouse_schemas: >-
-      {{ (_clickhouse_options.value_types
-          | default(_zabbix_server_clickhouse_history_schemas.keys() | list)
+      {{ (_backend.value_types
+          | default(_zabbix_server_clickhouse_history_schemas.keys() | list, true)
           | unique | map('extract', _zabbix_server_clickhouse_history_schemas) | list)
          if _provider_kind == 'history'
          else _zabbix_server_clickhouse_telemetry_schemas }}
   block:
-    - name: ClickHouse | Validate schema import connection
-      ansible.builtin.assert:
-        that:
-          - _clickhouse_db is match('^[A-Za-z_][A-Za-z0-9_]*$')
-          - _clickhouse_url | urlsplit('scheme') in ['http', 'https']
-          - _clickhouse_url | urlsplit('hostname') is not none
-          - (_clickhouse_url | urlsplit('port') or 0) | int > 0
-        fail_msg: Provide an HTTP(S) URL with an explicit port and an unquoted database identifier for ClickHouse schema initialization.
-
     # The packaged Zabbix schema scripts are Bash programs that invoke curl.
     - name: ClickHouse | Install schema script dependencies
       ansible.builtin.package:
@@ -69,9 +57,9 @@
       ansible.builtin.command:
         argv:
           - curl
-          - "{{ _clickhouse_url }}"
+          - "{{ _backend.url }}"
           - --data-binary
-          - "SELECT name FROM system.tables WHERE database = '{{ _clickhouse_db }}' FORMAT TSV"
+          - "SELECT name FROM system.tables WHERE database = '{{ _backend.db }}' FORMAT TSV"
       environment:
         CURL_HOME: "{{ _zabbix_server_clickhouse_home.path }}"
       register: _zabbix_server_clickhouse_tables
@@ -98,9 +86,9 @@
           - bash
           - "{{ _zabbix_server_database_scripts_dir }}/clickhouse/{{ item.script }}"
           - --server
-          - "{{ _clickhouse_url }}"
+          - "{{ _backend.url }}"
           - --db
-          - "{{ _clickhouse_db }}"
+          - "{{ _backend.db }}"
       environment:
         CURL_HOME: "{{ _zabbix_server_clickhouse_home.path }}"
       loop: "{{ _clickhouse_missing_schemas }}"

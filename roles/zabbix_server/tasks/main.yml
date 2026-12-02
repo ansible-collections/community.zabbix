@@ -23,17 +23,6 @@
   tags:
     - always
 
-- name: Check telemetry provider configuration
-  ansible.builtin.assert:
-    that:
-      - zabbix_server_telemetryprovider | type_debug == 'list'
-      - zabbix_server_telemetryprovider | length <= 1
-      - zabbix_server_telemetryprovider | reject('mapping') | list | length == 0
-    fail_msg: zabbix_server_telemetryprovider must be a list containing zero or one provider dictionary.
-  when: zabbix_server_version is version('8.0', '>=')
-  tags:
-    - always
-
 - name: Install Repository
   ansible.builtin.include_role:
     name: community.zabbix.zabbix_repo
