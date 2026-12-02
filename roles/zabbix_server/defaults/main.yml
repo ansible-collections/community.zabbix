@@ -23,10 +23,6 @@ zabbix_server_database_telemetry_sqlload: true
 zabbix_server_clickhouse_dependencies:
   - bash
   - "{{ (ansible_facts.os_family == 'RedHat') | ternary('/usr/bin/curl', 'curl') }}"
-zabbix_server_clickhouse_url: http://localhost:8123
-zabbix_server_clickhouse_db: zabbix
-zabbix_server_clickhouse_ssl_verify_peer: true
-zabbix_server_clickhouse_ssl_verify_host: true
 zabbix_server_database_timescaledb: false
 zabbix_server_database_timescaledb_force_schema: false
 zabbix_server_privileged_host: localhost
