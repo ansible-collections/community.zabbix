@@ -8,8 +8,8 @@
     _clickhouse_ca_location: "{{ _backend.ssl_ca_location | default(zabbix_server_sslcalocation | default(none), true) }}"
     _clickhouse_schemas: >-
       {{ (_backend.value_types
-          | default(_zabbix_server_clickhouse_history_schemas.keys() | list, true)
-          | unique | map('extract', _zabbix_server_clickhouse_history_schemas) | list)
+          | default(_zabbix_server_clickhouse_history_schemas.keys() | join(','), true)
+          | split(',') | unique | map('extract', _zabbix_server_clickhouse_history_schemas) | list)
          if _provider_kind == 'history'
          else _zabbix_server_clickhouse_telemetry_schemas }}
   block:

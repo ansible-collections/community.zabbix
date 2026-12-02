@@ -41,34 +41,8 @@
 {{ (zabbix_server_historycachesize is defined and zabbix_server_historycachesize is not none) | ternary('', '# ') }}HistoryCacheSize={{ zabbix_server_historycachesize | default('') }}
 {{ (zabbix_server_historyindexcachesize is defined and zabbix_server_historyindexcachesize is not none) | ternary('', '# ') }}HistoryIndexCacheSize={{ zabbix_server_historyindexcachesize | default('') }}
 {% if zabbix_server_version is version('8.0', '>=') %}
-{% set option_types = {
-  'date_index': 'integer',
-  'db': 'string',
-  'password': 'string',
-  'precache': 'integer',
-  'ssl_ca_location': 'string',
-  'ssl_cert_file': 'string',
-  'ssl_cert_location': 'string',
-  'ssl_key_file': 'string',
-  'ssl_key_location': 'string',
-  'ssl_key_password': 'string',
-  'ssl_verify_host': 'integer',
-  'ssl_verify_peer': 'integer',
-  'url': 'string',
-  'username': 'string',
-  'value_types': 'list'
-} %}
 {% for provider in zabbix_server_historyproviders %}
-{% set options = [] %}
-{% for name, kind in option_types.items() if provider[name] is defined and provider[name] is not none %}
-{% set value = provider[name] %}
-{% if kind == 'integer' %}
-{% set _ = options.append(name ~ '=' ~ (value | int)) %}
-{% else %}
-{% set _ = options.append(name ~ '="' ~ (value | join(',') if kind == 'list' else value) ~ '"') %}
-{% endif %}
-{% endfor %}
-HistoryProvider={{ provider.provider }}{{ ';' ~ (options | join(',')) if options else '' }}
+HistoryProvider={{ provider.provider }}{% for name, value in provider | dictsort if name != 'provider' %}{{ loop.first | ternary(';', ',') }}{{ name }}={{ value | to_json(ensure_ascii=false) }}{% endfor +%}
 {% endfor %}
 {% endif %}
 {% if zabbix_server_version is version('8.0', '<') or not zabbix_server_historyproviders %}
@@ -146,32 +120,8 @@ StartTelemetryQueryPollers={{ zabbix_server_starttelemetryquerypollers }}
 {{ (zabbix_server_startvmwarecollectors is defined and zabbix_server_startvmwarecollectors is not none) | ternary('', '# ') }}StartVMwareCollectors={{ zabbix_server_startvmwarecollectors | default('') }}
 {{ (zabbix_server_statsallowedip is defined and zabbix_server_statsallowedip is not none) | ternary('', '# ') }}StatsAllowedIP={{ zabbix_server_statsallowedip | default('') }}
 {% if zabbix_server_version is version('8.0', '>=') %}
-{% set option_types = {
-  'db': 'string',
-  'password': 'string',
-  'source_ip': 'string',
-  'ssl_ca_location': 'string',
-  'ssl_cert_file': 'string',
-  'ssl_cert_location': 'string',
-  'ssl_key_file': 'string',
-  'ssl_key_location': 'string',
-  'ssl_key_password': 'string',
-  'ssl_verify_host': 'integer',
-  'ssl_verify_peer': 'integer',
-  'url': 'string',
-  'username': 'string',
-  'vault_path': 'string'
-} %}
 {% for provider in zabbix_server_telemetryprovider %}
-{% set options = [] %}
-{% for name, kind in option_types.items() if provider[name] is defined and provider[name] is not none %}
-{% if kind == 'integer' %}
-{% set _ = options.append(name ~ '=' ~ (provider[name] | int)) %}
-{% else %}
-{% set _ = options.append(name ~ '="' ~ provider[name] ~ '"') %}
-{% endif %}
-{% endfor %}
-TelemetryProvider={{ provider.provider }}{{ ';' ~ (options | join(',')) if options else '' }}
+TelemetryProvider={{ provider.provider }}{% for name, value in provider | dictsort if name != 'provider' %}{{ loop.first | ternary(';', ',') }}{{ name }}={{ value | to_json(ensure_ascii=false) }}{% endfor +%}
 {% else %}
 # TelemetryProvider=
 {% endfor %}
