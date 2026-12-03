@@ -245,7 +245,7 @@ DBHost={{ zabbix_server_dbhost }}
 # HistoryProvider=
 
 {% for provider in zabbix_server_historyproviders %}
-HistoryProvider={{ provider.provider }}{% for name, value in provider | dictsort if name != 'provider' %}{{ loop.first | ternary(';', ',') }}{{ name }}={{ ((value is boolean) | ternary(value | int, value)) | to_json(ensure_ascii=false) }}{% endfor +%}
+HistoryProvider={{ provider.provider }}{% for name, value in provider | dictsort if name != 'provider' %}{{ loop.first | ternary(';', ',') }}{{ name }}={{ value | to_json(ensure_ascii=false) }}{% endfor +%}
 {% endfor %}
 
 ### Option: TelemetryProvider
@@ -267,7 +267,7 @@ HistoryProvider={{ provider.provider }}{% for name, value in provider | dictsort
 # TelemetryProvider=
 
 {% for provider in zabbix_server_telemetryprovider %}
-TelemetryProvider={{ provider.provider }}{% for name, value in provider | dictsort if name != 'provider' %}{{ loop.first | ternary(';', ',') }}{{ name }}={{ ((value is boolean) | ternary(value | int, value)) | to_json(ensure_ascii=false) }}{% endfor +%}
+TelemetryProvider={{ provider.provider }}{% for name, value in provider | dictsort if name != 'provider' %}{{ loop.first | ternary(';', ',') }}{{ name }}={{ value | to_json(ensure_ascii=false) }}{% endfor +%}
 {% endfor %}
 {% endif %}
 
