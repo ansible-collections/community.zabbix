@@ -1,0 +1,20 @@
+silent
+show-error
+fail
+max-time = 60
+{% set username = _backend.get('username') or '' %}
+{% set password = _backend.get('password') or '' %}
+{% set source_ip = _backend.get('source_ip') or zabbix_server_sourceip | default('') %}
+{% set ca_option = (_zabbix_server_clickhouse_ca.stat.isdir | default(false)) | ternary('capath', 'cacert') %}
+{% set cert_file = _backend.get('ssl_cert_file') or '' %}
+{% set cert_location = _backend.get('ssl_cert_location') or zabbix_server_sslcertlocation %}
+{% set key_file = _backend.get('ssl_key_file') or '' %}
+{% set key_location = _backend.get('ssl_key_location') or zabbix_server_sslkeylocation %}
+{% set key_password = _backend.get('ssl_key_password') or '' %}
+{{ (_backend.get('ssl_verify_peer') == false and _backend.get('ssl_verify_host') == false) | ternary('', '# ') }}insecure
+{{ (username or password) | ternary('', '# ') }}user = {{ (username ~ ':' ~ password) | to_json(ensure_ascii=false) }}
+{{ source_ip | ternary('', '# ') }}interface = {{ source_ip | to_json(ensure_ascii=false) }}
+{{ _clickhouse_ca_location | ternary('', '# ') }}{{ ca_option }} = {{ (_clickhouse_ca_location or '') | to_json(ensure_ascii=false) }}
+{{ cert_file | ternary('', '# ') }}cert = {{ ([cert_location, cert_file] | path_join) | to_json(ensure_ascii=false) }}
+{{ key_file | ternary('', '# ') }}key = {{ ([key_location, key_file] | path_join) | to_json(ensure_ascii=false) }}
+{{ key_password | ternary('', '# ') }}pass = {{ key_password | to_json(ensure_ascii=false) }}
