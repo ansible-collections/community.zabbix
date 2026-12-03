@@ -11,6 +11,10 @@ _zabbix_server_pgsql_dependencies:
   - "{{ zabbix_server_install_database_client | ternary('postgresql-client', '') }}"
   - python3-psycopg2
 
+_zabbix_server_clickhouse_dependencies:
+  - bash
+  - curl
+
 _zabbix_server_fping6location: /usr/bin/fping6
 _zabbix_server_fpinglocation: /usr/bin/fping
 

@@ -17,12 +17,7 @@ zabbix_server_dbname: zabbix-server
 zabbix_server_dbschema: public
 
 zabbix_server_database_sqlload: true
-zabbix_server_database_telemetry_sqlload: true
-# Official ClickHouse schema scripts require Bash and curl. DNF accepts a file requirement
-# so either curl or curl-minimal can satisfy the dependency without replacing the other.
-zabbix_server_clickhouse_dependencies:
-  - bash
-  - "{{ (ansible_facts.os_family == 'RedHat') | ternary('/usr/bin/curl', 'curl') }}"
+zabbix_server_database_providers_sqlload: true
 zabbix_server_database_timescaledb: false
 zabbix_server_database_timescaledb_force_schema: false
 zabbix_server_privileged_host: localhost

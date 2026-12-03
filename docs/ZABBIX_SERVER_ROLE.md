@@ -54,7 +54,7 @@ Please send Pull Requests or suggestions when you want to use this role for othe
 
 This role does not install a database server. A MySQL or PostgreSQL instance must already be installed and running, either on the Zabbix Server host or on a separate host, before you run this role. By default the role then creates the Zabbix database and user and loads the schema (see `zabbix_server_database_creation` and `zabbix_server_database_sqlload`); see [Database](#database) for the supported setups.
 
-If you use ClickHouse for history or telemetry storage, ClickHouse must also be installed and running before you run this role. Its databases and users must already exist. The role imports missing schemas when `zabbix_server_database_telemetry_sqlload` is enabled; see [APM](#apm).
+If you use ClickHouse for history or telemetry storage, ClickHouse must also be installed and running before you run this role. Its databases and users must already exist. The role imports missing schemas when `zabbix_server_database_providers_sqlload` is enabled; see [APM](#apm).
 
 ## Ansible 2.10 and higher
 
@@ -146,7 +146,7 @@ The following is an overview of all available configuration default for this rol
 * `zabbix_server_database_creation`: Default: `True`. When you don't want to create the database including user, you can set it to False.
 * `zabbix_server_install_database_client`: Default: `True`. False does not install database client. Default true
 * `zabbix_server_database_sqlload`:True / False. When you don't want to load the sql files into the database, you can set it to False.
-* `zabbix_server_database_telemetry_sqlload`: True / False. Defaults to `true`. Controls schema loading for configured ClickHouse history and telemetry providers. Set to `false` to manage these schemas separately.
+* `zabbix_server_database_providers_sqlload`: True / False. Defaults to `true`. Controls schema loading for configured ClickHouse history and telemetry providers. Set to `false` to manage these schemas separately.
 * `zabbix_server_database_timescaledb`:False / True. When you want to use timescaledb extension into the database, you can set it to True (this option only works for postgreSQL database).
 * `zabbix_server_database_timescaledb_force_schema`:False / True. When you want to use timescaledb extension into the database, and force the extension to be created in the schema deefined in zabbix_server_database_schemas. If the extension is not already in the zabbix_server_database_schemas it will be dropped (lost of data) and created in the defined one.
 * `zabbix_server_database_schemas`: List of schemas to load, can be overridden for a non-supported/custom setup.
@@ -161,7 +161,7 @@ For Zabbix 8.0 and later, `zabbix_server_historyproviders` accepts a list of dic
 
 When this list is populated, the role omits the legacy `HistoryStorageURL`, `HistoryStorageTypes` and `HistoryStorageDateIndex` settings, which conflict with `HistoryProvider`.
 
-Set `provider` to `clickhouse`, `elasticsearch` or `sql`, and define `value_types` as a comma-separated string. Each value type can belong to only one provider. Connection options use their Zabbix names, including a full `url`. Every key except `provider` is rendered as an option in alphabetical order, exactly as given: write values the way Zabbix expects them (for example `ssl_verify_peer: 0`). Numbers are rendered unquoted, and strings are quoted with `"` and `\` escaped. See the [server configuration reference](https://www.zabbix.com/documentation/8.0/en/manual/concepts/server/server_params#historyprovider).
+Set `provider` to `clickhouse`, `elasticsearch` or `sql`, and define `value_types` as a comma-separated string. Each value type can belong to only one provider. Connection options use their Zabbix names, including a full `url`. Every key except `provider` is rendered as an option in alphabetical order, exactly as given: write values the way Zabbix expects them. Booleans are rendered as `0` or `1`, numbers are rendered unquoted, and strings are quoted with `"` and `\` escaped. See the [server configuration reference](https://www.zabbix.com/documentation/8.0/en/manual/concepts/server/server_params#historyprovider).
 
 ```yaml
 zabbix_server_historyproviders:
@@ -179,23 +179,19 @@ zabbix_server_historyproviders:
 
 ### APM
 
-Zabbix 8.0 and later can query telemetry stored in a ClickHouse database. The role imports missing ClickHouse history and telemetry tables using the installed `zabbix-sql-scripts` package when `zabbix_server_database_telemetry_sqlload` is `true`. History imports cover only the provider's configured `value_types` (all six types if omitted); telemetry imports cover traces, logs and all four metric types. Existing tables and data are preserved, including when only part of the schema is missing. Existing schemas are not upgraded.
+Zabbix 8.0 and later can query telemetry stored in a ClickHouse database. The role imports missing ClickHouse history and telemetry tables using the installed `zabbix-sql-scripts` package when `zabbix_server_database_providers_sqlload` is `true`. History imports cover only the provider's configured `value_types` (all six types if omitted); telemetry imports cover traces, logs and all four metric types. Existing tables and data are preserved, including when only part of the schema is missing. Existing schemas are not upgraded.
 
-ClickHouse, its databases and its users must already exist. The role uses each provider's connection credentials, which need permission to inspect tables and create missing schemas. For Vault-backed connections, provision the schema separately and set `zabbix_server_database_telemetry_sqlload: false`. A global data source configured only through the Zabbix API is not initialized by the role; supply an explicit provider dictionary to initialize it. HTTPS schema loading verifies both the certificate and hostname unless both `ssl_verify_peer` and `ssl_verify_host` are set to `0`. MySQL or PostgreSQL is still required for the Zabbix database.
+ClickHouse, its databases and its users must already exist. The role uses each provider's connection credentials, which need permission to inspect tables and create missing schemas. For Vault-backed connections, provision the schema separately and set `zabbix_server_database_providers_sqlload: false`. A global data source configured only through the Zabbix API is not initialized by the role; supply an explicit provider dictionary to initialize it. HTTPS schema loading verifies both the certificate and hostname unless both `ssl_verify_peer` and `ssl_verify_host` are set to `0`. MySQL or PostgreSQL is still required for the Zabbix database.
 
-Provide the ClickHouse endpoint as a full `url`, for example `https://clickhouse.example.com:8443` or `http://clickhouse.example.com:8123`. Include an explicit port so table checks and the official import scripts use the same endpoint. The URL is passed through unchanged, including paths and query strings. Schema initialization uses the provider's `url` and `db`, so both are required when `zabbix_server_database_telemetry_sqlload` is `true`.
+Provide the ClickHouse endpoint as a full `url`, for example `https://clickhouse.example.com:8443` or `http://clickhouse.example.com:8123`. Include an explicit port so table checks and the official import scripts use the same endpoint. The URL is passed through unchanged, including paths and query strings. Schema initialization uses the provider's `url` and `db`, so both are required when `zabbix_server_database_providers_sqlload` is `true`.
 
 Table checks and the official packaged schema scripts use the same temporary curl configuration, so credentials, TLS options and source-IP settings apply consistently to both. The scripts require Bash and curl. Temporary credential files are private and removed after each provider is initialized.
 
 Set credentials and TLS files in the provider dictionary. Source IP, CA location and client certificate/key directories inherit the existing server settings when omitted.
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `zabbix_server_clickhouse_dependencies` | `['bash', 'curl']`; Red Hat uses `/usr/bin/curl` instead of a package name | Import-script prerequisites. The Red Hat file dependency accepts either curl or curl-minimal without switching an existing installation. |
-
 Use a ClickHouse version that meets the [Zabbix requirements for a telemetry data source](https://www.zabbix.com/documentation/8.0/en/manual/installation/requirements).
 
-* `zabbix_server_telemetryprovider`: List containing zero or one provider dictionary configuring `TelemetryProvider`. Default: `[]`, which leaves Zabbix using the global data source configured in **Administration > Data source**. Set `provider: clickhouse` and define `url`, connection, TLS or Vault options using their names in the [server documentation](https://www.zabbix.com/documentation/8.0/en/manual/concepts/server/server_params#telemetryprovider). Every key except `provider` is rendered as an option in alphabetical order, exactly as given: write values the way Zabbix expects them (for example `ssl_verify_peer: 0`). Numbers are rendered unquoted, and strings are quoted with `"` and `\` escaped.
+* `zabbix_server_telemetryprovider`: List containing zero or one provider dictionary configuring `TelemetryProvider`. Default: `[]`, which leaves Zabbix using the global data source configured in **Administration > Data source**. Set `provider: clickhouse` and define `url`, connection, TLS or Vault options using their names in the [server documentation](https://www.zabbix.com/documentation/8.0/en/manual/concepts/server/server_params#telemetryprovider). Every key except `provider` is rendered as an option in alphabetical order, exactly as given: write values the way Zabbix expects them. Booleans are rendered as `0` or `1`, numbers are rendered unquoted, and strings are quoted with `"` and `\` escaped.
 * `zabbix_server_starttelemetryquerypollers`: Number of telemetry query pollers. Default: `1`. Set to `0` to disable these pollers.
 
 ```yaml

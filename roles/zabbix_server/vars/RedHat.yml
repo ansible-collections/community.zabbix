@@ -11,6 +11,11 @@ _zabbix_server_pgsql_dependencies:
   - "{{ zabbix_server_install_database_client | ternary('postgresql', '') }}"
   - python3-psycopg2
 
+# A file requirement lets either curl or curl-minimal satisfy the dependency.
+_zabbix_server_clickhouse_dependencies:
+  - bash
+  - /usr/bin/curl
+
 _zabbix_server_fping6location: /usr/sbin/fping6
 _zabbix_server_fpinglocation: /usr/sbin/fping
 
