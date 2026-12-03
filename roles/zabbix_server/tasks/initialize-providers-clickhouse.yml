@@ -16,13 +16,13 @@
     # The packaged Zabbix schema scripts are Bash programs that invoke curl.
     - name: ClickHouse | Install schema script dependencies
       ansible.builtin.package:
-        name: "{{ zabbix_server_clickhouse_dependencies }}"
+        name: "{{ _zabbix_server_clickhouse_dependencies }}"
         state: present
       environment:
         http_proxy: "{{ zabbix_http_proxy | default('') }}"
         https_proxy: "{{ zabbix_https_proxy | default('') }}"
-      register: _zabbix_server_clickhouse_dependencies
-      until: _zabbix_server_clickhouse_dependencies is succeeded
+      register: _zabbix_server_dependencies_installed
+      until: _zabbix_server_dependencies_installed is succeeded
       tags:
         - install
         - dependencies

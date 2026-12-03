@@ -57,7 +57,7 @@
 - name: Initialize history and telemetry providers
   when:
     - zabbix_server_version is version('8.0', '>=')
-    - zabbix_server_database_telemetry_sqlload | bool
+    - zabbix_server_database_providers_sqlload | bool
   ansible.builtin.include_tasks: initialize-providers.yml
   tags:
     - database
