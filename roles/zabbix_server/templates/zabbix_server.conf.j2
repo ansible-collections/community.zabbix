@@ -42,7 +42,7 @@
 {{ (zabbix_server_historyindexcachesize is defined and zabbix_server_historyindexcachesize is not none) | ternary('', '# ') }}HistoryIndexCacheSize={{ zabbix_server_historyindexcachesize | default('') }}
 {% if zabbix_server_version is version('8.0', '>=') %}
 {% for provider in zabbix_server_historyproviders %}
-HistoryProvider={{ provider.provider }}{% for name, value in provider | dictsort if name != 'provider' %}{{ loop.first | ternary(';', ',') }}{{ name }}={{ ((value is boolean) | ternary(value | int, value)) | to_json(ensure_ascii=false) }}{% endfor +%}
+HistoryProvider={{ provider.provider }}{% for name, value in provider | dictsort if name != 'provider' %}{{ loop.first | ternary(';', ',') }}{{ name }}={{ value | to_json(ensure_ascii=false) }}{% endfor +%}
 {% else %}
 # HistoryProvider=
 {% endfor %}
@@ -123,7 +123,7 @@ StartTelemetryQueryPollers={{ zabbix_server_starttelemetryquerypollers }}
 {{ (zabbix_server_statsallowedip is defined and zabbix_server_statsallowedip is not none) | ternary('', '# ') }}StatsAllowedIP={{ zabbix_server_statsallowedip | default('') }}
 {% if zabbix_server_version is version('8.0', '>=') %}
 {% for provider in zabbix_server_telemetryprovider %}
-TelemetryProvider={{ provider.provider }}{% for name, value in provider | dictsort if name != 'provider' %}{{ loop.first | ternary(';', ',') }}{{ name }}={{ ((value is boolean) | ternary(value | int, value)) | to_json(ensure_ascii=false) }}{% endfor +%}
+TelemetryProvider={{ provider.provider }}{% for name, value in provider | dictsort if name != 'provider' %}{{ loop.first | ternary(';', ',') }}{{ name }}={{ value | to_json(ensure_ascii=false) }}{% endfor +%}
 {% else %}
 # TelemetryProvider=
 {% endfor %}

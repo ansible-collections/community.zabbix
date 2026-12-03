@@ -161,7 +161,7 @@ For Zabbix 8.0 and later, `zabbix_server_historyproviders` accepts a list of dic
 
 When this list is populated, the role omits the legacy `HistoryStorageURL`, `HistoryStorageTypes` and `HistoryStorageDateIndex` settings, which conflict with `HistoryProvider`.
 
-Set `provider` to `clickhouse`, `elasticsearch` or `sql`, and define `value_types` as a comma-separated string. Each value type can belong to only one provider. Connection options use their Zabbix names, including a full `url`. Every key except `provider` is rendered as an option in alphabetical order, exactly as given: write values the way Zabbix expects them. Booleans are rendered as `0` or `1`, numbers are rendered unquoted, and strings are quoted with `"` and `\` escaped. See the [server configuration reference](https://www.zabbix.com/documentation/8.0/en/manual/concepts/server/server_params#historyprovider).
+Set `provider` to `clickhouse`, `elasticsearch` or `sql`, and define `value_types` as a comma-separated string. Each value type can belong to only one provider. Connection options use their Zabbix names, including a full `url`. Every key except `provider` is rendered as an option in alphabetical order, exactly as given: write values the way Zabbix expects them (for example `ssl_verify_peer: 0`). Numbers are rendered unquoted, and strings are quoted with `"` and `\` escaped. See the [server configuration reference](https://www.zabbix.com/documentation/8.0/en/manual/concepts/server/server_params#historyprovider).
 
 ```yaml
 zabbix_server_historyproviders:
@@ -191,7 +191,7 @@ Set credentials and TLS files in the provider dictionary. Source IP, CA location
 
 Use a ClickHouse version that meets the [Zabbix requirements for a telemetry data source](https://www.zabbix.com/documentation/8.0/en/manual/installation/requirements).
 
-* `zabbix_server_telemetryprovider`: List containing zero or one provider dictionary configuring `TelemetryProvider`. Default: `[]`, which leaves Zabbix using the global data source configured in **Administration > Data source**. Set `provider: clickhouse` and define `url`, connection, TLS or Vault options using their names in the [server documentation](https://www.zabbix.com/documentation/8.0/en/manual/concepts/server/server_params#telemetryprovider). Every key except `provider` is rendered as an option in alphabetical order, exactly as given: write values the way Zabbix expects them. Booleans are rendered as `0` or `1`, numbers are rendered unquoted, and strings are quoted with `"` and `\` escaped.
+* `zabbix_server_telemetryprovider`: List containing zero or one provider dictionary configuring `TelemetryProvider`. Default: `[]`, which leaves Zabbix using the global data source configured in **Administration > Data source**. Set `provider: clickhouse` and define `url`, connection, TLS or Vault options using their names in the [server documentation](https://www.zabbix.com/documentation/8.0/en/manual/concepts/server/server_params#telemetryprovider). Every key except `provider` is rendered as an option in alphabetical order, exactly as given: write values the way Zabbix expects them (for example `ssl_verify_peer: 0`). Numbers are rendered unquoted, and strings are quoted with `"` and `\` escaped.
 * `zabbix_server_starttelemetryquerypollers`: Number of telemetry query pollers. Default: `1`. Set to `0` to disable these pollers.
 
 ```yaml
