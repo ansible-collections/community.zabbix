@@ -162,7 +162,7 @@ class Token(ZabbixBase):
                 else:
                     params["status"] = "1"
 
-            if isinstance(expires_at, str):
+            if expires_at is not None:
                 params["expires_at"] = str(expires_at)
 
             if self._module.check_mode:

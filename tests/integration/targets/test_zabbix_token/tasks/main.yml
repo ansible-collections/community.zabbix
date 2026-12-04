@@ -5,7 +5,7 @@
     description: Admin test token
     username: Admin
     status: true
-    expires_at: 1700000000
+    expires_at: 2000000000  # 2033-05-18 03:33:20 UTC
     state: present
   register: zbx_token
 
@@ -13,6 +13,22 @@
   ansible.builtin.assert:
     that:
       - zbx_token is changed
+
+# expires_at used to be dropped on create, so this run set it and changed.
+- name: Create token again with the same expires_at
+  community.zabbix.zabbix_token:
+    name: test token
+    description: Admin test token
+    username: Admin
+    status: true
+    expires_at: 2000000000
+    state: present
+  register: _zbx_rerun
+
+- name: Assert that expires_at was set on create
+  assert:
+    that:
+      - _zbx_rerun is not changed
 
 - name: Update token
   community.zabbix.zabbix_token:

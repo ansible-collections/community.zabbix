@@ -1,0 +1,6 @@
+---
+bugfixes:
+  - >-
+    zabbix_token - ``expires_at`` is now sent when a token is created. It was dropped,
+    so the token never expired until a second run updated it
+    (https://github.com/ansible-collections/community.zabbix/pull/1819).
