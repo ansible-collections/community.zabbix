@@ -49,10 +49,16 @@ options:
         type: bool
     expires_at:
         description:
-            - A timestamp of the token will be expired.
-            - The token will never expire if C(0)
+            - When the token expires, as an ISO 8601 date such as C(2033-05-18), C(2033-05-18 00:00:00)
+              or C(2033-05-18T00:00:00+01:00), or C(never).
+            - A date without an offset is taken as UTC, not as the controller's or the Zabbix user's time zone.
+              The Zabbix frontend shows the expiry in the time zone of the user viewing it.
+            - A date without a time means midnight.
+            - A Unix timestamp (seconds since 1970-01-01 00:00:00 UTC), as an integer or a string of digits,
+              still works but is deprecated and will be removed in community.zabbix 6.0.0. Use C(never) in place of C(0).
+            - Dates and C(never) are accepted since community.zabbix 4.4.0. Earlier versions take only a timestamp.
         required: false
-        type: int
+        type: raw
     generate_token:
         description:
             - New token string will be generated if C(true).
@@ -100,7 +106,7 @@ EXAMPLES = """
     description: Admin test token
     username: Admin
     status: true
-    expires_at: 1700000000
+    expires_at: "2033-05-18 00:00:00"  # UTC; add an offset such as +01:00 for another time zone
     generate_token: true
     state: present
 """
@@ -118,10 +124,46 @@ token:
     sample: "8ec0d52432c15c91fcafe9888500cf9a607f44091ab554dbee860f6b44fac895"
 """
 
+from datetime import datetime, timezone
+
 from ansible.module_utils.basic import AnsibleModule
 
 from ansible_collections.community.zabbix.plugins.module_utils.base import ZabbixBase
 import ansible_collections.community.zabbix.plugins.module_utils.helpers as zabbix_utils
+
+
+def parse_expires_at(module, value):
+    """Return expires_at as a Unix timestamp, 0 for never.
+
+    A string goes to datetime.fromisoformat() and is taken as UTC when it
+    has no offset. An int or a string of digits is already a timestamp,
+    which is deprecated.
+    """
+    if value is None:
+        return None
+    if isinstance(value, str):
+        value = value.strip()
+        if value.lower() == "never":
+            return 0
+    if (isinstance(value, int) and not isinstance(value, bool)) or (
+        isinstance(value, str) and value.isdigit()
+    ):
+        module.deprecate(
+            "Giving expires_at as a Unix timestamp is deprecated. Give a date such as"
+            " '2033-05-18 00:00:00', or 'never' in place of 0.",
+            version="6.0.0",
+            collection_name="community.zabbix",
+        )
+        return int(value)
+    if not isinstance(value, str):
+        module.fail_json(msg="Invalid expires_at %r: expected a date or 'never'" % (value,))
+    try:
+        parsed = datetime.fromisoformat(value)
+    except ValueError as e:
+        module.fail_json(msg="Invalid expires_at %r: %s" % (value, e))
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return int(parsed.timestamp())
 
 
 class Token(ZabbixBase):
@@ -247,7 +289,7 @@ def main():
             description=dict(type="str"),
             username=dict(type="str", required=True),
             status=dict(type="bool"),
-            expires_at=dict(type="int"),
+            expires_at=dict(type="raw"),
             generate_token=dict(type="bool", default=False),
             state=dict(type="str", choices=["present", "absent"], default="present"),
         )
@@ -261,7 +303,7 @@ def main():
     description = module.params["description"]
     username = module.params["username"]
     status = module.params["status"]
-    expires_at = module.params["expires_at"]
+    expires_at = parse_expires_at(module, module.params["expires_at"])
     generate_token = module.params["generate_token"]
     state = module.params["state"]
 

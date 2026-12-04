@@ -5,30 +5,70 @@
     description: Admin test token
     username: Admin
     status: true
-    expires_at: 2000000000  # 2033-05-18 03:33:20 UTC
-    state: present
+    expires_at: "2033-05-18 03:33:20"
   register: zbx_token
 
-- name: assert that token was created
+- name: Assert that token was created
   ansible.builtin.assert:
     that:
       - zbx_token is changed
 
-# expires_at used to be dropped on create, so this run set it and changed.
-- name: Create token again with the same expires_at
+- name: Set expires_at to the same time in every form
   community.zabbix.zabbix_token:
     name: test token
-    description: Admin test token
     username: Admin
-    status: true
-    expires_at: 2000000000
-    state: present
-  register: _zbx_rerun
+    expires_at: "{{ item }}"
+  loop:
+    - 2000000000  # 2033-05-18 03:33:20 UTC
+    - "2000000000"
+    - "2033-05-18 03:33:20"
+    - "2033-05-18T03:33:20+00:00"
+    - "2033-05-18T05:33:20+02:00"
+  register: _zbx_same
 
-- name: Assert that expires_at was set on create
+- name: Assert that create set expires_at, every form matched it and timestamps are deprecated
   assert:
     that:
-      - _zbx_rerun is not changed
+      - _zbx_same.results | select('changed') | list | length == 0
+      - _zbx_same.results | map(attribute='deprecations', default=[]) | map('length') | list == [1, 1, 0, 0, 0]
+
+- name: Set expires_at to a date without time
+  community.zabbix.zabbix_token:
+    name: test token
+    username: Admin
+    expires_at: "2034-01-01"
+  register: _zbx_update
+
+- name: Assert that expires_at was updated
+  assert:
+    that:
+      - _zbx_update is changed
+
+- name: Set expires_at to midnight UTC of that date
+  community.zabbix.zabbix_token:
+    name: test token
+    username: Admin
+    expires_at: "2034-01-01T00:00:00+00:00"
+  register: _zbx_update
+
+- name: Assert that the date was read as midnight UTC
+  assert:
+    that:
+      - _zbx_update is not changed
+
+- name: Set expires_at to something that is not a date
+  community.zabbix.zabbix_token:
+    name: test token
+    username: Admin
+    expires_at: next tuesday
+  register: _zbx_invalid
+  ignore_errors: true
+
+- name: assert that an invalid expires_at fails
+  assert:
+    that:
+      - _zbx_invalid is failed
+      - "'Invalid expires_at' in _zbx_invalid.msg"
 
 - name: Update token
   community.zabbix.zabbix_token:
@@ -36,7 +76,7 @@
     description: Admin test token (Updated)
     username: Admin
     status: false
-    expires_at: 0
+    expires_at: never
   register: zbx_token
 
 - name: assert that token was updated
@@ -50,7 +90,7 @@
     description: Admin test token (Updated)
     username: Admin
     status: false
-    expires_at: 0
+    expires_at: never
   register: zbx_token
 
 - name: assert that token was NOT updated
