@@ -42,11 +42,15 @@ options:
             - Name of user who is the token assinged to.
         required: true
         type: str
-    status:
+    enabled:
         description:
-            - Status of the token.
+            - Whether the token is enabled.
+            - Named C(status) before community.zabbix 4.4.0. C(status) still works as an alias, but is deprecated
+              and will be removed in community.zabbix 6.0.0.
         required: false
         type: bool
+        aliases:
+            - status
     expires_at:
         description:
             - When the token expires, as an ISO 8601 date such as C(2033-05-18), C(2033-05-18 00:00:00)
@@ -105,10 +109,8 @@ EXAMPLES = """
     name: test token
     description: Admin test token
     username: Admin
-    status: true
     expires_at: "2033-05-18 00:00:00"  # UTC; add an offset such as +01:00 for another time zone
     generate_token: true
-    state: present
 """
 
 RETURN = """
@@ -188,7 +190,7 @@ class Token(ZabbixBase):
             self._module.fail_json(msg="Failed to get token: %s" % e)
 
     def create_token(
-        self, name, description, userid, status, expires_at, generate_token
+        self, name, description, userid, enabled, expires_at, generate_token
     ):
         try:
             params = {}
@@ -198,8 +200,8 @@ class Token(ZabbixBase):
 
             params["userid"] = userid
 
-            if isinstance(status, bool):
-                if status:
+            if isinstance(enabled, bool):
+                if enabled:
                     params["status"] = "0"
                 else:
                     params["status"] = "1"
@@ -225,7 +227,7 @@ class Token(ZabbixBase):
             self._module.fail_json(msg="Failed to create token: %s" % e)
 
     def update_token(
-        self, token, name, description, status, expires_at, generate_token
+        self, token, name, description, enabled, expires_at, generate_token
     ):
         try:
             params = {}
@@ -234,13 +236,13 @@ class Token(ZabbixBase):
             if isinstance(description, str) and description != token["description"]:
                 params["description"] = description
 
-            if isinstance(status, bool):
-                if status:
-                    if token["status"] != "1":
-                        params["status"] = "0"
+            if isinstance(enabled, bool):
+                if enabled:
+                    status = "0"
                 else:
-                    if token["status"] != "0":
-                        params["status"] = "1"
+                    status = "1"
+                if token["status"] != status:
+                    params["status"] = status
 
             if isinstance(expires_at, int) and str(expires_at) != token["expires_at"]:
                 params["expires_at"] = str(expires_at)
@@ -288,7 +290,13 @@ def main():
             name=dict(type="str", required=True),
             description=dict(type="str"),
             username=dict(type="str", required=True),
-            status=dict(type="bool"),
+            enabled=dict(
+                type="bool",
+                aliases=["status"],
+                deprecated_aliases=[
+                    dict(name="status", version="6.0.0", collection_name="community.zabbix")
+                ],
+            ),
             expires_at=dict(type="raw"),
             generate_token=dict(type="bool", default=False),
             state=dict(type="str", choices=["present", "absent"], default="present"),
@@ -302,7 +310,7 @@ def main():
     name = module.params["name"]
     description = module.params["description"]
     username = module.params["username"]
-    status = module.params["status"]
+    enabled = module.params["enabled"]
     expires_at = parse_expires_at(module, module.params["expires_at"])
     generate_token = module.params["generate_token"]
     state = module.params["state"]
@@ -318,11 +326,11 @@ def main():
     else:
         if len(tokens) == 1:
             token_class_obj.update_token(
-                tokens[0], name, description, status, expires_at, generate_token
+                tokens[0], name, description, enabled, expires_at, generate_token
             )
         else:
             token_class_obj.create_token(
-                name, description, userid, status, expires_at, generate_token
+                name, description, userid, enabled, expires_at, generate_token
             )
 
 

@@ -18,6 +18,7 @@
   community.zabbix.zabbix_token:
     name: test token
     username: Admin
+    enabled: true
     expires_at: "{{ item }}"
   loop:
     - 2000000000  # 2033-05-18 03:33:20 UTC
@@ -104,6 +105,32 @@
     that:
       - _zbx_new_token is changed
       - _zbx_new_token.token != _zbx_token.token
+
+- name: Disable token, twice, and enable it again
+  community.zabbix.zabbix_token:
+    name: test token
+    username: Admin
+    enabled: "{{ item }}"
+  loop: [false, false, true]
+  register: _zbx_enabled
+
+- name: Assert that enabled changed, did not change, and changed back
+  assert:
+    that:
+      - _zbx_enabled.results | map(attribute='changed') | list == [true, false, true]
+
+- name: Disable token through the deprecated status alias
+  community.zabbix.zabbix_token:
+    name: test token
+    username: Admin
+    status: false
+  register: _zbx_status
+
+- name: Assert that status works and is deprecated
+  assert:
+    that:
+      - _zbx_status is changed
+      - _zbx_status.deprecations | length == 1
 
 - name: Delete token
   community.zabbix.zabbix_token:

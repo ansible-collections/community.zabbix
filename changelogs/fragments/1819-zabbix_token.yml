@@ -4,13 +4,24 @@ bugfixes:
     zabbix_token - ``expires_at`` is now sent when a token is created. It was dropped,
     so the token never expired until a second run updated it
     (https://github.com/ansible-collections/community.zabbix/pull/1819).
+  - >-
+    zabbix_token - updating ``enabled`` (``status``) on an existing token now works. It reported a change
+    on every run for an enabled token, and never changed a token from enabled to disabled or back
+    (https://github.com/ansible-collections/community.zabbix/pull/1819).
 minor_changes:
   - >-
     zabbix_token - ``expires_at`` now accepts an ISO 8601 date such as ``2033-05-18 00:00:00``,
     or ``never``. A date without an offset is taken as UTC
     (https://github.com/ansible-collections/community.zabbix/pull/1819).
+  - >-
+    zabbix_token - rename the boolean ``status`` option to ``enabled``, the common Ansible name
+    for an enable/disable option. ``status`` keeps working as an alias
+    (https://github.com/ansible-collections/community.zabbix/pull/1819).
 deprecated_features:
   - >-
     zabbix_token - giving ``expires_at`` as a Unix timestamp, as an integer or a string of digits,
     is deprecated and will be removed in community.zabbix 6.0.0. Give a date, or ``never`` in place of ``0``
+    (https://github.com/ansible-collections/community.zabbix/pull/1819).
+  - >-
+    zabbix_token - the ``status`` alias of ``enabled`` is deprecated and will be removed in community.zabbix 6.0.0
     (https://github.com/ansible-collections/community.zabbix/pull/1819).
