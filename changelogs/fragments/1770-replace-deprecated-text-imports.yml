@@ -1,7 +1,0 @@
----
-bugfixes:
-  - >-
-    zabbix_configuration, zabbix_template, zabbix_template_info modules and zabbix API request handling -
-    import ``to_native`` and ``to_text`` from ``ansible.module_utils.common.text.converters`` instead of
-    the deprecated ``ansible.module_utils._text``, which will be removed in ansible-core 2.24
-    (https://github.com/ansible-collections/community.zabbix/issues/1766).
