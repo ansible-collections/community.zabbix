@@ -1,0 +1,2 @@
+bugfixes:
+  - zabbix_server, zabbix_proxy - respect repository management settings when installing SELinux dependencies on Red Hat family systems version 10 or later (https://github.com/ansible-collections/community.zabbix/pull/1816).

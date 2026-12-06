@@ -111,6 +111,7 @@ The following is an overview of all available configuration default for this rol
 * `zabbix_proxy_conf_mode`: Default: `0640`. The "mode" for the Zabbix proxy configuration file.
 * `zabbix_proxy_include_mode`: Default: `0755`. The "mode" for the directory configured with `zabbix_proxy_include`.
 * `zabbix_manage_repo`: Have the collection install and configure the Zabbix repo Default `true`.
+* On Red Hat family systems version 10 or later with SELinux enabled, the configured repositories must provide `selinux-policy-epel`. To have the repository role enable EPEL and exclude `zabbix*` packages, set `zabbix_repo_manage_epel: true`.
 
 ### Database specific
 

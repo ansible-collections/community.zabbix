@@ -112,6 +112,7 @@ The following is an overview of all available configuration default for this rol
 * `zabbix_service_state`: Default: `started`. Can be overridden to stopped if needed
 * `zabbix_service_enabled`: Default: `True` Can be overridden to `False` if needed
 * `zabbix_manage_repo`: Have the collection install and configure the Zabbix repo Default `true`.
+* On Red Hat family systems version 10 or later with SELinux enabled, the configured repositories must provide `selinux-policy-epel`. To have the repository role enable EPEL and exclude `zabbix*` packages, set `zabbix_repo_manage_epel: true`.
 
 
 ### Zabbix Server
