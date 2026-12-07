@@ -2,19 +2,25 @@ silent
 show-error
 fail
 max-time = 60
-{% set username = _backend.get('username') or '' %}
-{% set password = _backend.get('password') or '' %}
-{% set source_ip = _backend.get('source_ip') or zabbix_server_sourceip | default('') %}
-{% set ca_option = (_zabbix_server_clickhouse_ca.stat.isdir | default(false)) | ternary('capath', 'cacert') %}
-{% set cert_file = _backend.get('ssl_cert_file') or '' %}
-{% set cert_location = _backend.get('ssl_cert_location') or zabbix_server_sslcertlocation %}
-{% set key_file = _backend.get('ssl_key_file') or '' %}
-{% set key_location = _backend.get('ssl_key_location') or zabbix_server_sslkeylocation %}
-{% set key_password = _backend.get('ssl_key_password') or '' %}
-{{ (_backend.get('ssl_verify_peer') == false and _backend.get('ssl_verify_host') == false) | ternary('', '# ') }}insecure
-{{ (username or password) | ternary('', '# ') }}user = {{ (username ~ ':' ~ password) | to_json(ensure_ascii=false) }}
-{{ source_ip | ternary('', '# ') }}interface = {{ source_ip | to_json(ensure_ascii=false) }}
-{{ _clickhouse_ca_location | ternary('', '# ') }}{{ ca_option }} = {{ (_clickhouse_ca_location or '') | to_json(ensure_ascii=false) }}
-{{ cert_file | ternary('', '# ') }}cert = {{ ([cert_location, cert_file] | path_join) | to_json(ensure_ascii=false) }}
-{{ key_file | ternary('', '# ') }}key = {{ ([key_location, key_file] | path_join) | to_json(ensure_ascii=false) }}
-{{ key_password | ternary('', '# ') }}pass = {{ key_password | to_json(ensure_ascii=false) }}
+{% set source_ip = _backend.source_ip | default(zabbix_server_sourceip | default(''), true) %}
+{% if _backend.ssl_verify_peer | default(1) == 0 and _backend.ssl_verify_host | default(1) == 0 %}
+insecure
+{% endif %}
+{% if _backend.username is defined or _backend.password is defined %}
+user = {{ (_backend.username | default('') ~ ':' ~ _backend.password | default('')) | to_json(ensure_ascii=false) }}
+{% endif %}
+{% if source_ip %}
+interface = {{ source_ip | to_json(ensure_ascii=false) }}
+{% endif %}
+{% if _clickhouse_ca_location %}
+{{ _zabbix_server_clickhouse_ca.stat.isdir | ternary('capath', 'cacert') }} = {{ _clickhouse_ca_location | to_json(ensure_ascii=false) }}
+{% endif %}
+{% if _backend.ssl_cert_file is defined %}
+cert = {{ [_backend.ssl_cert_location | default(zabbix_server_sslcertlocation), _backend.ssl_cert_file] | path_join | to_json(ensure_ascii=false) }}
+{% endif %}
+{% if _backend.ssl_key_file is defined %}
+key = {{ [_backend.ssl_key_location | default(zabbix_server_sslkeylocation), _backend.ssl_key_file] | path_join | to_json(ensure_ascii=false) }}
+{% endif %}
+{% if _backend.ssl_key_password is defined %}
+pass = {{ _backend.ssl_key_password | to_json(ensure_ascii=false) }}
+{% endif %}

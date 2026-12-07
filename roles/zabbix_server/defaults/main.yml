@@ -84,6 +84,7 @@ zabbix_server_proxydatafrequency: 1
 zabbix_server_servicemanagersyncfrequency: 60
 zabbix_server_snmptrapperfile: /tmp/zabbix_traps.tmp
 zabbix_server_socketdir: /var/run/zabbix
+zabbix_server_sslcalocation: ""
 zabbix_server_sslcertlocation: ${datadir}/zabbix/ssl/certs
 zabbix_server_sslkeylocation: ${datadir}/zabbix/ssl/keys
 zabbix_server_startagentpollers: 1

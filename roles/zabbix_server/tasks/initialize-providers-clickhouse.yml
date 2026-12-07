@@ -5,13 +5,10 @@
     - database
   vars:
     # Like the server, the CA location falls back to SSLCALocation.
-    _clickhouse_ca_location: "{{ _backend.ssl_ca_location | default(zabbix_server_sslcalocation | default(none), true) }}"
-    _clickhouse_schemas: >-
-      {{ (_backend.value_types
-          | default(_zabbix_server_clickhouse_history_schemas.keys() | join(','), true)
-          | split(',') | unique | map('extract', _zabbix_server_clickhouse_history_schemas) | list)
-         if _provider_kind == 'history'
-         else _zabbix_server_clickhouse_telemetry_schemas }}
+    _clickhouse_ca_location: "{{ _backend.ssl_ca_location | default(zabbix_server_sslcalocation, true) }}"
+    _clickhouse_all_schemas: "{{ _zabbix_server_clickhouse_schemas[_provider_kind] }}"
+    _clickhouse_desired_types: "{{ _backend.value_types | default(_clickhouse_all_schemas | map(attribute='type') | list) }}"
+    _clickhouse_desired_schemas: "{{ _clickhouse_all_schemas | selectattr('type', 'in', _clickhouse_desired_types) | list }}"
   block:
     # The packaged Zabbix schema scripts are Bash programs that invoke curl.
     - name: ClickHouse | Install schema script dependencies
@@ -41,7 +38,7 @@
         path: "{{ _clickhouse_ca_location }}"
         follow: true
       register: _zabbix_server_clickhouse_ca
-      when: (_clickhouse_ca_location or '') | length > 0
+      when: _clickhouse_ca_location | length > 0
 
     - name: ClickHouse | Write curl configuration
       ansible.builtin.template:
@@ -69,7 +66,7 @@
     - name: ClickHouse | Determine missing schemas
       ansible.builtin.set_fact:
         _clickhouse_missing_schemas: >-
-          {{ _clickhouse_schemas | rejectattr('tables', 'subset', _zabbix_server_clickhouse_tables.stdout_lines) | list }}
+          {{ _clickhouse_desired_schemas | rejectattr('tables', 'subset', _zabbix_server_clickhouse_tables.stdout_lines) | list }}
 
     - name: ClickHouse | Report missing schemas in check mode
       ansible.builtin.debug:

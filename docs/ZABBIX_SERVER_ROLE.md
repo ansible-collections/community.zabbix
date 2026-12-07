@@ -161,25 +161,25 @@ For Zabbix 8.0 and later, `zabbix_server_historyproviders` accepts a list of dic
 
 When this list is populated, the role omits the legacy `HistoryStorageURL`, `HistoryStorageTypes` and `HistoryStorageDateIndex` settings, which conflict with `HistoryProvider`.
 
-Set `provider` to `clickhouse`, `elasticsearch` or `sql`, and define `value_types` as a comma-separated string. Each value type can belong to only one provider. Connection options use their Zabbix names, including a full `url`. Every key except `provider` is rendered as an option in alphabetical order, exactly as given: write values the way Zabbix expects them (for example `ssl_verify_peer: 0`). Numbers are rendered unquoted, and strings are quoted with `"` and `\` escaped. See the [server configuration reference](https://www.zabbix.com/documentation/8.0/en/manual/concepts/server/server_params#historyprovider).
+Set `provider` to `clickhouse`, `elasticsearch` or `sql`, and define the required `value_types` as a list (for example `[uint, dbl, str]`). Each value type can belong to only one provider. `value_types` is rendered first, joined with commas. Connection options use their Zabbix names, including a full `url`. Every other key except `provider` is rendered as an option in alphabetical order, exactly as given: write values the way Zabbix expects them (for example `ssl_verify_peer: 0`). Numbers are rendered unquoted, and strings are quoted with `"` and `\` escaped. See the [server configuration reference](https://www.zabbix.com/documentation/8.0/en/manual/concepts/server/server_params#historyprovider).
 
 ```yaml
 zabbix_server_historyproviders:
   - provider: clickhouse
-    value_types: uint,dbl,str
+    value_types: [uint, dbl, str]
     url: http://clickhouse.example.com:8123
     db: zabbixapm
     username: zabbix
     password: "{{ clickhouse_password }}"
   - provider: elasticsearch
-    value_types: log,text,json
+    value_types: [log, text, json]
     url: http://elasticsearch.example.com:9200
     date_index: 0
 ```
 
 ### APM
 
-Zabbix 8.0 and later can query telemetry stored in a ClickHouse database. The role imports missing ClickHouse history and telemetry tables using the installed `zabbix-sql-scripts` package when `zabbix_server_database_providers_sqlload` is `true`. History imports cover only the provider's configured `value_types` (all six types if omitted); telemetry imports cover traces, logs and all four metric types. Existing tables and data are preserved, including when only part of the schema is missing. Existing schemas are not upgraded.
+Zabbix 8.0 and later can query telemetry stored in a ClickHouse database. The role imports missing ClickHouse history and telemetry tables using the installed `zabbix-sql-scripts` package when `zabbix_server_database_providers_sqlload` is `true`. History imports cover only the provider's configured `value_types`; telemetry imports cover traces, logs and all four metric types. Existing tables and data are preserved, including when only part of the schema is missing. Existing schemas are not upgraded.
 
 ClickHouse, its databases and its users must already exist. The role uses each provider's connection credentials, which need permission to inspect tables and create missing schemas. For Vault-backed connections, provision the schema separately and set `zabbix_server_database_providers_sqlload: false`. A global data source configured only through the Zabbix API is not initialized by the role; supply an explicit provider dictionary to initialize it. HTTPS schema loading verifies both the certificate and hostname unless both `ssl_verify_peer` and `ssl_verify_host` are set to `0`. MySQL or PostgreSQL is still required for the Zabbix database.
 

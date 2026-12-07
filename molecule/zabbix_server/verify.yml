@@ -57,7 +57,7 @@
           - >-
             'TelemetryProvider=clickhouse;db="zabbixapm",password="zabbix",ssl_verify_host=0,ssl_verify_peer=0,url="http://' ~ inventory_hostname ~ '-clickhouse:8123",username="zabbix"' in _server_conf_lines
           - >-
-            'HistoryProvider=clickhouse;db="zabbixapm",password="zabbix",url="http://' ~ inventory_hostname ~ '-clickhouse:8123",username="zabbix",value_types="uint,dbl,str"' in _server_conf_lines
+            'HistoryProvider=clickhouse;value_types="uint,dbl,str",db="zabbixapm",password="zabbix",url="http://' ~ inventory_hostname ~ '-clickhouse:8123",username="zabbix"' in _server_conf_lines
           - >-
             'HistoryProvider=sql;value_types="log,text,json"' in _server_conf_lines
           - >-
