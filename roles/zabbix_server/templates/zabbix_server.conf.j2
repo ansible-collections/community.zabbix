@@ -245,7 +245,7 @@ DBHost={{ zabbix_server_dbhost }}
 # HistoryProvider=
 
 {% for provider in zabbix_server_historyproviders %}
-HistoryProvider={{ provider.provider }}{% for name, value in provider | dictsort if name != 'provider' %}{{ loop.first | ternary(';', ',') }}{{ name }}={{ value | to_json(ensure_ascii=false) }}{% endfor +%}
+HistoryProvider={{ provider.provider }};value_types={{ provider.value_types | join(',') | to_json }}{% for name, value in provider | dictsort if name not in ['provider', 'value_types'] %},{{ name }}={{ value | to_json(ensure_ascii=false) }}{% endfor +%}
 {% endfor %}
 
 ### Option: TelemetryProvider
