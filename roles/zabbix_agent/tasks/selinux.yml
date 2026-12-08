@@ -1,19 +1,4 @@
 ---
-- name: "SELinux | RedHat | Install epel-release"
-  ansible.builtin.package:
-    name: epel-release
-  environment:
-    http_proxy: "{{ zabbix_http_proxy | default('') }}"
-    https_proxy: "{{ zabbix_https_proxy | default('') }}"
-  register: _zabbix_agent_selinux_installed
-  until: _zabbix_agent_selinux_installed is succeeded
-  become: true
-  when:
-    - ansible_facts['os_family'] == 'RedHat'
-    - ansible_facts['distribution_major_version'] is version('10', '>=')
-  tags:
-    - install
-
 - name: "SELinux | Debian | Install related SELinux packages"
   ansible.builtin.package:
     name:
@@ -30,26 +15,40 @@
   tags:
     - install
 
-- name: "SELinux | RedHat | Install related SELinux packages"
-  ansible.builtin.package:
-    name: "{{ _packages | select }}"
-  vars:
-    _is_ge_el10: "{{ ansible_facts['os_family'] == 'RedHat' and
-      ansible_facts['distribution_major_version'] is version('10', '>=') }}"
-    _packages:
-      - "{{ (_is_ge_el10) | ternary('selinux-policy-epel', '') }}"
-      - python3-libsemanage
-      - python3-policycoreutils
-      - zabbix-selinux-policy
-  environment:
-    http_proxy: "{{ zabbix_http_proxy | default('') }}"
-    https_proxy: "{{ zabbix_https_proxy | default('') }}"
-  register: _zabbix_agent_selinux_installed
-  until: _zabbix_agent_selinux_installed is succeeded
+- name: "SELinux | RedHat | Install related SELinux packages and report failures"
   when: ansible_facts['os_family'] == "RedHat"
   become: true
   tags:
     - install
+  block:
+    - name: "SELinux | RedHat | Install related SELinux packages"
+      ansible.builtin.package:
+        name: "{{ _packages | select }}"
+      vars:
+        _is_ge_el10: "{{ ansible_facts['os_family'] == 'RedHat' and
+          ansible_facts['distribution_major_version'] is version('10', '>=') }}"
+        _packages:
+          - "{{ (_is_ge_el10) | ternary('selinux-policy-epel', '') }}"
+          - python3-libsemanage
+          - python3-policycoreutils
+          - zabbix-selinux-policy
+      environment:
+        http_proxy: "{{ zabbix_http_proxy | default('') }}"
+        https_proxy: "{{ zabbix_https_proxy | default('') }}"
+      register: _zabbix_agent_selinux_installed
+      until: _zabbix_agent_selinux_installed is succeeded
+  rescue:
+    - name: "SELinux | RedHat | Report package installation failure"
+      ansible.builtin.fail:
+        msg: >-
+          {{ ansible_failed_result.msg }}
+          {{ ansible_failed_result.failures | default([]) | join(' ') }}
+          {% if 'No package selinux-policy-epel available.'
+                in (ansible_failed_result.failures | default([])) %}
+          Provide selinux-policy-epel through an enabled repository.
+          To have this collection manage EPEL, set zabbix_manage_repo: true
+          and zabbix_repo_manage_epel: true, then rerun the playbook.
+          {% endif %}
 
 - name: "SELinux | Set booleans"
   when: item.is_available
