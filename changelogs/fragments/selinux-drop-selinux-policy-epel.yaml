@@ -1,0 +1,2 @@
+minor_changes:
+  - zabbix_agent, zabbix_proxy, zabbix_server roles - no longer install ``epel-release`` and ``selinux-policy-epel`` on EL10. ``zabbix-selinux-policy`` now requires ``zabbix-selinux-policy-main`` or ``selinux-policy-targeted-extra`` itself (since 7.0.29, 7.4.13 and 8.0.0), so the zabbix SELinux module no longer needs the CRB repository or an upgrade of ``selinux-policy``. Zabbix 6.0 on EL10 is not covered (https://github.com/ansible-collections/community.zabbix/issues/1823).
