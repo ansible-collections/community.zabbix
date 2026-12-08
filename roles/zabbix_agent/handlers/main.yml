@@ -23,7 +23,7 @@
     - Restart zabbix-agent
     - restart win zabbix agent
   ansible.windows.win_service:
-    name: "{{ zabbix_agent_win_service }}"
+    name: "{{ zabbix_agent_service }}"
     state: restarted
   when:
     - ansible_facts['os_family'] == "Windows"
