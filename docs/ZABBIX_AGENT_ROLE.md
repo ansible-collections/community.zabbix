@@ -272,6 +272,8 @@ Here are some suggested values for tweaking the service.
         delay_ms: 40000
   ```
 * `zabbix_agent_service_failure_reset_period_sec:` `86400` is probably a reasonable time
+* `zabbix_agent_win_service_restart_retries`: Default: `3`. Number of retries when the restart handler fails to restart the Windows service.
+* `zabbix_agent_win_service_restart_delay`: Default: `10`. Seconds to wait between restart retries.
 
 
 ## macOS Variables

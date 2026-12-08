@@ -25,6 +25,10 @@
   ansible.windows.win_service:
     name: "{{ zabbix_agent_win_service }}"
     state: restarted
+  register: _zabbix_agent_win_restarted
+  until: _zabbix_agent_win_restarted is succeeded
+  retries: "{{ zabbix_agent_win_service_restart_retries }}"
+  delay: "{{ zabbix_agent_win_service_restart_delay }}"
   when:
     - ansible_facts['os_family'] == "Windows"
 

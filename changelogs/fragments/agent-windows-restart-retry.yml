@@ -1,0 +1,6 @@
+---
+minor_changes:
+  - >-
+    zabbix_agent - retry the Windows service restart handler on transient failures. Configurable via
+    ``zabbix_agent_win_service_restart_retries`` (default ``3``) and ``zabbix_agent_win_service_restart_delay``
+    (default ``10`` seconds).
