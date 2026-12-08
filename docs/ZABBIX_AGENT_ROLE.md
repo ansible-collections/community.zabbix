@@ -128,7 +128,7 @@ The following is an overview of all available configuration default for this rol
 * `zabbix_repo_deb_gpg_key_url`: The URL to download the Zabbix GPG key from. Default http://repo.zabbix.com/zabbix-official-repo.key.
 * `zabbix_repo_deb_include_deb_src`: True, if deb-src should be included in the zabbix.sources entry. Default `true`.
 * `zabbix_manage_repo`: Have the collection install and configure the Zabbix repo. Default `true`.
-* On Red Hat family systems version 10 or later with SELinux enabled, the configured repositories must provide `selinux-policy-epel`. To have the repository role enable EPEL and exclude `zabbix*` packages, set `zabbix_repo_manage_epel: true`.
+* On Red Hat family systems version 10 or later with SELinux enabled, `selinux-policy-epel` is only installed when the base SELinux policy does not provide the `zabbix` module. In that case the configured repositories must provide it; to have the repository role enable EPEL and exclude `zabbix*` packages, set `zabbix_repo_manage_epel: true`.
 
 ### SElinux
 

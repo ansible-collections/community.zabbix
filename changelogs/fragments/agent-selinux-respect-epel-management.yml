@@ -2,6 +2,7 @@
 bugfixes:
   - >-
     zabbix_agent - no longer install ``epel-release`` unconditionally on Red Hat family systems version 10 or later
-    with SELinux enabled. EPEL is only managed via ``zabbix_repo_manage_epel=true``; if ``selinux-policy-epel``
-    is unavailable the role now fails with an actionable message
+    with SELinux enabled, and only install ``selinux-policy-epel`` when the base SELinux policy does not already
+    provide the ``zabbix`` module. EPEL is only managed via ``zabbix_repo_manage_epel=true``; if
+    ``selinux-policy-epel`` is required but unavailable the role now fails with an actionable message
     (https://github.com/ansible-collections/community.zabbix/issues/1823).

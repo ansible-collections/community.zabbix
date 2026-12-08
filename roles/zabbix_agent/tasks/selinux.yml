@@ -15,6 +15,19 @@
   tags:
     - install
 
+- name: "SELinux | RedHat | Check whether the base policy provides the zabbix module"
+  ansible.builtin.command: semodule -l
+  register: _zabbix_agent_selinux_modules
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  become: true
+  when:
+    - ansible_facts['os_family'] == "RedHat"
+    - ansible_facts['distribution_major_version'] is version('10', '>=')
+  tags:
+    - install
+
 - name: "SELinux | RedHat | Install related SELinux packages and report failures"
   when: ansible_facts['os_family'] == "RedHat"
   become: true
@@ -25,10 +38,12 @@
       ansible.builtin.package:
         name: "{{ _packages | select }}"
       vars:
-        _is_ge_el10: "{{ ansible_facts['os_family'] == 'RedHat' and
-          ansible_facts['distribution_major_version'] is version('10', '>=') }}"
+        # selinux-policy-epel is only needed on EL10+ when the distribution
+        # policy does not ship the zabbix module (types and booleans).
+        _needs_policy_epel: "{{ ansible_facts['distribution_major_version'] is version('10', '>=') and
+          _zabbix_agent_selinux_modules.stdout | default('') is not search('(?m)^zabbix(\\s|$)') }}"
         _packages:
-          - "{{ (_is_ge_el10) | ternary('selinux-policy-epel', '') }}"
+          - "{{ (_needs_policy_epel) | ternary('selinux-policy-epel', '') }}"
           - python3-libsemanage
           - python3-policycoreutils
           - zabbix-selinux-policy
@@ -45,7 +60,8 @@
           {{ ansible_failed_result.failures | default([]) | join(' ') }}
           {% if 'No package selinux-policy-epel available.'
                 in (ansible_failed_result.failures | default([])) %}
-          Provide selinux-policy-epel through an enabled repository.
+          The base SELinux policy does not provide the zabbix module, so
+          selinux-policy-epel is required. Provide it through an enabled repository.
           To have this collection manage EPEL, set zabbix_manage_repo: true
           and zabbix_repo_manage_epel: true, then rerun the playbook.
           {% endif %}
