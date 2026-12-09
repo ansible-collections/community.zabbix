@@ -115,9 +115,7 @@ The following is an overview of all available configuration defaults for this ro
 
 ### Zabbix Web specific
 
-* `zabbix_api_server_url`: This is the url on which the zabbix web interface is available. Default is zabbix.example.com, you should override it. For example, see "Example Playbook"
 * `zabbix_web_http_server`: Which web server is in use.  Valid values are 'apache' and 'nginx'.  Default is `apache`
-* `zabbix_url_aliases`: A list with Aliases for the Apache Virtual Host configuration.
 * `zabbix_timezone`: Default: `Europe/Amsterdam`. This is the timezone. The Apache Virtual Host needs this parameter.
 * `zabbix_web_create_vhost`: Default: `true`. When you don't want to create an Apache Virtual Host configuration, you can set it to False.
 * `zabbix_web_create_php_fpm`: Configure php-fpm (Debian hosts only).  Default is to use the same value as `zabbix_web_create_vhost`.
@@ -132,9 +130,13 @@ The following is an overview of all available configuration defaults for this ro
 
 #### Apache/Nginx Configuration
 
+`zabbix_api_server_url` and `zabbix_url_aliases` were renamed to `zabbix_web_vhost_name` and `zabbix_web_vhost_aliases`. The old names still work but are deprecated and will be removed in community.zabbix 5.0.0; the role prints a notice when one is set.
+
+* `zabbix_web_vhost_name`: The host name the virtual host answers to (`ServerName` / `server_name`). Default: `zabbix.example.com`; set it to your frontend's host name. For example, see "Example Playbook".
+* `zabbix_web_vhost_aliases`: A list of aliases (extra host names) for the Apache or nginx virtual host.
+* `zabbix_web_vhost_listen_ip`: On which interface the Apache Virtual Host is available.
 * `zabbix_web_vhost_port`: The port on which Zabbix HTTP vhost is running.
 * `zabbix_web_vhost_tls_port`: The port on which Zabbix HTTPS vhost is running.
-* `zabbix_web_vhost_listen_ip`: On which interface the Apache Virtual Host is available.
 * `zabbix_web_max_execution_time`: PHP max execution time
 * `zabbix_web_memory_limit`: PHP memory limit
 * `zabbix_web_post_max_size`: PHP maximum post size
@@ -276,7 +278,7 @@ When there is one host running both Zabbix Server and the Zabbix Web (Running My
       zabbix_db_type_long: mysql
       zabbix_server_dbport: 3306
     - role: community.zabbix.zabbix_web
-      zabbix_api_server_url: zabbix.mydomain.com
+      zabbix_web_vhost_name: zabbix.mydomain.com
       zabbix_server_database: mysql
       zabbix_db_type_long: mysql
       zabbix_server_dbport: 3306
@@ -301,7 +303,7 @@ This is a two host setup. On one host (Named: "zabbix-server") the Zabbix Server
     - role: geerlingguy.apache
     - role: geerlingguy.php
     - role: community.zabbix.zabbix_web
-      zabbix_api_server_url: zabbix.mydomain.com
+      zabbix_web_vhost_name: zabbix.mydomain.com
       zabbix_server_hostname: zabbix-server
       zabbix_server_database: mysql
       zabbix_db_type_long: mysql
@@ -328,7 +330,7 @@ zabbix.conf.php, for example to add LDAP CA certificates. To do this add a `zabb
         - php-apcu
     - role: geerlingguy.apache-php-fpm
     - role: community.zabbix.zabbix_web
-      zabbix_api_server_url: zabbix.mydomain.com
+      zabbix_web_vhost_name: zabbix.mydomain.com
       zabbix_server_hostname: zabbix-server
       zabbix_server_database: mysql
       zabbix_db_type_long: mysql
