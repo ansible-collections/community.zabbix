@@ -116,8 +116,6 @@ zabbix_agent_mac_install_type: "{{ _zabbix_agent_mac_install_type }}"
 zabbix_agent_win_install_dir: "C:/Program Files/{{ zabbix_agent2 | ternary('Zabbix Agent 2', 'Zabbix Agent') }}"
 zabbix_agent_win_exe_path: "{{ zabbix_agent_win_install_dir }}/{{ zabbix_agent2 | ternary('zabbix_agent2.exe', 'zabbix_agentd.exe') }}"
 zabbix_agent_win_service: "{{ zabbix_agent2 | ternary('Zabbix Agent 2', 'Zabbix Agent') }}"
-zabbix_agent_win_service_restart_retries: 3
-zabbix_agent_win_service_restart_delay: 10
 zabbix_win_firewall_management: true
 
 # Zabbix Agent Docker facts
