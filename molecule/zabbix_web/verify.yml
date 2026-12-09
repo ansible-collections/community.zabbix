@@ -46,7 +46,7 @@
 
     - name: Test Zabbix API login
       uri:
-        url: "http://{{ zabbix_api_server_url }}/api_jsonrpc.php"
+        url: "http://{{ zabbix_web_vhost_name }}/api_jsonrpc.php"
         method: POST
         headers:
           Content-Type: application/json-rpc

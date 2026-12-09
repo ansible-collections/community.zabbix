@@ -12,10 +12,10 @@ zabbix_web_package_state: present
 zabbix_web_doubleprecision: false
 zabbix_web_conf_mode: "0600"
 zabbix_web_connect_ha_backend: false
-zabbix_api_server_url: zabbix.example.com
 zabbix_web_http_server: apache
 zabbix_web_http_service: "{{ _zabbix_web_http_service[zabbix_web_http_server] }}"
-zabbix_url_aliases: []
+zabbix_web_vhost_name: "{{ zabbix_api_server_url | default('zabbix.example.com') }}"
+zabbix_web_vhost_aliases: "{{ zabbix_url_aliases | default([]) }}"
 zabbix_web_create_vhost: true
 zabbix_web_create_php_fpm: "{{ _zabbix_web_create_php_fpm | default(zabbix_web_create_vhost) }}"
 
