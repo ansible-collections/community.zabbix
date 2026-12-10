@@ -1,0 +1,9 @@
+---
+minor_changes:
+  - >-
+    zabbix_agent - do not render an ``Include`` for the directory that contains ``zabbix_agent_conf_file``,
+    so the configuration can be written as a drop-in into the include directory of the packaged
+    configuration without including itself (https://github.com/ansible-collections/community.zabbix/issues/1830).
+  - >-
+    zabbix_agent - add ``zabbix_agent_userparameters_dest`` to set the directory for userparameter files
+    independently of ``zabbix_agent_include_dirs`` (https://github.com/ansible-collections/community.zabbix/issues/1830).

@@ -66,13 +66,13 @@ DenyKey={{ item }}
 {{ (zabbix_agent_hostmetadataitem is defined and zabbix_agent_hostmetadataitem is not none) | ternary('', '# ') }}HostMetadataItem={{ zabbix_agent_hostmetadataitem | default('') }}
 {{ (zabbix_agent_hostname is defined and zabbix_agent_hostname is not none) | ternary('', '# ') }}Hostname={{ zabbix_agent_hostname | default('') }}
 {{ (zabbix_agent_hostnameitem is defined and zabbix_agent_hostnameitem is not none) | ternary('', '# ') }}HostnameItem={{ zabbix_agent_hostnameitem | default('') }}
-{% if zabbix_agent_include_dirs is defined and zabbix_agent_include_dirs %}
-{%   for item in zabbix_agent_include_dirs %}
+{# Skip an include dir that contains this file itself (drop-in config), the agent would include it recursively #}
+{% set _zabbix_agent_conf_file_dir = zabbix_agent_conf_file | replace('\\', '/') | dirname %}
+{% for item in zabbix_agent_include_dirs | default([], true) if (item | replace('\\', '/') | regex_replace('/+$', '')) != _zabbix_agent_conf_file_dir %}
 Include={{ (item ~ '/*.conf') | replace('/', _zabbix_agent_path_sep) }}
-{%   endfor %}
 {% else %}
 # Include=
-{% endif %}
+{% endfor %}
 {% if not zabbix_agent2 %}
 {{ (zabbix_agent_listenbacklog is defined and zabbix_agent_listenbacklog is not none) | ternary('', '# ') }}ListenBacklog={{ zabbix_agent_listenbacklog | default('') }}
 {% endif %}

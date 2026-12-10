@@ -35,6 +35,7 @@ zabbix_agent_heartbeatfrequency: 60
 zabbix_agent_hostname: "{{ inventory_hostname }}"
 zabbix_agent_include_dirs: "{{ _zabbix_agent_include_dirs | default(zabbix_agent2 | ternary(_zabbix_agent_agent2_includes, _zabbix_agent_agentd_includes)) }}"
 zabbix_agent_include_mode: "0755"
+zabbix_agent_userparameters_dest: "{{ zabbix_agent_include_dirs | first }}"
 zabbix_agent_listenip: 0.0.0.0
 zabbix_agent_listenport: 10050
 zabbix_agent_log_dir: "{{ _zabbix_agent_log_dir | default('/var/log/zabbix') }}"
@@ -125,7 +126,7 @@ zabbix_agent_docker_image: "zabbix/{{ zabbix_agent2 | ternary('zabbix-agent2', '
 zabbix_agent_docker_image_tag: "latest"
 zabbix_agent_docker_create_home: true
 zabbix_agent_docker_home: /var/lib/zabbix
-zabbix_agent_docker_include_dir: "{{ zabbix_agent_include_dirs | first }}"
+zabbix_agent_docker_include_dir: "{{ zabbix_agent_userparameters_dest }}"
 zabbix_agent_docker_network_mode: host
 zabbix_agent_docker_restart_policy: unless-stopped
 zabbix_agent_docker_privileged: false
