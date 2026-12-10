@@ -35,6 +35,7 @@
   * [Example for TLS PSK encrypted agent communication](#example-for-tls-psk-encrypted-agent-communication)
 - [Molecule](#molecule)
 - [Deploying Userparameters](#deploying-userparameters)
+- [Drop-in configuration](#drop-in-configuration)
 - [License](#license)
 - [Author Information](#author-information)
 
@@ -140,10 +141,11 @@ Selinux changes will be installed based on the status of selinux running on the 
 * `zabbix_agent2`: Default: `False`. When you want to install the `Zabbix Agent2` instead of the "old" `Zabbix Agent`.
 * `zabbix_agent_chassis`: Default: `false`. When set to `true`, it will give Zabbix Agent access to the Linux DMI table allowing system.hw.chassis info to populate.
 * `zabbix_agent_conf_dir`: Default: `/etc/zabbix`. The directory where configuration is stored.
-* `zabbix_agent_conf_file`: Default: `/etc/zabbix/zabbix_agentd.conf`. Absolute path to zabbix-agent configuration.
+* `zabbix_agent_conf_file`: Default: `/etc/zabbix/zabbix_agentd.conf`. Absolute path to zabbix-agent configuration. Can point to a file inside an include directory of the packaged configuration, see [Drop-in configuration](#drop-in-configuration).
 * `zabbix_agent_conf_mode`: Default: `0644`. The "mode" for the Zabbix configuration file.
 * `zabbix_agent_detect_ip`: Default `true`. When set to `false`, it won't detect available ip addresses on the host and no need for the Python module `netaddr` to be installed.
 * `zabbix_agent_get_package`: The name of the zabbix-get package. Default: `zabbix-get`.
+* `zabbix_agent_include_dirs`: Default: `[/etc/zabbix/zabbix_agentd.d]` or `[/etc/zabbix/zabbix_agent2.d, /etc/zabbix/zabbix_agent2.d/plugins.d]` depending on `zabbix_agent2`. Directories that are created and rendered as `Include=<dir>/*.conf`. A directory that contains `zabbix_agent_conf_file` itself is not rendered as `Include`.
 * `zabbix_agent_include_mode`: The mode for the directory mentioned above.
 * `zabbix_agent_install_agent_only`: Only install the Zabbix Agent and not the `zabbix-sender` and `zabbix-get` packages. Default: `False`
 * `zabbix_agent_package_remove`: If `zabbix_agent2: True` and you want to remove the old installation. Default: `False`.
@@ -167,6 +169,7 @@ Selinux changes will be installed based on the status of selinux running on the 
   * `scripts_dir`: Directory name of the custom scripts needed for userparameters
 * `zabbix_agent_userparameters_scripts_src`: indicates the relative path (from `files/`) where userparameter scripts are searched
 * `zabbix_agent_userparameters_templates_src`: indicates the relative path (from `templates/`) where userparameter templates are searched
+* `zabbix_agent_userparameters_dest`: Default: first entry of `zabbix_agent_include_dirs`. Directory on the target where the userparameter files are written. It has to be included by the agent configuration.
 * `zabbix_agent_visible_hostname` : Configure Zabbix visible name inside Zabbix web UI for the node.
 
 ## TLS Specific configuration
@@ -345,7 +348,7 @@ The following table lists all variables that are exposed to modify the configura
 | HostMetadataItem | zabbix_agent_hostmetadataitem |  |  |
 | Hostname | zabbix_agent_hostname |  | `{{ inventory_hostname }}` |
 | HostnameItem | zabbix_agent_hostnameitem |  |  |
-| Include | zabbix_agent_include_dir | /etc/zabbix/`{{ agent version specific }}`.d/*.conf |  |
+| Include | zabbix_agent_include_dirs | /etc/zabbix/`{{ agent version specific }}`.d/*.conf |  |
 | ListenBacklog | zabbix_agent_listenbacklog |  | Agent Only |
 | ListenIP | zabbix_agent_listenip | 0.0.0.0  | `""` leaves ListenIP unset (agent default, all interfaces) |
 | ListenPort | zabbix_agent_listenport | 10050 |  |
@@ -575,6 +578,19 @@ Example of the "templates/userparameters/mysql.j2" file:
 ```
 UserParameter=mysql.ping_to,mysqladmin -uroot ping | grep -c alive
 ```
+
+# Drop-in configuration
+
+The packaged agent configuration ends with an `Include` of its `.d` directory, so a file in there overrides the package defaults.
+Writing the role's configuration as such a drop-in leaves the packaged configuration file unmodified (no conffile prompts on package upgrades, `dpkg --verify`/`rpm -V` stay clean):
+
+```yaml
+zabbix_agent2: true
+zabbix_agent_conf_file: /etc/zabbix/zabbix_agent2.d/00-custom.conf
+```
+
+The include directory that contains the drop-in is not rendered as `Include` (the agent would include the file recursively); the other include directories and the userparameter files keep working as before.
+To render no `Include` at all, set `zabbix_agent_include_dirs: []` together with `zabbix_agent_userparameters_dest` (e.g. `/etc/zabbix/zabbix_agent2.d`).
 
 # License
 
