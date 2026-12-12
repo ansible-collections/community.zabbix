@@ -17,6 +17,7 @@ zabbix_server_dbname: zabbix-server
 zabbix_server_dbschema: public
 
 zabbix_server_database_sqlload: true
+zabbix_server_database_providers_sqlload: true
 zabbix_server_database_timescaledb: false
 zabbix_server_database_timescaledb_force_schema: false
 zabbix_server_privileged_host: localhost
@@ -60,6 +61,7 @@ zabbix_server_fpinglocation: "{{ _zabbix_server_fpinglocation }}"
 zabbix_server_fping6location: "{{ _zabbix_server_fping6location }}"
 zabbix_server_historycachesize: 16M
 zabbix_server_historyindexcachesize: 4M
+zabbix_server_historyproviders: []
 zabbix_server_historystoragedateindex: false
 zabbix_server_historystoragetypes: uint,dbl,str,log,text
 zabbix_server_housekeepingfrequency: 1
@@ -82,6 +84,7 @@ zabbix_server_proxydatafrequency: 1
 zabbix_server_servicemanagersyncfrequency: 60
 zabbix_server_snmptrapperfile: /tmp/zabbix_traps.tmp
 zabbix_server_socketdir: /var/run/zabbix
+zabbix_server_sslcalocation: ""
 zabbix_server_sslcertlocation: ${datadir}/zabbix/ssl/certs
 zabbix_server_sslkeylocation: ${datadir}/zabbix/ssl/keys
 zabbix_server_startagentpollers: 1
@@ -106,9 +109,11 @@ zabbix_server_startproxypollers: 1
 zabbix_server_startreportwriters: 0
 zabbix_server_startsnmppollers: 1
 zabbix_server_startsnmptrapper: 0
+zabbix_server_starttelemetryquerypollers: 1
 zabbix_server_starttimers: 1
 zabbix_server_starttrappers: 5
 zabbix_server_startvmwarecollectors: 0
+zabbix_server_telemetryprovider: []
 zabbix_server_timeout: 3
 zabbix_server_tmpdir: /tmp
 zabbix_server_trappertimeout: 300
