@@ -4,6 +4,49 @@ community.zabbix Release Notes
 
 .. contents:: Topics
 
+v4.4.1
+======
+
+Release Summary
+---------------
+
+This patch release of the ``community.zabbix`` collection stops the ``zabbix_agent``, ``zabbix_proxy`` and ``zabbix_server`` roles from installing ``epel-release`` and ``selinux-policy-epel`` on EL10, which broke deployments without access to EPEL or CRB. ``zabbix-selinux-policy`` from the Zabbix repository now brings in the SELinux policy it needs.
+
+Bugfixes
+--------
+
+- zabbix_agent, zabbix_proxy, zabbix_server roles - no longer install ``epel-release`` and ``selinux-policy-epel`` on EL10. ``zabbix-selinux-policy`` now requires ``zabbix-selinux-policy-main`` or ``selinux-policy-targeted-extra`` itself (since 7.0.29, 7.4.13 and 8.0.0), so the zabbix SELinux module no longer needs the CRB repository or an upgrade of ``selinux-policy``. Zabbix 6.0 on EL10 is not covered (https://github.com/ansible-collections/community.zabbix/issues/1823).
+
+v4.4.0
+======
+
+Release Summary
+---------------
+
+This minor release of the ``community.zabbix`` collection fixes ``zabbix_token``, which dropped ``expires_at`` when creating a token and never enabled or disabled an existing one. ``expires_at`` now takes an ISO 8601 date, and the ``status`` option is renamed to ``enabled``. The ``zabbix_repo`` role can now manage EPEL, and the httpapi plugin now logs in again correctly when its Zabbix session is invalidated.
+
+Minor Changes
+-------------
+
+- zabbix_repo role - optionally install and enable EPEL on supported Red Hat family systems and exclude its Zabbix packages with ``zabbix_repo_manage_epel=true``. Disabled by default (https://github.com/ansible-collections/community.zabbix/pull/1816).
+- zabbix_token - ``expires_at`` now accepts an ISO 8601 date such as ``2033-05-18 00:00:00``, or ``never``. A date without an offset is taken as UTC (https://github.com/ansible-collections/community.zabbix/pull/1819).
+- zabbix_token - rename the boolean ``status`` option to ``enabled``, the common Ansible name for an enable/disable option. ``status`` keeps working as an alias (https://github.com/ansible-collections/community.zabbix/pull/1819).
+
+Deprecated Features
+-------------------
+
+- zabbix_token - giving ``expires_at`` as a Unix timestamp, as an integer or a string of digits, is deprecated and will be removed in community.zabbix 6.0.0. Give a date, or ``never`` in place of ``0`` (https://github.com/ansible-collections/community.zabbix/pull/1819).
+- zabbix_token - the ``status`` alias of ``enabled`` is deprecated and will be removed in community.zabbix 6.0.0 (https://github.com/ansible-collections/community.zabbix/pull/1819).
+
+Bugfixes
+--------
+
+- httpapi zabbix plugin - fix the re-login handling in ``send_request()``. It read the new auth token from ``self.connection._auth["auth"]``, a key that is never set anywhere in the plugin, always raising a ``KeyError``. On an even older release the same code path instead called ``json.loads()`` on the already-decoded request dict, raising a ``TypeError`` (the JSON object must be str, bytes or bytearray, not dict). Either way, any re-login triggered mid-session (e.g. after a Zabbix-side session invalidation) made every subsequent module call in the task fail with a cryptic connection error instead of transparently re-authenticating. The fix reuses ``self.auth`` (set by ``login()``) and follows the same Bearer-header-vs-``data['auth']`` branch used for the initial request, based on the Zabbix API version (https://github.com/ansible-collections/community.zabbix/issues/1642).
+- zabbix_agent role - setting ``zabbix_agent_listenip`` to an empty string now leaves ``ListenIP`` unset in the agent configuration and skips the address validation, instead of failing in that task (https://github.com/ansible-collections/community.zabbix/issues/1798).
+- zabbix_configuration, zabbix_template, zabbix_template_info modules and zabbix API request handling - import ``to_native`` and ``to_text`` from ``ansible.module_utils.common.text.converters`` instead of the deprecated ``ansible.module_utils._text``, which will be removed in ansible-core 2.24 (https://github.com/ansible-collections/community.zabbix/issues/1766).
+- zabbix_token - ``expires_at`` is now sent when a token is created. It was dropped, so the token never expired until a second run updated it (https://github.com/ansible-collections/community.zabbix/pull/1819).
+- zabbix_token - updating ``enabled`` (``status``) on an existing token now works. It reported a change on every run for an enabled token, and never changed a token from enabled to disabled or back (https://github.com/ansible-collections/community.zabbix/pull/1819).
+
 v4.3.0
 ======
 
