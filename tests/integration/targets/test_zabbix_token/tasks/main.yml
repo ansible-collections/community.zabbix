@@ -1,99 +1,147 @@
 ---
-- name: Create token
+- name: Create token and generate token string
   community.zabbix.zabbix_token:
     name: test token
     description: Admin test token
     username: Admin
-    status: true
-    expires_at: 1700000000
-    state: present
-  register: zbx_token
+    expires_at: "2033-05-18 03:33:20"
+    generate_token: true
+  register: _zbx_token
 
-- name: assert that token was created
-  ansible.builtin.assert:
+- name: Assert that token was created and has a value
+  assert:
     that:
-      - zbx_token is changed
+      - _zbx_token is changed
+      - _zbx_token.token | length > 0
 
-- name: Update token
+- name: Set expires_at to the same time in every form
   community.zabbix.zabbix_token:
     name: test token
-    description: Admin test token (Updated)
     username: Admin
-    status: false
-    expires_at: 0
-  register: zbx_token
+    enabled: true
+    expires_at: "{{ item }}"
+  loop:
+    - 2000000000  # 2033-05-18 03:33:20 UTC
+    - "2000000000"
+    - "2033-05-18 03:33:20"
+    - "2033-05-18T03:33:20+00:00"
+    - "2033-05-18T05:33:20+02:00"
+  register: _zbx_same
 
-- name: assert that token was updated
-  ansible.builtin.assert:
+- name: Assert that create set expires_at and every form matched it
+  assert:
     that:
-      - zbx_token is changed
+      - _zbx_same.results | select('changed') | list | length == 0
 
-- name: Update token (not changes)
+# Not in a loop: looped results do not keep deprecations.
+- name: Set expires_at to the same time as a timestamp
   community.zabbix.zabbix_token:
     name: test token
-    description: Admin test token (Updated)
+    username: Admin
+    expires_at: 2000000000
+  register: _zbx_timestamp
+
+- name: Assert that a timestamp is deprecated
+  assert:
+    that:
+      - _zbx_timestamp is not changed
+      - _zbx_timestamp.deprecations | length == 1
+
+- name: Set expires_at to something that is not a date
+  community.zabbix.zabbix_token:
+    name: test token
+    username: Admin
+    expires_at: next tuesday
+  register: _zbx_invalid
+  ignore_errors: true
+
+- name: Assert that an invalid expires_at fails
+  assert:
+    that:
+      - _zbx_invalid is failed
+      - "'Invalid expires_at' in _zbx_invalid.msg"
+
+- name: Update description, twice, and back
+  community.zabbix.zabbix_token:
+    name: test token
+    description: "{{ item }}"
+    username: Admin
+  loop:
+    - Admin test token (Updated)
+    - Admin test token (Updated)
+    - Admin test token
+  register: _zbx_description
+
+- name: Assert that description changed, did not change, and changed back
+  assert:
+    that:
+      - _zbx_description.results | map(attribute='changed') | list == [true, false, true]
+
+- name: Update expires_at to a date, the same time with an offset, and never
+  community.zabbix.zabbix_token:
+    name: test token
+    username: Admin
+    expires_at: "{{ item }}"
+  loop:
+    - "2034-01-01"
+    - "2034-01-01T00:00:00+00:00"
+    - never
+  register: _zbx_expires
+
+- name: Assert that a bare date means midnight UTC, and never changes it
+  assert:
+    that:
+      - _zbx_expires.results | map(attribute='changed') | list == [true, false, true]
+
+- name: Re-generate token string
+  community.zabbix.zabbix_token:
+    name: test token
+    username: Admin
+    generate_token: true
+  register: _zbx_new_token
+
+- name: Assert that a new token string was generated
+  assert:
+    that:
+      - _zbx_new_token is changed
+      - _zbx_new_token.token != _zbx_token.token
+
+- name: Disable token, twice, and enable it again
+  community.zabbix.zabbix_token:
+    name: test token
+    username: Admin
+    enabled: "{{ item }}"
+  loop: [false, false, true]
+  register: _zbx_enabled
+
+- name: Assert that enabled changed, did not change, and changed back
+  assert:
+    that:
+      - _zbx_enabled.results | map(attribute='changed') | list == [true, false, true]
+
+- name: Disable token through the deprecated status alias
+  community.zabbix.zabbix_token:
+    name: test token
     username: Admin
     status: false
-    expires_at: 0
-  register: zbx_token
+  register: _zbx_status
 
-- name: assert that token was NOT updated
-  ansible.builtin.assert:
+- name: Assert that status works and is deprecated
+  assert:
     that:
-      - not zbx_token is changed
+      - _zbx_status is changed
+      - _zbx_status.deprecations | length == 1
 
 - name: Delete token
   community.zabbix.zabbix_token:
     name: test token
     username: Admin
     state: absent
-  register: zbx_token
+  loop: [first, again]
+  register: _zbx_delete
 
-- name: assert that token was deleted
-  ansible.builtin.assert:
+- name: Assert that token was deleted once
+  assert:
     that:
-      - zbx_token is changed
-
-- name: Delete token (already deleted)
-  community.zabbix.zabbix_token:
-    name: test token
-    username: Admin
-    state: absent
-  register: zbx_token
-
-- name: assert that token was not deleted
-  ansible.builtin.assert:
-    that:
-      - not zbx_token is changed
-
-- name: Create token with generating token
-  community.zabbix.zabbix_token:
-    name: test token
-    username: Admin
-    generate_token: true
-  register: zbx_token
-
-- name: assert that token was created
-  ansible.builtin.assert:
-    that:
-      - zbx_token is changed
-
-- name: Re-generate token
-  community.zabbix.zabbix_token:
-    name: test token
-    username: Admin
-    generate_token: true
-  register: zbx_new_token
-
-- name: assert that token was updated
-  ansible.builtin.assert:
-    that:
-      - zbx_token is changed
-      - zbx_token.token != zbx_new_token.token
-
-- name: Delete token
-  community.zabbix.zabbix_token:
-    name: test token
-    username: Admin
-    state: absent
-  register: zbx_token
+      - _zbx_delete.results[0] is changed
+      - _zbx_delete.results[1] is not changed
