@@ -73,7 +73,7 @@
 
     - name: "Apply Firewall rule"
       community.windows.win_firewall_rule:
-        name: "{{ zabbix_agent_win_service }}"
+        name: "{{ zabbix_agent_service }}"
         localport: "{{ zabbix_agent_listenport }}"
         action: allow
         direction: in
@@ -87,7 +87,7 @@
 
 - name: "Ensure zabbix-agent is enabled and running"
   ansible.windows.win_service:
-    name: "{{ zabbix_agent_win_service }}"
+    name: "{{ zabbix_agent_service }}"
     state: started
     start_mode: "{{ zabbix_agent_service_start_mode | default('delayed') }}"
     failure_actions: "{{ zabbix_agent_service_failure_actions | default(omit) }}"

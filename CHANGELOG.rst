@@ -4,6 +4,19 @@ community.zabbix Release Notes
 
 .. contents:: Topics
 
+v4.4.1
+======
+
+Release Summary
+---------------
+
+This patch release of the ``community.zabbix`` collection stops the ``zabbix_agent``, ``zabbix_proxy`` and ``zabbix_server`` roles from installing ``epel-release`` and ``selinux-policy-epel`` on EL10, which broke deployments without access to EPEL or CRB. ``zabbix-selinux-policy`` from the Zabbix repository now brings in the SELinux policy it needs.
+
+Bugfixes
+--------
+
+- zabbix_agent, zabbix_proxy, zabbix_server roles - no longer install ``epel-release`` and ``selinux-policy-epel`` on EL10. ``zabbix-selinux-policy`` now requires ``zabbix-selinux-policy-main`` or ``selinux-policy-targeted-extra`` itself (since 7.0.29, 7.4.13 and 8.0.0), so the zabbix SELinux module no longer needs the CRB repository or an upgrade of ``selinux-policy``. Zabbix 6.0 on EL10 is not covered (https://github.com/ansible-collections/community.zabbix/issues/1823).
+
 v4.4.0
 ======
 

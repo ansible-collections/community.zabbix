@@ -1,0 +1,2 @@
+deprecated_features:
+  - zabbix_agent role - ``zabbix_agent_win_service`` is deprecated, use ``zabbix_agent_service`` instead. ``zabbix_agent_win_service`` will be removed in community.zabbix 5.0.0.
