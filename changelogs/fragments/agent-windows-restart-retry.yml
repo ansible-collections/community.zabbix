@@ -1,0 +1,5 @@
+---
+minor_changes:
+  - >-
+    zabbix_agent - retry the Windows service restart handler on transient failures
+    using the default ``until``/``retries`` behavior (3 attempts, 5 second delay).
