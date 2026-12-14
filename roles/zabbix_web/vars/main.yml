@@ -5,9 +5,13 @@ _zabbix_web_renamed_vars:
   zabbix_api_server_url: zabbix_web_vhost_name
   zabbix_url_aliases: zabbix_web_vhost_aliases
 
-_zabbix_server_database_default_port:
+_zabbix_web_database_default_port:
   mysql: 3306
   pgsql: 5432
+
+_zabbix_web_db_type:
+  mysql: MYSQL
+  pgsql: POSTGRESQL
 
 _zabbix_web_os_key: "{{ (ansible_facts.os_family in ['RedHat', 'Suse']) | ternary(ansible_facts.os_family, ansible_facts.distribution) }}-{{ ansible_facts.distribution_major_version }}"
 _zabbix_web_valid_versions:

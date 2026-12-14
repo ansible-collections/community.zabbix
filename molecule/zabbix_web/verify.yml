@@ -19,7 +19,7 @@
         _php_suffix: "{{ (ansible_facts.os_family == 'Suse' and zabbix_web_version is version('7.0', '>=')) | ternary('-php8', '') }}"
         _web_pkg_map:
           Debian: "zabbix-frontend-php"
-        _web_pkg_name: "{{ _web_pkg_map[ansible_facts.os_family] | default('zabbix-web-' ~ zabbix_server_database) }}"
+        _web_pkg_name: "{{ _web_pkg_map[ansible_facts.os_family] | default('zabbix-web-' ~ zabbix_web_database) }}"
         _conf_pkg_name: "zabbix-{{ zabbix_web_http_server }}-conf{{ _php_suffix }}"
 
     - name: Stat zabbix.conf.php

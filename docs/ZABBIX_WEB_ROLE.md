@@ -206,15 +206,20 @@ Selinux changes will be installed based on the status of selinux running on the 
 ### Zabbix Server
 
 * `zabbix_server_name`: The name of the Zabbix Server.
-* `zabbix_server_database`: The type of database used. Can be: mysql or pgsql
 * `zabbix_server_hostname`: The hostname on which the zabbix-server is running. Default set to: {{ inventory_hostname }}
 * `zabbix_server_listenport`: On which port the Zabbix Server is available. Default: 10051
-* `zabbix_server_dbhost`: The hostname on which the database is running.
-* `zabbix_server_dbname`: The database name which is used by the Zabbix Server.
-* `zabbix_server_dbuser`: The database username which is used by the Zabbix Server.
-* `zabbix_server_dbpassword`: The database user password which is used by the Zabbix Server.
-* `zabbix_server_dbport`: The database port which is used by the Zabbix Server.
-* `zabbix_server_dbencryption`: Use encryption with the database connection
+
+The database variables tell the frontend how to reach the Zabbix database. Each one falls back to the `zabbix_server_*` variable of the same name (for example `zabbix_web_dbuser` to `zabbix_server_dbuser`), so values set for the `zabbix_server` role also apply here. Set the `zabbix_web_*` variable to override it for the frontend only.
+
+* `zabbix_web_database`: The type of database used. Can be: `mysql` or `pgsql`. Falls back to `zabbix_server_database`. Default: `pgsql`
+* `zabbix_web_dbuser`: The database username. Falls back to `zabbix_server_dbuser`. Default: `zabbix-server`
+* `zabbix_web_dbpassword`: The database user password. Falls back to `zabbix_server_dbpassword`. Default: `zabbix-server`
+* `zabbix_web_dbhost`: The hostname on which the database is running. Falls back to `zabbix_server_dbhost`. Default: `localhost`
+* `zabbix_web_dbport`: The database port. Falls back to `zabbix_server_dbport`. Default: `5432` for pgsql, `3306` for mysql
+* `zabbix_web_dbname`: The database name. Falls back to `zabbix_server_dbname`. Default: `zabbix-server`
+* `zabbix_web_dbschema`: The database schema. Falls back to `zabbix_server_dbschema`. Default: `public`
+* `zabbix_web_dbencryption`: Use encryption with the database connection. Falls back to `zabbix_server_dbencryption`. Default: `false`
+* `zabbix_web_dbverifyhost`: Verify the database host name against its certificate. Falls back to `zabbix_server_dbverifyhost`. Default: `false`
 
 The following properties are related when using Elasticsearch for history storage:
 
@@ -275,13 +280,11 @@ When there is one host running both Zabbix Server and the Zabbix Web (Running My
     - role: geerlingguy.php
     - role: community.zabbix.zabbix_server
       zabbix_server_database: mysql
-      zabbix_db_type_long: mysql
       zabbix_server_dbport: 3306
     - role: community.zabbix.zabbix_web
       zabbix_web_vhost_name: zabbix.mydomain.com
-      zabbix_server_database: mysql
-      zabbix_db_type_long: mysql
-      zabbix_server_dbport: 3306
+      zabbix_web_database: mysql
+      zabbix_web_dbport: 3306
 ```
 
 ## Multi host setup
@@ -294,7 +297,6 @@ This is a two host setup. On one host (Named: "zabbix-server") the Zabbix Server
   roles:
     - role: community.zabbix.zabbix_server
       zabbix_server_database: mysql
-      zabbix_db_type_long: mysql
       zabbix_server_dbport: 3306
 
 - hosts: zabbix-web
@@ -305,9 +307,8 @@ This is a two host setup. On one host (Named: "zabbix-server") the Zabbix Server
     - role: community.zabbix.zabbix_web
       zabbix_web_vhost_name: zabbix.mydomain.com
       zabbix_server_hostname: zabbix-server
-      zabbix_server_database: mysql
-      zabbix_db_type_long: mysql
-      zabbix_server_dbport: 3306
+      zabbix_web_database: mysql
+      zabbix_web_dbport: 3306
 ```
 
 ## Adding Environment Variables for zabbix_web
@@ -332,9 +333,8 @@ zabbix.conf.php, for example to add LDAP CA certificates. To do this add a `zabb
     - role: community.zabbix.zabbix_web
       zabbix_web_vhost_name: zabbix.mydomain.com
       zabbix_server_hostname: zabbix-server
-      zabbix_server_database: mysql
-      zabbix_db_type_long: mysql
-      zabbix_server_dbport: 3306
+      zabbix_web_database: mysql
+      zabbix_web_dbport: 3306
       zabbix_web_env:
         LDAPTLS_CACERT: /etc/ssl/certs/ourcert.pem
 ```

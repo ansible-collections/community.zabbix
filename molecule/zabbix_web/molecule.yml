@@ -80,10 +80,10 @@ provisioner:
     group_vars:
       all:
         ansible_connection: community.docker.docker
-        zabbix_server_dbuser: zabbix
-        zabbix_server_dbpassword: zabbix
-        zabbix_server_dbhost: "{{ inventory_hostname }}-db"
-        zabbix_server_dbname: zabbix
+        zabbix_web_dbuser: zabbix
+        zabbix_web_dbpassword: zabbix
+        zabbix_web_dbhost: "{{ inventory_hostname }}-db"
+        zabbix_web_dbname: zabbix
         zabbix_web_vhost_name: "{{ inventory_hostname }}"
       v80:
         zabbix_web_version: "8.0"
@@ -94,9 +94,9 @@ provisioner:
       v60:
         zabbix_web_version: "6.0"
       mysql:
-        zabbix_server_database: mysql
+        zabbix_web_database: mysql
       pgsql:
-        zabbix_server_database: pgsql
+        zabbix_web_database: pgsql
       apache:
         zabbix_web_http_server: apache
       nginx:
