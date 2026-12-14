@@ -15,7 +15,7 @@ _zabbix_php_fpm_dir: /etc/php-fpm.d
 _zabbix_php_fpm_listen: /run/php-fpm/zabbix.sock
 _zabbix_php_fpm_session: /var/lib/php/session
 
-_zabbix_web_package: "zabbix-web-{{ zabbix_server_database }}-{{ zabbix_web_version }}.{{ zabbix_web_version_minor }}"
+_zabbix_web_package: "zabbix-web-{{ zabbix_web_database }}-{{ zabbix_web_version }}.{{ zabbix_web_version_minor }}"
 _zabbix_web_conf_package: "zabbix-{{ zabbix_web_http_server }}-conf-{{ zabbix_web_version }}.{{ zabbix_web_version_minor }}"
 
 _zabbix_web_disable_repo:

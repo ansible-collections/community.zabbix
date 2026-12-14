@@ -73,15 +73,15 @@ zabbix_web_php_fpm_max_requests: 200
 zabbix_web_custom_zabbix_conf_php: ""
 
 # Database
-zabbix_server_database: pgsql
-zabbix_server_dbuser: zabbix-server
-zabbix_server_dbpassword: zabbix-server
-zabbix_server_dbhost: localhost
-zabbix_server_dbport: "{{ _zabbix_server_database_default_port[zabbix_server_database] }}"
-zabbix_server_dbname: zabbix-server
-zabbix_server_dbschema: public
-zabbix_server_dbencryption: false
-zabbix_server_dbverifyhost: false
+zabbix_web_database: "{{ zabbix_server_database | default('pgsql') }}"
+zabbix_web_dbuser: "{{ zabbix_server_dbuser | default('zabbix-server') }}"
+zabbix_web_dbpassword: "{{ zabbix_server_dbpassword | default('zabbix-server') }}"
+zabbix_web_dbhost: "{{ zabbix_server_dbhost | default('localhost') }}"
+zabbix_web_dbport: "{{ zabbix_server_dbport | default(_zabbix_web_database_default_port[zabbix_web_database]) }}"
+zabbix_web_dbname: "{{ zabbix_server_dbname | default('zabbix-server') }}"
+zabbix_web_dbschema: "{{ zabbix_server_dbschema | default('public') }}"
+zabbix_web_dbencryption: "{{ zabbix_server_dbencryption | default(false) }}"
+zabbix_web_dbverifyhost: "{{ zabbix_server_dbverifyhost | default(false) }}"
 
 # Yum/APT Variables
 zabbix_web_version_minor: "*"
