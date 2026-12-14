@@ -52,6 +52,8 @@
     src: agent.conf.j2
     dest: "{{ zabbix_agent_conf_file }}"
   notify: Restart zabbix-agent
+  tags:
+    - config
 
 - name: "Create include dirs zabbix-agent"
   ansible.windows.win_file:
@@ -94,3 +96,5 @@
     failure_reset_period_sec: "{{ zabbix_agent_service_failure_reset_period_sec | default(omit) }}"
   register: _zabbix_agent_service_started
   until: _zabbix_agent_service_started is succeeded
+  tags:
+    - service

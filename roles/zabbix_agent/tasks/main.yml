@@ -71,6 +71,9 @@
     - "configure{% if zabbix_agent_docker %}-Docker{% endif %}.yml"
   loop_control:
     loop_var: _configure_tasks_file
+  tags:
+    - config
+    - service
 
 - name: "Run the API calls to Zabbix Server"
   vars:
