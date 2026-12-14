@@ -1,0 +1,6 @@
+---
+minor_changes:
+  - >-
+    zabbix_agent role - userparameters and their scripts are now installed as part of the
+    configuration step, before the agent service is started. On a fresh install the agent
+    starts with them in place instead of being restarted again at the end of the play.

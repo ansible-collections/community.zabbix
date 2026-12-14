@@ -39,6 +39,12 @@
     - config
     - service
 
+- name: "Install userparameters"
+  import_tasks: userparameter.yml
+  when: zabbix_agent_userparameters | default([]) | length > 0
+  tags:
+    - config
+
 - name: "Ensure Zabbix Docker container is running"
   community.docker.docker_container:
     name: "{{ zabbix_agent_docker_name }}"
