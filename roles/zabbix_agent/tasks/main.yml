@@ -93,9 +93,3 @@
     - (zabbix_api_create_hostgroup | bool) or (zabbix_api_create_hosts | bool)
   tags:
     - api
-
-- name: "Including userparameters"
-  ansible.builtin.include_tasks: "userparameter.yml"
-  when: zabbix_agent_userparameters | default ([]) | length > 0
-  tags:
-    - config
