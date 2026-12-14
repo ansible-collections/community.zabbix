@@ -24,6 +24,9 @@
   when:
     - zabbix_agent_tlsaccept is search('psk') or
       zabbix_agent_tlsconnect is search('psk')
+  tags:
+    - config
+    - service
 
 - name: "Add zabbix_agent_tlspskfile to volume mount"
   ansible.builtin.set_fact:
@@ -32,6 +35,9 @@
   when:
     - zabbix_agent_tlsaccept is search('psk') or
       zabbix_agent_tlsconnect is search('psk')
+  tags:
+    - config
+    - service
 
 - name: "Ensure Zabbix Docker container is running"
   community.docker.docker_container:
@@ -49,3 +55,6 @@
     http_proxy: "{{ zabbix_http_proxy | default('') }}"
     https_proxy: "{{ zabbix_https_proxy | default('') }}"
   become: true
+  tags:
+    - config
+    - service
