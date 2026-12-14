@@ -1,4 +1,20 @@
 ---
+# Deprecated variable names, to be removed in community.zabbix 5.0.0
+_zabbix_agent_renamed_vars:
+  enable_version_check: zabbix_agent_version_check
+  zabbix_agent_logfile: zabbix_agent_log_file
+  zabbix_agent_package: zabbix_agent_packages
+  zabbix_agent_win_download_url: zabbix_agent_download_url
+  zabbix_agent_win_install_dir_conf: zabbix_agent_conf_dir
+  zabbix_agent_win_package: zabbix_agent_download_url
+  zabbix_agent_win_service: zabbix_agent_service
+  zabbix_mac_download_link: zabbix_agent_download_url
+  zabbix_mac_download_url: zabbix_agent_download_url
+  zabbix_mac_package: zabbix_agent_download_url
+  zabbix_win_download_link: zabbix_agent_download_url
+  zabbix_win_download_url: zabbix_agent_download_url
+  zabbix_win_package: zabbix_agent_download_url
+
 _zabbix_agent_agentd_include_dirs:
   - "{{ zabbix_agent_conf_dir }}/zabbix_agentd.d"
 _zabbix_agent_agent2_include_dirs:
