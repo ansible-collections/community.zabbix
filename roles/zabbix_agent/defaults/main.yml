@@ -13,6 +13,7 @@ zabbix_agent_packages:
 zabbix_agent_package_state: present
 zabbix_agent_get_package: "{{ _zabbix_agent_get_package | default('zabbix-get') }}"
 zabbix_agent_sender_package: "{{ _zabbix_agent_sender_package | default('zabbix-sender') }}"
+zabbix_agent_install_tools: "{{ _zabbix_agent_install_tools | default(not (zabbix_agent_install_agent_only | default(false) | bool)) }}"
 zabbix_agent_selinux: false
 zabbix_agent_conf_dir: "{{ _zabbix_agent_conf_dir | default('/etc/zabbix') }}"
 zabbix_agent_conf_file: "{{ zabbix_agent_conf_dir }}/{{ zabbix_agent2 | ternary('zabbix_agent2.conf', 'zabbix_agentd.conf') }}"
@@ -64,8 +65,6 @@ zabbix_agent_startagents: 3
 
 # Selinux related vars
 selinux_allow_zabbix_run_sudo: false
-
-zabbix_agent_install_agent_only: false
 
 # Zabbix API stuff
 zabbix_api_use_ssl: false
