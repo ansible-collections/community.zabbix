@@ -1,8 +1,8 @@
 ---
 - name: "Installing zabbix-{agent,get,sender}"
-  ansible.builtin.package:
-    name: "{{ item.name }}"
-    state: "{{ item.state }}"
+  package:
+    name: "{{ _zabbix_agent_all_packages }}"
+    state: "{{ zabbix_agent_package_state }}"
     update_cache: true
     disablerepo: "{{ zabbix_agent_disable_repo | default(_zabbix_agent_disable_repo | default(omit)) }}"
     install_recommends: "{{ zabbix_apt_install_recommends | default(_zabbix_agent_install_recommends | default(omit)) }}"
@@ -14,10 +14,12 @@
   become: true
   tags:
     - install
-  loop:
-    - name: "{{ zabbix_agent_packages }}"
-      state: "{{ zabbix_agent_package_state }}"
-    - name: "{{ zabbix_agent_get_package }}"
-      state: "{{ zabbix_agent_install_agent_only | ternary('absent', zabbix_agent_package_state) }}"
-    - name: "{{ zabbix_agent_sender_package }}"
-      state: "{{ zabbix_agent_install_agent_only | ternary('absent', zabbix_agent_package_state) }}"
+
+- name: "Removing zabbix-{get,sender}"
+  package:
+    name: "{{ _zabbix_agent_tools_packages }}"
+    state: absent
+  become: true
+  when: zabbix_agent_install_agent_only | bool
+  tags:
+    - install

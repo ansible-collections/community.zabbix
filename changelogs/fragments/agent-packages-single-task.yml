@@ -1,0 +1,7 @@
+---
+bugfixes:
+  - >-
+    zabbix_agent role - ``zabbix_agent_install_agent_only`` set to the string ``"false"``, as
+    ``-e zabbix_agent_install_agent_only=false`` does, no longer removes zabbix-get and
+    zabbix-sender. The agent, zabbix-get and zabbix-sender are now installed with a single
+    package task.
