@@ -3,7 +3,7 @@
   package:
     name: "{{ _zabbix_agent_all_packages }}"
     state: "{{ zabbix_agent_package_state }}"
-    update_cache: true
+    update_cache: "{{ _zabbix_agent_update_cache | default(true) }}"
     disablerepo: "{{ zabbix_agent_disable_repo | default(_zabbix_agent_disable_repo | default(omit)) }}"
     install_recommends: "{{ zabbix_apt_install_recommends | default(_zabbix_agent_install_recommends | default(omit)) }}"
   environment:

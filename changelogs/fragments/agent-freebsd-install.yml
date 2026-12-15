@@ -1,0 +1,5 @@
+---
+trivial:
+  - >-
+    zabbix_agent role - install the FreeBSD packages with the same task as on other systems,
+    instead of a separate task file.
