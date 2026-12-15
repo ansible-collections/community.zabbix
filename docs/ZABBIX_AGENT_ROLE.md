@@ -146,7 +146,8 @@ Selinux changes will be installed based on the status of selinux running on the 
 * `zabbix_agent_get_package`: The name of the zabbix-get package. Default: `zabbix-get`.
 * `zabbix_agent_include_dirs`: Default: `zabbix_agentd.d` (agent2: `zabbix_agent2.d` and `zabbix_agent2.d/plugins.d`) in `zabbix_agent_conf_dir`. Directories the configuration includes `*.conf` files from. Userparameters are put in the first one. To write the configuration as a drop-in, with `zabbix_agent_conf_file` in the include directory of the package's configuration, set this to `[]` or to directories other than that of the drop-in, so it does not include itself. With `[]`, userparameters are put in the first include directory of the package's configuration.
 * `zabbix_agent_include_mode`: The mode for the directories mentioned above.
-* `zabbix_agent_install_agent_only`: Only install the Zabbix Agent and not the `zabbix-sender` and `zabbix-get` packages. Default: `False`
+* `zabbix_agent_install_agent_only`: **Deprecated.** Use `zabbix_agent_install_tools` instead, with the opposite value. Will be removed in community.zabbix 5.0.0.
+* `zabbix_agent_install_tools`: Install the `zabbix-get` and `zabbix-sender` packages; `False` removes them. Default: `True`.
 * `zabbix_agent_package_remove`: If `zabbix_agent2: True` and you want to remove the old installation. Default: `False`.
 * `zabbix_agent_package_state`: If Zabbix-agent needs to be `present` (default) or `latest`.
 * `zabbix_agent_packages`: List of packages to install. Defaults to `[zabbix-agent]` or `[zabbix-agent2]` depending on `zabbix_agent2`. Use this to add agent2 plugin packages:

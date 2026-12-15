@@ -20,6 +20,6 @@
     name: "{{ _zabbix_agent_tools_packages }}"
     state: absent
   become: true
-  when: zabbix_agent_install_agent_only | bool
+  when: not (zabbix_agent_install_tools | bool)
   tags:
     - install
