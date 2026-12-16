@@ -41,7 +41,6 @@
 
 - name: "Install userparameters"
   import_tasks: deploy-files.yml
-  when: zabbix_agent_userparameters | default([]) | length > 0
   tags:
     - config
 

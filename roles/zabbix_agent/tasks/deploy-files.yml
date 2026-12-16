@@ -1,4 +1,34 @@
 ---
+- name: Create scripts dir
+  when: zabbix_agent_script_files | length > 0
+  become: true
+  file:
+    state: directory
+    path: "{{ zabbix_agent_script_dir }}"
+    mode: "0755"
+    owner: root
+    group: "{{ _zabbix_agent_root_group | default('root') }}"
+
+# The agent runs a script anew on every call, so a changed script needs no restart
+- name: Deploy scripts
+  copy:
+    src: "{{ (item.content is defined or _is_template) | ternary(omit, _src) }}"
+    # ternary looks up both values, so a lookup needs the inline if
+    content: "{{ item.content if item.content is defined else lookup('template', _src) if _is_template else omit }}"
+    # without a name, copy names the file, or the directory, after src
+    dest: "{{ item.dir | default(zabbix_agent_script_dir) }}/{{ _name }}"
+    mode: "0755"
+    owner: root
+    group: "{{ _zabbix_agent_root_group | default('root') }}"
+  vars:
+    _src: "{{ item.src | default('') }}"
+    _is_template: "{{ _src is search('\\.j2$') }}"
+    _name: "{{ item.name | default(_is_template | ternary(_src | basename | regex_replace('\\.j2$', ''), '')) }}"
+  loop: "{{ zabbix_agent_script_files }}"
+  loop_control:
+    label: "{{ item.name | default(item.src) }}"
+  become: true
+
 - block:
     - notify:
         - Restart zabbix-agent
@@ -11,13 +41,4 @@
             owner: zabbix
             group: zabbix
             mode: "0644"
-          loop: "{{ zabbix_agent_userparameters }}"
-
-        - name: Install user-defined scripts
-          ansible.builtin.copy:
-            src: "{{ zabbix_agent_userparameters_scripts_src }}/{{ item.scripts_dir }}"
-            dest: /etc/zabbix/scripts/
-            owner: zabbix
-            group: zabbix
-            mode: "0755"
-          loop: "{{ zabbix_agent_userparameters | selectattr('scripts_dir', 'defined') }}"
+          loop: "{{ zabbix_agent_userparameters | default([]) }}"
