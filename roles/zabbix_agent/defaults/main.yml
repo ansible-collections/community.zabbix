@@ -96,7 +96,11 @@ zabbix_agent_interfaces:
 
 # statusportzabbix_agent_zabbix_alias: # Deprecate after 3.0
 zabbix_agent_userparameters_templates_src: "userparameters"
-zabbix_agent_userparameters_scripts_src: "scripts"
+zabbix_agent_script_dir: "{{ _zabbix_agent_script_dir | default((zabbix_agent_userparameters is defined) | ternary('/etc/zabbix/scripts', '/usr/local/libexec/zabbix')) }}"
+# The scripts_dir of the deprecated zabbix_agent_userparameters, converted in
+# vars/main.yml. Set zabbix_agent_script_files to [] when
+# zabbix_agent_userparameters is removed.
+zabbix_agent_script_files: "{{ _zabbix_agent_script_files }}"
 zabbix_agent_chassis: false
 
 # IPMI settings

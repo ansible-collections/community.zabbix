@@ -65,8 +65,35 @@
   tags:
     - config
 
+- name: Create scripts dir
+  when: zabbix_agent_script_files | length > 0
+  ansible.windows.win_file:
+    state: directory
+    path: "{{ zabbix_agent_script_dir }}"
+  tags:
+    - config
+
+# The agent runs a script anew on every call, so a changed script needs no restart
+- name: Deploy scripts
+  ansible.windows.win_copy:
+    src: "{{ (item.content is defined or _is_template) | ternary(omit, _src) }}"
+    # ternary looks up both values, so a lookup needs the inline if.
+    # The lookup renders LF and win_copy writes content as is, so
+    # convert to CRLF, as win_template does.
+    content: "{{ (item.content if item.content is defined else lookup('template', _src) if _is_template else omit) | regex_replace('\\r?\\n', '\\r\\n') }}"
+    # without a name, win_copy names the file, or the directory, after src
+    dest: "{{ item.dir | default(zabbix_agent_script_dir) }}/{{ _name }}"
+  vars:
+    _src: "{{ item.src | default('') }}"
+    _is_template: "{{ _src is search('\\.j2$') }}"
+    _name: "{{ item.name | default(_is_template | ternary(_src | basename | regex_replace('\\.j2$', ''), '')) }}"
+  loop: "{{ zabbix_agent_script_files }}"
+  loop_control:
+    label: "{{ item.name | default(item.src) }}"
+  tags:
+    - config
+
 - name: Install userparameters
-  when: zabbix_agent_userparameters | default([]) | length > 0
   notify:
     - Restart zabbix-agent
   tags:
@@ -76,13 +103,7 @@
       ansible.windows.win_template:
         src: "{{ zabbix_agent_userparameters_templates_src }}/{{ item.name }}.j2"
         dest: '{{ _zabbix_agent_include_dir }}/{{ item.name }}.conf'
-      loop: "{{ zabbix_agent_userparameters | rejectattr('scripts_dir', 'defined') }}"
-
-    - name: Windows | Install user-defined scripts
-      ansible.windows.win_copy:
-        src: "{{ zabbix_agent_userparameters_scripts_src }}/{{ item.scripts_dir }}"
-        dest: '{{ zabbix_agent_win_install_dir }}\scripts\'
-      loop: "{{ zabbix_agent_userparameters | selectattr('scripts_dir', 'defined') }}"
+      loop: "{{ zabbix_agent_userparameters | default([]) }}"
 
 - name: Toggle firewall
   when: zabbix_win_firewall_management
