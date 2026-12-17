@@ -144,7 +144,8 @@ Selinux changes will be installed based on the status of selinux running on the 
 * `zabbix_agent_conf_mode`: Default: `0644`. The "mode" for the Zabbix configuration file.
 * `zabbix_agent_detect_ip`: Default `true`. When set to `false`, it won't detect available ip addresses on the host and no need for the Python module `netaddr` to be installed.
 * `zabbix_agent_get_package`: The name of the zabbix-get package. Default: `zabbix-get`.
-* `zabbix_agent_include_mode`: The mode for the directory mentioned above.
+* `zabbix_agent_include_dirs`: Default: `zabbix_agentd.d` (agent2: `zabbix_agent2.d` and `zabbix_agent2.d/plugins.d`) in `zabbix_agent_conf_dir`. Directories the configuration includes `*.conf` files from. Userparameters are put in the first one. To write the configuration as a drop-in, with `zabbix_agent_conf_file` in the include directory of the package's configuration, set this to `[]` or to directories other than that of the drop-in, so it does not include itself. With `[]`, userparameters are put in the first include directory of the package's configuration.
+* `zabbix_agent_include_mode`: The mode for the directories mentioned above.
 * `zabbix_agent_install_agent_only`: Only install the Zabbix Agent and not the `zabbix-sender` and `zabbix-get` packages. Default: `False`
 * `zabbix_agent_package_remove`: If `zabbix_agent2: True` and you want to remove the old installation. Default: `False`.
 * `zabbix_agent_package_state`: If Zabbix-agent needs to be `present` (default) or `latest`.
@@ -345,7 +346,7 @@ The following table lists all variables that are exposed to modify the configura
 | HostMetadataItem | zabbix_agent_hostmetadataitem |  |  |
 | Hostname | zabbix_agent_hostname |  | `{{ inventory_hostname }}` |
 | HostnameItem | zabbix_agent_hostnameitem |  |  |
-| Include | zabbix_agent_include_dir | /etc/zabbix/`{{ agent version specific }}`.d/*.conf |  |
+| Include | zabbix_agent_include_dirs | /etc/zabbix/`{{ agent version specific }}`.d/*.conf |  |
 | ListenBacklog | zabbix_agent_listenbacklog |  | Agent Only |
 | ListenIP | zabbix_agent_listenip | 0.0.0.0  | `""` leaves ListenIP unset (agent default, all interfaces) |
 | ListenPort | zabbix_agent_listenport | 10050 |  |
