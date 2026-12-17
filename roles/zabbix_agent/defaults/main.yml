@@ -35,6 +35,10 @@ zabbix_agent_forceactivechecksonstart: false
 zabbix_agent_heartbeatfrequency: 60
 zabbix_agent_hostname: "{{ inventory_hostname }}"
 zabbix_agent_include_dirs: "{{ _zabbix_agent_include_dirs }}"
+# The deprecated zabbix_agent_userparameters, converted in vars/main.yml.
+# Set zabbix_agent_include_files to [] when zabbix_agent_userparameters is
+# removed.
+zabbix_agent_include_files: "{{ _zabbix_agent_include_files }}"
 zabbix_agent_include_mode: "0755"
 zabbix_agent_listenip: 0.0.0.0
 zabbix_agent_listenport: 10050
@@ -95,7 +99,6 @@ zabbix_agent_interfaces:
     port: "{{ zabbix_agent_listenport }}"
 
 # statusportzabbix_agent_zabbix_alias: # Deprecate after 3.0
-zabbix_agent_userparameters_templates_src: "userparameters"
 zabbix_agent_script_dir: "{{ _zabbix_agent_script_dir | default((zabbix_agent_userparameters is defined) | ternary('/etc/zabbix/scripts', '/usr/local/libexec/zabbix')) }}"
 # The scripts_dir of the deprecated zabbix_agent_userparameters, converted in
 # vars/main.yml. Set zabbix_agent_script_files to [] when

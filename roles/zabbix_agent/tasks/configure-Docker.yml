@@ -39,7 +39,7 @@
     - config
     - service
 
-- name: "Install userparameters"
+- name: "Deploy scripts and include files"
   import_tasks: deploy-files.yml
   tags:
     - config

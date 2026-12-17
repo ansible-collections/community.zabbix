@@ -5,7 +5,9 @@ _zabbix_agent_renamed_vars:
   zabbix_agent_install_agent_only: zabbix_agent_install_tools (with the opposite value)
   zabbix_agent_logfile: zabbix_agent_log_file
   zabbix_agent_package: zabbix_agent_packages
+  zabbix_agent_userparameters: zabbix_agent_include_files and zabbix_agent_script_files
   zabbix_agent_userparameters_scripts_src: zabbix_agent_script_files
+  zabbix_agent_userparameters_templates_src: zabbix_agent_include_files
   zabbix_agent_win_download_url: zabbix_agent_download_url
   zabbix_agent_win_install_dir_conf: zabbix_agent_conf_dir
   zabbix_agent_win_package: zabbix_agent_download_url
@@ -23,7 +25,7 @@ _zabbix_agent_agent2_include_dirs:
   - "{{ zabbix_agent_conf_dir }}/zabbix_agent2.d"
   - "{{ zabbix_agent_conf_dir }}/zabbix_agent2.d/plugins.d"
 _zabbix_agent_include_dirs: "{{ zabbix_agent2 | ternary(_zabbix_agent_agent2_include_dirs, _zabbix_agent_agentd_include_dirs) }}"
-# Where userparameters go:
+# Where include files go without a dir:
 #   the first of zabbix_agent_include_dirs, or
 #   if that list is declared empty, the first default include dir
 _zabbix_agent_include_dir: "{{ zabbix_agent_include_dirs | default(_zabbix_agent_include_dirs, true) | first }}"
@@ -42,6 +44,17 @@ _zabbix_agent_script_files: >-
   {{ zabbix_agent_userparameters | default([]) | selectattr('scripts_dir', 'defined')
      | map(attribute='scripts_dir')
      | map('regex_replace', '^(.*)$', '{"src": "' ~ zabbix_agent_userparameters_scripts_src | default('scripts') ~ '/\1"}')
+     | map('from_json') | list }}
+
+# Deprecation of zabbix_agent_userparameters: its entries as include files,
+# with the old file names, the default of zabbix_agent_include_files. Their
+# templates still see the userparameter name as item.name. Remove this
+# together with zabbix_agent_userparameters in community.zabbix 5.0.0.
+_zabbix_agent_include_files: >-
+  {{ zabbix_agent_userparameters | default([]) | map(attribute='name')
+     | map('regex_replace', '^(.*)$', '{"name": "'
+           ~ (ansible_facts.os_family == 'Windows') | ternary('', 'userparameter_') ~ '\1.conf", "src": "'
+           ~ zabbix_agent_userparameters_templates_src | default('userparameters') ~ '/\1.j2", "_template_vars": {"item": {"name": "\1"}}}')
      | map('from_json') | list }}
 
 _zabbix_agent_tls_map:
