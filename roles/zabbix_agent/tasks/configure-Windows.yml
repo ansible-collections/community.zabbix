@@ -93,17 +93,26 @@
   tags:
     - config
 
-- name: Install userparameters
+- name: Deploy include files
+  ansible.windows.win_copy:
+    src: "{{ (item.content is defined or _is_template) | ternary(omit, _src) }}"
+    # ternary looks up both values, so a lookup needs the inline if.
+    # The lookup renders LF and win_copy writes content as is, so
+    # convert to CRLF, as win_template does.
+    content: "{{ (item.content if item.content is defined else lookup('template', _src, template_vars=item._template_vars | default({})) if _is_template else omit) | regex_replace('\\r?\\n', '\\r\\n') }}"
+    # without a name, win_copy names the file after src
+    dest: "{{ item.dir | default(_zabbix_agent_include_dir) }}/{{ _name }}"
+  vars:
+    _src: "{{ item.src | default('') }}"
+    _is_template: "{{ _src is search('\\.j2$') }}"
+    _name: "{{ item.name | default(_is_template | ternary(_src | basename | regex_replace('\\.j2$', ''), '')) }}"
+  loop: "{{ zabbix_agent_include_files }}"
+  loop_control:
+    label: "{{ item.name | default(item.src) }}"
   notify:
     - Restart zabbix-agent
   tags:
     - config
-  block:
-    - name: Windows | Install user-defined userparameters
-      ansible.windows.win_template:
-        src: "{{ zabbix_agent_userparameters_templates_src }}/{{ item.name }}.j2"
-        dest: '{{ _zabbix_agent_include_dir }}/{{ item.name }}.conf'
-      loop: "{{ zabbix_agent_userparameters | default([]) }}"
 
 - name: Toggle firewall
   when: zabbix_win_firewall_management
