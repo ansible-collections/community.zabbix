@@ -54,6 +54,14 @@
 - name: "Initialize the database"
   ansible.builtin.include_tasks: "initialize-{{ zabbix_server_database }}.yml"
 
+- name: Initialize history and telemetry providers
+  when:
+    - zabbix_server_version is version('8.0', '>=')
+    - zabbix_server_database_providers_sqlload | bool
+  ansible.builtin.include_tasks: initialize-providers.yml
+  tags:
+    - database
+
 - name: "Configure zabbix-server"
   ansible.builtin.template:
     src: zabbix_server.conf.j2
