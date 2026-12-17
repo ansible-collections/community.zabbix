@@ -1,9 +1,14 @@
 ---
-_zabbix_agent_agentd_includes:
+_zabbix_agent_agentd_include_dirs:
   - "{{ zabbix_agent_conf_dir }}/zabbix_agentd.d"
-_zabbix_agent_agent2_includes:
+_zabbix_agent_agent2_include_dirs:
   - "{{ zabbix_agent_conf_dir }}/zabbix_agent2.d"
   - "{{ zabbix_agent_conf_dir }}/zabbix_agent2.d/plugins.d"
+_zabbix_agent_include_dirs: "{{ zabbix_agent2 | ternary(_zabbix_agent_agent2_include_dirs, _zabbix_agent_agentd_include_dirs) }}"
+# Where userparameters go:
+#   the first of zabbix_agent_include_dirs, or
+#   if that list is declared empty, the first default include dir
+_zabbix_agent_include_dir: "{{ zabbix_agent_include_dirs | default(_zabbix_agent_include_dirs, true) | first }}"
 
 _zabbix_agent_tls_map:
   unencrypted: 1
