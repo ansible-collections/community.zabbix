@@ -13,6 +13,7 @@ zabbix_agent_packages:
 zabbix_agent_package_state: present
 zabbix_agent_get_package: "{{ _zabbix_agent_get_package | default('zabbix-get') }}"
 zabbix_agent_sender_package: "{{ _zabbix_agent_sender_package | default('zabbix-sender') }}"
+zabbix_agent_install_tools: "{{ _zabbix_agent_install_tools | default(not (zabbix_agent_install_agent_only | default(false) | bool)) }}"
 zabbix_agent_selinux: false
 zabbix_agent_conf_dir: "{{ _zabbix_agent_conf_dir | default('/etc/zabbix') }}"
 zabbix_agent_conf_file: "{{ zabbix_agent_conf_dir }}/{{ zabbix_agent2 | ternary('zabbix_agent2.conf', 'zabbix_agentd.conf') }}"
@@ -34,6 +35,10 @@ zabbix_agent_forceactivechecksonstart: false
 zabbix_agent_heartbeatfrequency: 60
 zabbix_agent_hostname: "{{ inventory_hostname }}"
 zabbix_agent_include_dirs: "{{ _zabbix_agent_include_dirs }}"
+# The deprecated zabbix_agent_userparameters, converted in vars/main.yml.
+# Set zabbix_agent_include_files to [] when zabbix_agent_userparameters is
+# removed.
+zabbix_agent_include_files: "{{ _zabbix_agent_include_files }}"
 zabbix_agent_include_mode: "0755"
 zabbix_agent_listenip: 0.0.0.0
 zabbix_agent_listenport: 10050
@@ -65,8 +70,6 @@ zabbix_agent_startagents: 3
 # Selinux related vars
 selinux_allow_zabbix_run_sudo: false
 
-zabbix_agent_install_agent_only: false
-
 # Zabbix API stuff
 zabbix_api_use_ssl: false
 zabbix_api_login_user: Admin
@@ -96,8 +99,11 @@ zabbix_agent_interfaces:
     port: "{{ zabbix_agent_listenport }}"
 
 # statusportzabbix_agent_zabbix_alias: # Deprecate after 3.0
-zabbix_agent_userparameters_templates_src: "userparameters"
-zabbix_agent_userparameters_scripts_src: "scripts"
+zabbix_agent_script_dir: "{{ _zabbix_agent_script_dir | default((zabbix_agent_userparameters is defined) | ternary('/etc/zabbix/scripts', '/usr/local/libexec/zabbix')) }}"
+# The scripts_dir of the deprecated zabbix_agent_userparameters, converted in
+# vars/main.yml. Set zabbix_agent_script_files to [] when
+# zabbix_agent_userparameters is removed.
+zabbix_agent_script_files: "{{ _zabbix_agent_script_files }}"
 zabbix_agent_chassis: false
 
 # IPMI settings

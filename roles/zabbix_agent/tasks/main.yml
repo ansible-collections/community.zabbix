@@ -49,7 +49,7 @@
     name: community.zabbix.zabbix_repo
   vars:
     zabbix_repo_version: "{{ zabbix_agent_version }}"
-    zabbix_repo_package: "{{ zabbix_agent_packages | flatten | join(' ') }} zabbix-get zabbix-sender"
+    zabbix_repo_package: "{{ _zabbix_agent_all_packages | join(' ') }}"
   when:
     - zabbix_manage_repo | default(true)
     - not (zabbix_agent_docker | bool)
@@ -71,6 +71,9 @@
     - "configure{% if zabbix_agent_docker %}-Docker{% endif %}.yml"
   loop_control:
     loop_var: _configure_tasks_file
+  tags:
+    - config
+    - service
 
 - name: "Run the API calls to Zabbix Server"
   vars:
@@ -90,9 +93,3 @@
     - (zabbix_api_create_hostgroup | bool) or (zabbix_api_create_hosts | bool)
   tags:
     - api
-
-- name: "Including userparameters"
-  ansible.builtin.include_tasks: "userparameter.yml"
-  when: zabbix_agent_userparameters | default ([]) | length > 0
-  tags:
-    - config

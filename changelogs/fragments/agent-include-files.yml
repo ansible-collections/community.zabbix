@@ -1,0 +1,17 @@
+---
+minor_changes:
+  - >-
+    zabbix_agent role - add ``zabbix_agent_include_files`` to put files in the agent's include
+    directory. Entries take a ``src`` (copied, or rendered if it ends in ``.j2``) or a ``name``
+    with ``content``. They default to the entries of ``zabbix_agent_userparameters``, with the
+    same file names; setting ``zabbix_agent_include_files`` replaces them.
+deprecated_features:
+  - >-
+    zabbix_agent role - ``zabbix_agent_userparameters`` and
+    ``zabbix_agent_userparameters_templates_src`` are deprecated, use
+    ``zabbix_agent_include_files`` and ``zabbix_agent_script_files`` instead. They will be
+    removed in community.zabbix 5.0.0.
+security_fixes:
+  - >-
+    zabbix_agent role - userparameter files are now owned by root. They were owned by the
+    ``zabbix`` user, so the agent could modify the commands it runs.

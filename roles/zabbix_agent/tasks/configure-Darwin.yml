@@ -26,6 +26,11 @@
   tags:
     - config
 
+- name: "Install userparameters"
+  import_tasks: userparameter.yml
+  tags:
+    - config
+
 - name: "Install launch daemon"
   template:
     src: com.zabbix.zabbix_agentd.plist.j2

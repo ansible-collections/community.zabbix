@@ -35,6 +35,8 @@
   * [Example for TLS PSK encrypted agent communication](#example-for-tls-psk-encrypted-agent-communication)
 - [Molecule](#molecule)
 - [Deploying Userparameters](#deploying-userparameters)
+- [Deploying Include Files](#deploying-include-files)
+- [Deploying Scripts](#deploying-scripts)
 - [License](#license)
 - [Author Information](#author-information)
 
@@ -144,9 +146,15 @@ Selinux changes will be installed based on the status of selinux running on the 
 * `zabbix_agent_conf_mode`: Default: `0644`. The "mode" for the Zabbix configuration file.
 * `zabbix_agent_detect_ip`: Default `true`. When set to `false`, it won't detect available ip addresses on the host and no need for the Python module `netaddr` to be installed.
 * `zabbix_agent_get_package`: The name of the zabbix-get package. Default: `zabbix-get`.
-* `zabbix_agent_include_dirs`: Default: `zabbix_agentd.d` (agent2: `zabbix_agent2.d` and `zabbix_agent2.d/plugins.d`) in `zabbix_agent_conf_dir`. Directories the configuration includes `*.conf` files from. Userparameters are put in the first one. To write the configuration as a drop-in, with `zabbix_agent_conf_file` in the include directory of the package's configuration, set this to `[]` or to directories other than that of the drop-in, so it does not include itself. With `[]`, userparameters are put in the first include directory of the package's configuration.
+* `zabbix_agent_include_dirs`: Default: `zabbix_agentd.d` (agent2: `zabbix_agent2.d` and `zabbix_agent2.d/plugins.d`) in `zabbix_agent_conf_dir`. Directories the configuration includes `*.conf` files from. Include files without a `dir` are put in the first one. To write the configuration as a drop-in, with `zabbix_agent_conf_file` in the include directory of the package's configuration, set this to `[]` or to directories other than that of the drop-in, so it does not include itself. With `[]`, include files without a `dir` are put in the first include directory of the package's configuration.
+* `zabbix_agent_include_files`: Default: the entries of `zabbix_agent_userparameters`, else `[]`. List of files to put in the agent's include directories, owned by root with mode `0644`. The agent is restarted when one changes. See [Deploying Include Files](#deploying-include-files).
+  * `src`: Source of the file. A name ending in `.j2` is rendered as a template, searched in `templates/`; any other path is copied as is from `files/`.
+  * `name`: File name. Default: the file name of `src`, without `.j2`. Required with `content`.
+  * `content`: Content of the file, instead of `src`.
+  * `dir`: Directory to put the file in. Default: the first entry of `zabbix_agent_include_dirs`, or when that is empty, as for a `zabbix_agent_conf_file` in the include directory of the package's configuration, the first include directory of the package's configuration.
 * `zabbix_agent_include_mode`: The mode for the directories mentioned above.
-* `zabbix_agent_install_agent_only`: Only install the Zabbix Agent and not the `zabbix-sender` and `zabbix-get` packages. Default: `False`
+* `zabbix_agent_install_agent_only`: **Deprecated.** Use `zabbix_agent_install_tools` instead, with the opposite value. Will be removed in community.zabbix 5.0.0.
+* `zabbix_agent_install_tools`: Install the `zabbix-get` and `zabbix-sender` packages; `False` removes them. Default: `True`.
 * `zabbix_agent_package_remove`: If `zabbix_agent2: True` and you want to remove the old installation. Default: `False`.
 * `zabbix_agent_package_state`: If Zabbix-agent needs to be `present` (default) or `latest`.
 * `zabbix_agent_packages`: List of packages to install. Defaults to `[zabbix-agent]` or `[zabbix-agent2]` depending on `zabbix_agent2`. Use this to add agent2 plugin packages:
@@ -162,12 +170,18 @@ Selinux changes will be installed based on the status of selinux running on the 
     - "zabbix-agent2-plugin-mongodb-{{ zabbix_agent_version }}.{{ zabbix_agent_version_minor }}"
   ```
 * `zabbix_agent_package`: **Deprecated.** Use `zabbix_agent_packages` instead. The name of the zabbix-agent package. Default: `zabbix-agent` if `zabbix_agent2` is false and `zabbix-agent2` if `true`.
+* `zabbix_agent_script_dir`: Directory the `zabbix_agent_script_files` are put in. Default: `/etc/zabbix/scripts` while `zabbix_agent_userparameters` is set, else `/usr/local/libexec/zabbix`. On Windows: `{{ zabbix_agent_win_install_dir }}/scripts`.
+* `zabbix_agent_script_files`: Default: the `scripts_dir` entries of `zabbix_agent_userparameters`, else `[]`. List of scripts, or directories of scripts, for userparameters to call. They are put in `zabbix_agent_script_dir`, owned by root with mode `0755`. The agent is not restarted when one changes, as it runs a script anew on every call. See [Deploying Scripts](#deploying-scripts).
+  * `src`: Source of the script. A name ending in `.j2` is rendered as a template, searched in `templates/`. Any other path is copied as is, searched in `files/`, and may be a directory: without a trailing `/` it is copied as a whole, with a trailing `/` only its contents are copied.
+  * `name`: File name of the script. Default: the file name of `src`, without `.j2`. Required with `content`.
+  * `content`: Content of the script, instead of `src`.
+  * `dir`: Directory to put the script in. Default: `zabbix_agent_script_dir`.
 * `zabbix_agent_sender_package`: The name of the zabbix-sender package. Default: `zabbix-sender`.
-* `zabbix_agent_userparameters`: Default: `[]`. List of userparameter names and scripts (if any). Detailed description is given in the [Deploying Userparameters](#deploying-userparameters) section.
+* `zabbix_agent_userparameters`: **Deprecated.** Use `zabbix_agent_include_files` and `zabbix_agent_script_files` instead. Will be removed in community.zabbix 5.0.0. List of userparameter names and scripts (if any). Each entry is the default of `zabbix_agent_include_files`, installed as `userparameter_<name>.conf` (Windows: `<name>.conf`), and ignored once that is set. Detailed description is given in the [Deploying Userparameters](#deploying-userparameters) section.
   * `name`: Userparameter name (should be the same with userparameter template file name)
-  * `scripts_dir`: Directory name of the custom scripts needed for userparameters
-* `zabbix_agent_userparameters_scripts_src`: indicates the relative path (from `files/`) where userparameter scripts are searched
-* `zabbix_agent_userparameters_templates_src`: indicates the relative path (from `templates/`) where userparameter templates are searched
+  * `scripts_dir`: Directory name of the custom scripts needed for userparameters. These are the default of `zabbix_agent_script_files`, and setting that ignores them.
+* `zabbix_agent_userparameters_scripts_src`: **Deprecated.** Use `zabbix_agent_script_files` instead. The directory (from `files/`) of the `scripts_dir` of `zabbix_agent_userparameters`. Default: `scripts`. Will be removed in community.zabbix 5.0.0.
+* `zabbix_agent_userparameters_templates_src`: **Deprecated.** Use `zabbix_agent_include_files` instead. The directory (from `templates/`) of the templates of `zabbix_agent_userparameters`. Default: `userparameters`. Will be removed in community.zabbix 5.0.0.
 * `zabbix_agent_visible_hostname` : Configure Zabbix visible name inside Zabbix web UI for the node.
 
 ## TLS Specific configuration
@@ -576,6 +590,90 @@ Example of the "templates/userparameters/mysql.j2" file:
 ```
 UserParameter=mysql.ping_to,mysqladmin -uroot ping | grep -c alive
 ```
+
+# Deploying Include Files
+
+The agent reads every `*.conf` file in its include directories as part of its configuration. `zabbix_agent_include_files` puts files there: userparameters, plugin configuration, or settings to add to the main configuration.
+
+```yaml
+zabbix_agent_include_files:
+  # templates/mysql.conf.j2, rendered as mysql.conf
+  - src: mysql.conf.j2
+  # templates/userparameters/galera.j2, rendered under another name
+  - src: userparameters/galera.j2
+    name: galera.conf
+  # files/static.conf, copied as is
+  - src: static.conf
+  # inline content, name is required
+  - name: timeout.conf
+    content: |
+      Timeout=10
+```
+
+## Moving from zabbix_agent_userparameters
+
+The entries of `zabbix_agent_userparameters` are the default of `zabbix_agent_include_files`, with the same file names, and their templates still see the userparameter name as `item.name`:
+
+```yaml
+zabbix_agent_userparameters:
+  - name: mysql
+# gives the default
+zabbix_agent_include_files:
+  - name: userparameter_mysql.conf  # mysql.conf on Windows
+    src: userparameters/mysql.j2  # <zabbix_agent_userparameters_templates_src>/<name>.j2
+```
+
+Once you set `zabbix_agent_include_files`, the `zabbix_agent_userparameters` entries are no longer installed, so move them over all at once. Keep the file names, or remove the old files: two files with the same `UserParameter` keys stop the agent from starting. In the templates, replace `item.name` with the userparameter name.
+
+# Deploying Scripts
+
+Use `zabbix_agent_script_files` for the scripts that userparameters call. Each entry is a file or directory to copy, a template to render, or inline content:
+
+```yaml
+zabbix_agent_script_files:
+  # files/check_mysql.sh, copied as is
+  - src: check_mysql.sh
+  # files/mysql/, copied as a whole to <zabbix_agent_script_dir>/mysql/
+  - src: mysql
+  # files/galera/, only its contents copied into <zabbix_agent_script_dir>/
+  - src: galera/
+  # templates/check_galera.sh.j2, rendered as check_galera.sh
+  - src: check_galera.sh.j2
+  # templates/ping.sh.j2, rendered under another name
+  - src: ping.sh.j2
+    name: mysql_ping.sh
+  # inline content, name is required
+  - name: version.sh
+    content: |
+      #!/bin/sh
+      mysqld --version
+  # put a script outside zabbix_agent_script_dir
+  - src: backup_check.sh
+    dir: /opt/backup/bin
+```
+
+A `dir` that does not exist is created for a copied `src`, but not for a template or `content`: create it first. On Windows, give `dir` as a Windows path.
+
+Refer to the scripts through `zabbix_agent_script_dir` in the userparameter templates:
+
+```
+UserParameter=mysql.ping,{{ zabbix_agent_script_dir }}/mysql_ping.sh
+```
+
+## Moving from scripts_dir
+
+The `scripts_dir` of the `zabbix_agent_userparameters` entries is the default of `zabbix_agent_script_files`, and `zabbix_agent_script_dir` stays `/etc/zabbix/scripts` while `zabbix_agent_userparameters` is set:
+
+```yaml
+zabbix_agent_userparameters:
+  - name: mysql
+    scripts_dir: mysql
+# gives the default
+zabbix_agent_script_files:
+  - src: scripts/mysql  # <zabbix_agent_userparameters_scripts_src>/<scripts_dir>
+```
+
+Once you set `zabbix_agent_script_files`, the `scripts_dir` entries are no longer installed, so move them over all at once. When `zabbix_agent_userparameters` is gone, `zabbix_agent_script_dir` defaults to `/usr/local/libexec/zabbix`: userparameter templates that hardcode `/etc/zabbix/scripts` in their `UserParameter=` lines must then use `zabbix_agent_script_dir`.
 
 # License
 

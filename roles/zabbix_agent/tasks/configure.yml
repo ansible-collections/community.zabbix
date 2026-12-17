@@ -104,6 +104,11 @@
   tags:
     - config
 
+- name: "Install userparameters"
+  import_tasks: userparameter.yml
+  tags:
+    - config
+
 - name: "Remove zabbix-agent installation when zabbix-agent2 is used."
   ansible.builtin.include_tasks: remove.yml
   when:
