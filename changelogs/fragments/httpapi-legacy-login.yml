@@ -1,0 +1,2 @@
+bugfixes:
+  - zabbix httpapi plugin - select the login parameter according to the Zabbix API version, using ``user`` before 5.4 and ``username`` from 5.4 onward.

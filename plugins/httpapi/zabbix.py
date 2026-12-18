@@ -90,8 +90,12 @@ class HttpApi(HttpApiBase):
             self.auth = auth_key
             return
 
+        login_key = "username"
+        if StrictVersion(self.api_version()) < StrictVersion("5.4"):
+            login_key = "user"
+
         payload = self.payload_builder(
-            "user.login", username=username, password=password
+            "user.login", **{login_key: username, "password": password}
         )
 
         code, response = self.send_request(data=payload)
