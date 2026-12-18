@@ -745,6 +745,9 @@ class Map(ZabbixBase):
 def remove_quotes(s):
     if (s[0] == s[-1]) and s.startswith(("'", '"')):
         s = s[1:-1]
+        # Graphviz splits long quoted strings in its output with a backslash-newline,
+        # which in DOT is a line continuation and not part of the string
+        s = s.replace("\\\r\n", "").replace("\\\n", "")
     return s
 
 
