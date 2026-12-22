@@ -185,7 +185,7 @@ def test_auth_with_user_password_legacy(inventory_plugin, tmp_path):
     mock_atexit.assert_called_once_with(inventory_plugin.logout_zabbix)
 
 
-def test_api_call_error_handling(inventory_plugin):
+def test_api_request_error_handling(inventory_plugin):
     """JSON-RPC errors returned by Zabbix are reported instead of raising ``KeyError: 'result'``."""
     inventory_plugin.set_options(direct={
         "server_url": "https://zabbix.example.com",
@@ -206,5 +206,5 @@ def test_api_call_error_handling(inventory_plugin):
         mock_req_class.return_value.post.return_value = _mock_response(error_response)
 
         with pytest.raises(AnsibleParserError) as excinfo:
-            inventory_plugin._api_call("host.get", {})
+            inventory_plugin._api_request("host.get", {})
     assert "Zabbix API error (-32602): Invalid params." in str(excinfo.value)
