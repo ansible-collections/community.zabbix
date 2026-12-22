@@ -10,17 +10,12 @@ import json
 import pytest
 from unittest.mock import patch
 
-from ansible import constants as C
 from ansible.errors import AnsibleParserError
 from ansible.inventory.data import InventoryData
 from ansible.parsing.dataloader import DataLoader
-from ansible.plugins.loader import fragment_loader
-from ansible.utils.plugin_docs import get_docstring
+from ansible.plugins.loader import inventory_loader
 
 from ansible_collections.community.zabbix.plugins.inventory import zabbix_inventory
-from ansible_collections.community.zabbix.plugins.inventory.zabbix_inventory import (
-    InventoryModule,
-)
 
 PLUGIN_NAME = "community.zabbix.zabbix_inventory"
 REQUEST_PATH = "ansible_collections.community.zabbix.plugins.inventory.zabbix_inventory.Request"
@@ -35,33 +30,22 @@ ZABBIX_ENV_VARS = (
 
 
 @pytest.fixture(autouse=True)
-def clean_zabbix_env(monkeypatch):
-    """Make sure environment variables of the caller do not leak into option resolution."""
+def clean_env(monkeypatch):
+    """Keep the caller's environment out of option resolution.
+
+    The plugin also sets the proxy variables on every request; setting them through
+    ``monkeypatch`` makes sure they are restored after each test.
+    """
     for var in ZABBIX_ENV_VARS:
         monkeypatch.delenv(var, raising=False)
+    for var in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY"):
+        monkeypatch.setenv(var, "")
 
 
 @pytest.fixture
 def inventory_plugin():
-    """Return a plugin instance whose options are backed by its real DOCUMENTATION schema.
-
-    The plugin loader normally registers the option definitions (including the
-    ``constructed`` and ``inventory_cache`` doc fragments) with the config manager.
-    Do the same here so ``set_options``/``get_option`` resolve aliases, env vars and
-    defaults exactly like they do at runtime.
-    """
-    doc = get_docstring(
-        zabbix_inventory.__file__,
-        fragment_loader,
-        collection_name="community.zabbix",
-        plugin_type="inventory",
-    )[0]
-    C.config.initialize_plugin_configuration_definitions("inventory", PLUGIN_NAME, doc["options"])
-
-    plugin = InventoryModule()
-    plugin._load_name = PLUGIN_NAME
-    plugin._redirected_names = [PLUGIN_NAME]
-    return plugin
+    """Load the plugin like Ansible does, so aliases, env vars and defaults resolve as at runtime."""
+    return inventory_loader.get(PLUGIN_NAME)
 
 
 def _write_config(tmp_path, config):
