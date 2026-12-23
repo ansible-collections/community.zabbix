@@ -8,6 +8,7 @@ __metaclass__ = type
 import io
 import json
 import pytest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from ansible.errors import AnsibleParserError
@@ -61,38 +62,40 @@ def _mock_response(data):
     return io.BytesIO(json.dumps(data).encode("utf-8"))
 
 
-def _fake_zabbix(version, recorded_requests, hosts=None):
-    """Build a fake ``Request().post`` implementation emulating a Zabbix server."""
-    def fake_post(url, data=None, **kwargs):
-        payload = json.loads(data)
-        recorded_requests.append({"url": url, "payload": payload})
-        method = payload["method"]
-        if method == "apiinfo.version":
-            result = version
-        elif method == "user.login":
-            result = SESSION_TOKEN
-        elif method == "host.get":
-            result = hosts or []
-        else:
-            result = {}
-        return _mock_response({"jsonrpc": "2.0", "result": result, "id": "1"})
-    return fake_post
+def _fake_zabbix_api(version, hosts=None):
+    """Emulate the API of a Zabbix ``version``.
+
+    Returns a stand-in for ``Request`` and the calls it records, as a dict of API method to a list of requests.
+    """
+    calls = {}
+
+    def make_request(headers=None, **kwargs):
+        def post(url, data=None, **kw):
+            payload = json.loads(data)
+            method = payload["method"]
+            calls.setdefault(method, []).append({"payload": payload, "headers": headers or {}})
+            result = {
+                "apiinfo.version": version,
+                "user.login": SESSION_TOKEN,
+                "host.get": hosts or [],
+            }.get(method, {})
+            return _mock_response({"jsonrpc": "2.0", "result": result, "id": "1"})
+        return SimpleNamespace(post=post)
+    return make_request, calls
 
 
 def _run_parse(inventory_plugin, tmp_path, config, version, hosts=None):
-    """Run the full ``parse()`` path against a fake Zabbix server."""
-    path = _write_config(tmp_path, config)
-    recorded_requests = []
+    """Run the full ``parse()`` path against a fake Zabbix API.
 
-    with patch(REQUEST_PATH) as mock_req_class, patch.object(zabbix_inventory.atexit, "register") as mock_atexit:
-        mock_req_class.return_value.post.side_effect = _fake_zabbix(version, recorded_requests, hosts)
+    Returns the calls recorded by ``_fake_zabbix_api`` and the ``atexit.register`` mock.
+    """
+    path = _write_config(tmp_path, config)
+    fake_request, calls = _fake_zabbix_api(version, hosts)
+
+    with patch(REQUEST_PATH, side_effect=fake_request), patch.object(zabbix_inventory.atexit, "register") as mock_atexit:
         inventory_plugin.parse(InventoryData(), DataLoader(), path, cache=False)
 
-    return recorded_requests, mock_req_class, mock_atexit
-
-
-def _sent_headers(mock_req_class):
-    return [c.kwargs["headers"] for c in mock_req_class.call_args_list]
+    return calls, mock_atexit
 
 
 def test_auth_with_login_token_alias_zabbix8(inventory_plugin, tmp_path):
@@ -105,22 +108,22 @@ def test_auth_with_login_token_alias_zabbix8(inventory_plugin, tmp_path):
     }
     hosts = [{"host": "node1.example.com", "status": "0"}]
 
-    recorded, mock_req_class, mock_atexit = _run_parse(inventory_plugin, tmp_path, config, "8.0.0", hosts)
+    calls, mock_atexit = _run_parse(inventory_plugin, tmp_path, config, "8.0.0", hosts)
 
     assert inventory_plugin.get_option("auth_token") == "zbx-secret-token-12345"
     assert inventory_plugin.auth == "zbx-secret-token-12345"
     assert inventory_plugin.zabbix_version == "8.0.0"
 
-    methods_called = [r["payload"]["method"] for r in recorded]
-    assert methods_called == ["apiinfo.version", "host.get"]
-    assert "user.login" not in methods_called
+    assert list(calls) == ["apiinfo.version", "host.get"]
     mock_atexit.assert_not_called()
 
-    headers = _sent_headers(mock_req_class)
+    # unpacking also checks that each method is called only once
+    [version_call] = calls["apiinfo.version"]
+    [host_get] = calls["host.get"]
     # apiinfo.version is an unauthenticated call
-    assert "Authorization" not in headers[0]
-    assert headers[1]["Authorization"] == "Bearer zbx-secret-token-12345"
-    assert "auth" not in recorded[1]["payload"]
+    assert "Authorization" not in version_call["headers"]
+    assert host_get["headers"]["Authorization"] == "Bearer zbx-secret-token-12345"
+    assert "auth" not in host_get["payload"]
 
     assert "node1.example.com" in inventory_plugin.inventory.hosts
 
@@ -131,11 +134,12 @@ def test_auth_token_from_environment(inventory_plugin, tmp_path, monkeypatch, en
     monkeypatch.setenv(env_var, "zbx-env-token")
     config = {}
 
-    recorded, mock_req_class, mock_atexit = _run_parse(inventory_plugin, tmp_path, config, "8.0.0")
+    calls, mock_atexit = _run_parse(inventory_plugin, tmp_path, config, "8.0.0")
 
     assert inventory_plugin.get_option("auth_token") == "zbx-env-token"
-    assert "user.login" not in [r["payload"]["method"] for r in recorded]
-    assert _sent_headers(mock_req_class)[1]["Authorization"] == "Bearer zbx-env-token"
+    assert "user.login" not in calls
+    [host_get] = calls["host.get"]
+    assert host_get["headers"]["Authorization"] == "Bearer zbx-env-token"
     mock_atexit.assert_not_called()
 
 
@@ -151,20 +155,20 @@ def test_auth_with_user_password_legacy(inventory_plugin, tmp_path):
         "login_password": "zabbix_password",
     }
 
-    recorded, mock_req_class, mock_atexit = _run_parse(inventory_plugin, tmp_path, config, "6.0.12")
+    calls, mock_atexit = _run_parse(inventory_plugin, tmp_path, config, "6.0.12")
 
     assert inventory_plugin.get_option("auth_token") is None
     assert inventory_plugin.zabbix_version == "6.0.12"
     assert inventory_plugin.auth == SESSION_TOKEN
 
-    methods_called = [r["payload"]["method"] for r in recorded]
-    assert methods_called == ["apiinfo.version", "user.login", "host.get"]
+    assert list(calls) == ["apiinfo.version", "user.login", "host.get"]
+    [version_call] = calls["apiinfo.version"]
+    [login] = calls["user.login"]
+    [host_get] = calls["host.get"]
+    assert login["payload"]["params"] == {"username": "Admin", "password": "zabbix_password"}
 
-    login_params = recorded[1]["payload"]["params"]
-    assert login_params == {"username": "Admin", "password": "zabbix_password"}
-
-    assert recorded[2]["payload"]["auth"] == SESSION_TOKEN
-    assert all("Authorization" not in h for h in _sent_headers(mock_req_class))
+    assert host_get["payload"]["auth"] == SESSION_TOKEN
+    assert all("Authorization" not in c["headers"] for c in (version_call, login, host_get))
 
     mock_atexit.assert_called_once_with(inventory_plugin.logout_zabbix)
 
