@@ -19,6 +19,8 @@ from ansible_collections.community.zabbix.plugins.inventory import zabbix_invent
 
 PLUGIN_NAME = "community.zabbix.zabbix_inventory"
 REQUEST_PATH = "ansible_collections.community.zabbix.plugins.inventory.zabbix_inventory.Request"
+SERVER_URL = "https://zabbix.example.com"
+SESSION_TOKEN = "session-auth-token"
 ZABBIX_ENV_VARS = (
     "ZABBIX_SERVER",
     "ZABBIX_USERNAME",
@@ -50,7 +52,7 @@ def inventory_plugin():
 
 def _write_config(tmp_path, config):
     path = tmp_path / "zabbix_inventory.yml"
-    path.write_text(json.dumps(dict(plugin=PLUGIN_NAME, **config)))
+    path.write_text(json.dumps(dict(plugin=PLUGIN_NAME, server_url=SERVER_URL, **config)))
     return str(path)
 
 
@@ -68,7 +70,7 @@ def _fake_zabbix(version, recorded_requests, hosts=None):
         if method == "apiinfo.version":
             result = version
         elif method == "user.login":
-            result = "session-auth-token"
+            result = SESSION_TOKEN
         elif method == "host.get":
             result = hosts or []
         else:
@@ -99,7 +101,6 @@ def test_auth_with_login_token_alias_zabbix8(inventory_plugin, tmp_path):
     ``user.login`` must never be called and no logout handler may be registered.
     """
     config = {
-        "server_url": "https://zabbix8.example.com",
         "login_token": "zbx-secret-token-12345",
     }
     hosts = [{"host": "node1.example.com", "status": "0"}]
@@ -128,7 +129,7 @@ def test_auth_with_login_token_alias_zabbix8(inventory_plugin, tmp_path):
 def test_auth_token_from_environment(inventory_plugin, tmp_path, monkeypatch, env_var):
     """``auth_token`` can be supplied through the documented environment variables."""
     monkeypatch.setenv(env_var, "zbx-env-token")
-    config = {"server_url": "https://zabbix8.example.com"}
+    config = {}
 
     recorded, mock_req_class, mock_atexit = _run_parse(inventory_plugin, tmp_path, config, "8.0.0")
 
@@ -146,7 +147,6 @@ def test_auth_with_user_password_legacy(inventory_plugin, tmp_path):
     session token in the JSON-RPC ``auth`` field.
     """
     config = {
-        "server_url": "https://zabbix6.example.com",
         "login_user": "Admin",
         "login_password": "zabbix_password",
     }
@@ -155,7 +155,7 @@ def test_auth_with_user_password_legacy(inventory_plugin, tmp_path):
 
     assert inventory_plugin.get_option("auth_token") is None
     assert inventory_plugin.zabbix_version == "6.0.12"
-    assert inventory_plugin.auth == "session-auth-token"
+    assert inventory_plugin.auth == SESSION_TOKEN
 
     methods_called = [r["payload"]["method"] for r in recorded]
     assert methods_called == ["apiinfo.version", "user.login", "host.get"]
@@ -163,7 +163,7 @@ def test_auth_with_user_password_legacy(inventory_plugin, tmp_path):
     login_params = recorded[1]["payload"]["params"]
     assert login_params == {"username": "Admin", "password": "zabbix_password"}
 
-    assert recorded[2]["payload"]["auth"] == "session-auth-token"
+    assert recorded[2]["payload"]["auth"] == SESSION_TOKEN
     assert all("Authorization" not in h for h in _sent_headers(mock_req_class))
 
     mock_atexit.assert_called_once_with(inventory_plugin.logout_zabbix)
@@ -172,7 +172,7 @@ def test_auth_with_user_password_legacy(inventory_plugin, tmp_path):
 def test_api_request_error_handling(inventory_plugin):
     """JSON-RPC errors returned by Zabbix are reported instead of raising ``KeyError: 'result'``."""
     inventory_plugin.set_options(direct={
-        "server_url": "https://zabbix.example.com",
+        "server_url": SERVER_URL,
         "auth_token": "token",
     })
 
