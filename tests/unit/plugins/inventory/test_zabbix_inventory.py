@@ -171,11 +171,11 @@ def test_auth_placement_by_version(inventory_plugin, tmp_path, config, token, ve
         assert "Authorization" not in host_get["headers"]
 
 
-def test_api_request_error_handling(inventory_plugin):
+def test_api_request_raises_on_jsonrpc_error(inventory_plugin):
     """JSON-RPC errors returned by Zabbix are reported instead of raising ``KeyError: 'result'``."""
     inventory_plugin.set_options(direct={
         "server_url": SERVER_URL,
-        "auth_token": "token",
+        "auth_token": TOKEN,
     })
 
     error_response = {
