@@ -2,5 +2,14 @@
 - name: Converge
   hosts: all
 
+  pre_tasks:
+    # prepare.yml does not install the PHP CLI here, so the role cannot detect the version
+    - name: Set PHP version on Red Hat family systems with Zabbix 6.0
+      set_fact:
+        zabbix_web_php_installed_version: "8.0"
+      when:
+        - ansible_facts['os_family'] == 'RedHat'
+        - zabbix_web_version is version('6.0', '==')
+
   roles:
     - role: zabbix_web

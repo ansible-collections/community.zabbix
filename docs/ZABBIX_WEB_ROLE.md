@@ -169,6 +169,7 @@ See https://httpd.apache.org/docs/current/mod/mod_ssl.html for SSL* configuratio
 
 The following properties are for the PHP(-FPM) configuration:
 
+* `zabbix_web_php_installed_version`: (Optional) The installed PHP version. If not set, it is detected with `php --version`, which needs the PHP CLI. Set it on hosts without the PHP CLI. On Debian and Suse it is used for the php-fpm paths and, on Debian, the service name. Example: `"8.2"` on Debian and Red Hat, `"8"` on Suse.
 * `zabbix_php_fpm_session`: The directory where sessions will be stored. If none are provided, defaults are used.
 * `zabbix_php_fpm_conf_user`: The user the PHP-FPM worker processes run as.
 * `zabbix_php_fpm_conf_group`: The group the PHP-FPM worker processes run as.
