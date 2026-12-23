@@ -23,6 +23,7 @@ REQUEST_PATH = "ansible_collections.community.zabbix.plugins.inventory.zabbix_in
 SERVER_URL = "https://zabbix.example.com"
 TOKEN = "zbx-secret-token-12345"
 SESSION_TOKEN = "session-auth-token"
+USER_PASSWORD = {"login_user": "Admin", "login_password": "zabbix_password"}
 ZABBIX_ENV_VARS = (
     "ZABBIX_SERVER",
     "ZABBIX_USERNAME",
@@ -131,34 +132,43 @@ def test_auth_token_sources(inventory_plugin, tmp_path, monkeypatch, config, env
     assert "node1.example.com" in inventory_plugin.inventory.hosts
 
 
-def test_auth_with_user_password_legacy(inventory_plugin, tmp_path):
+def test_auth_with_user_password(inventory_plugin, tmp_path):
     """Username/password login keeps working through the real config parsing path.
 
     With no ``auth_token``/``login_token`` configured, option lookups must not fail and
-    the plugin falls back to ``user.login`` on legacy Zabbix (6.x), sending the
-    session token in the JSON-RPC ``auth`` field.
+    the plugin falls back to ``user.login`` and registers a logout handler.
     """
-    config = {
-        "login_user": "Admin",
-        "login_password": "zabbix_password",
-    }
-
-    calls, mock_atexit = _run_parse(inventory_plugin, tmp_path, config, "6.0.12")
+    calls, mock_atexit = _run_parse(inventory_plugin, tmp_path, USER_PASSWORD, "6.0.12")
 
     assert inventory_plugin.get_option("auth_token") is None
     assert inventory_plugin.zabbix_version == "6.0.12"
-    assert inventory_plugin.auth == SESSION_TOKEN
-
     assert list(calls) == ["apiinfo.version", "user.login", "host.get"]
-    [version_call] = calls["apiinfo.version"]
     [login] = calls["user.login"]
-    [host_get] = calls["host.get"]
     assert login["payload"]["params"] == {"username": "Admin", "password": "zabbix_password"}
-
-    assert host_get["payload"]["auth"] == SESSION_TOKEN
-    assert all("Authorization" not in c["headers"] for c in (version_call, login, host_get))
-
     mock_atexit.assert_called_once_with(inventory_plugin.logout_zabbix)
+
+
+@pytest.mark.parametrize("config, token", [
+    pytest.param({"auth_token": TOKEN}, TOKEN, id="api-token"),
+    pytest.param(USER_PASSWORD, SESSION_TOKEN, id="session-token"),
+])
+@pytest.mark.parametrize("version, in_header", [
+    ("6.0.49", False),
+    ("6.4.0", True),
+    ("7.0.33", True),
+    ("8.0.0", True),
+])
+def test_auth_placement_by_version(inventory_plugin, tmp_path, config, token, version, in_header):
+    """Zabbix 6.4 and later get the token as a Bearer header, older versions in the payload."""
+    calls = _run_parse(inventory_plugin, tmp_path, config, version)[0]
+
+    [host_get] = calls["host.get"]
+    if in_header:
+        assert host_get["headers"]["Authorization"] == "Bearer " + token
+        assert "auth" not in host_get["payload"]
+    else:
+        assert host_get["payload"]["auth"] == token
+        assert "Authorization" not in host_get["headers"]
 
 
 def test_api_request_error_handling(inventory_plugin):
