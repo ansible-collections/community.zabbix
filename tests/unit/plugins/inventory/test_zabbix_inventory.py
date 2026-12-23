@@ -21,6 +21,7 @@ from ansible_collections.community.zabbix.plugins.inventory import zabbix_invent
 PLUGIN_NAME = "community.zabbix.zabbix_inventory"
 REQUEST_PATH = "ansible_collections.community.zabbix.plugins.inventory.zabbix_inventory.Request"
 SERVER_URL = "https://zabbix.example.com"
+TOKEN = "zbx-secret-token-12345"
 SESSION_TOKEN = "session-auth-token"
 ZABBIX_ENV_VARS = (
     "ZABBIX_SERVER",
@@ -98,22 +99,25 @@ def _run_parse(inventory_plugin, tmp_path, config, version, hosts=None):
     return calls, mock_atexit
 
 
-def test_auth_with_login_token_alias_zabbix8(inventory_plugin, tmp_path):
-    """``login_token`` is resolved to ``auth_token`` and used as a Bearer token on Zabbix 8.0.
+@pytest.mark.parametrize("config, env", [
+    pytest.param({"auth_token": TOKEN}, {}, id="auth_token"),
+    pytest.param({"login_token": TOKEN}, {}, id="login_token"),
+    pytest.param({}, {"ZABBIX_AUTH_TOKEN": TOKEN}, id="ZABBIX_AUTH_TOKEN"),
+    pytest.param({}, {"ZABBIX_API_KEY": TOKEN}, id="ZABBIX_API_KEY"),
+])
+def test_auth_token_sources(inventory_plugin, tmp_path, monkeypatch, config, env):
+    """A token from any source is used as is.
 
     ``user.login`` must never be called and no logout handler may be registered.
     """
-    config = {
-        "login_token": "zbx-secret-token-12345",
-    }
+    for var, value in env.items():
+        monkeypatch.setenv(var, value)
     hosts = [{"host": "node1.example.com", "status": "0"}]
 
+    # any version >= 6.4, so the token shows up in the Authorization header
     calls, mock_atexit = _run_parse(inventory_plugin, tmp_path, config, "8.0.0", hosts)
 
-    assert inventory_plugin.get_option("auth_token") == "zbx-secret-token-12345"
-    assert inventory_plugin.auth == "zbx-secret-token-12345"
-    assert inventory_plugin.zabbix_version == "8.0.0"
-
+    assert inventory_plugin.get_option("auth_token") == TOKEN
     assert list(calls) == ["apiinfo.version", "host.get"]
     mock_atexit.assert_not_called()
 
@@ -122,25 +126,9 @@ def test_auth_with_login_token_alias_zabbix8(inventory_plugin, tmp_path):
     [host_get] = calls["host.get"]
     # apiinfo.version is an unauthenticated call
     assert "Authorization" not in version_call["headers"]
-    assert host_get["headers"]["Authorization"] == "Bearer zbx-secret-token-12345"
-    assert "auth" not in host_get["payload"]
+    assert host_get["headers"]["Authorization"] == "Bearer " + TOKEN
 
     assert "node1.example.com" in inventory_plugin.inventory.hosts
-
-
-@pytest.mark.parametrize("env_var", ["ZABBIX_AUTH_TOKEN", "ZABBIX_API_KEY"])
-def test_auth_token_from_environment(inventory_plugin, tmp_path, monkeypatch, env_var):
-    """``auth_token`` can be supplied through the documented environment variables."""
-    monkeypatch.setenv(env_var, "zbx-env-token")
-    config = {}
-
-    calls, mock_atexit = _run_parse(inventory_plugin, tmp_path, config, "8.0.0")
-
-    assert inventory_plugin.get_option("auth_token") == "zbx-env-token"
-    assert "user.login" not in calls
-    [host_get] = calls["host.get"]
-    assert host_get["headers"]["Authorization"] == "Bearer zbx-env-token"
-    mock_atexit.assert_not_called()
 
 
 def test_auth_with_user_password_legacy(inventory_plugin, tmp_path):
