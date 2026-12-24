@@ -317,9 +317,9 @@ The following table lists all variables that are exposed to modify the configura
 | DBHost | zabbix_proxy_dbhost | localhost| |
 | DBName | zabbix_proxy_dbname | zabbix_proxy| |
 | DBPassword | zabbix_proxy_dbpassword | zabbix_proxy| |
-| DBPort | zabbix_proxy_dbport | Varies by database | Not set when `zabbix_proxy_dbsocket` is defined |
+| DBPort | zabbix_proxy_dbport | Varies by database | Not written when `zabbix_proxy_dbsocket` is set |
 | DBSchema | zabbix_proxy_dbschema |public| |
-| DBSocket | zabbix_proxy_dbsocket || |
+| DBSocket | zabbix_proxy_dbsocket || MySQL only |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
 | DBTLSCipher | zabbix_proxy_dbtlscipher || |

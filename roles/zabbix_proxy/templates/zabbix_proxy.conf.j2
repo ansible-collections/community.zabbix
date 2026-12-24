@@ -22,9 +22,9 @@
 {{ (zabbix_proxy_dbname is defined and zabbix_proxy_dbname is not none) | ternary('','# ') }}DBName={{ zabbix_proxy_dbname | default('') }}
 {{ (zabbix_proxy_dbpassword is defined and zabbix_proxy_dbpassword is not none) | ternary('','# ') }}DBPassword={{ zabbix_proxy_dbpassword | default('') }}
 {# The proxy refuses to start when both DBPort and DBSocket are set #}
-{{ (zabbix_proxy_dbport is defined and zabbix_proxy_dbport is not none and zabbix_proxy_dbsocket | default(none) is none) | ternary('','# ') }}DBPort={{ zabbix_proxy_dbport | default('') }}
+{{ (zabbix_proxy_dbport | default('') and not zabbix_proxy_dbsocket) | ternary('', '# ') }}DBPort={{ zabbix_proxy_dbport | default('') }}
 {{ (zabbix_proxy_dbschema is defined and zabbix_proxy_dbschema is not none) | ternary('','# ') }}DBSchema={{ zabbix_proxy_dbschema | default('') }}
-{{ (zabbix_proxy_dbsocket is defined and zabbix_proxy_dbsocket is not none) | ternary('','# ') }}DBSocket={{ zabbix_proxy_dbsocket | default('') }}
+{{ zabbix_proxy_dbsocket | ternary('', '# ') }}DBSocket={{ zabbix_proxy_dbsocket }}
 {{ (zabbix_proxy_dbtlscafile is defined and zabbix_proxy_dbtlscafile is not none) | ternary('','# ') }}DBTLSCAFile={{ zabbix_proxy_dbtlscafile | default('') }}
 {{ (zabbix_proxy_dbtlscertfile is defined and zabbix_proxy_dbtlscertfile is not none) | ternary('','# ') }}DBTLSCertFile={{ zabbix_proxy_dbtlscertfile | default('') }}
 {{ (zabbix_proxy_dbtlscipher is defined and zabbix_proxy_dbtlscipher is not none) | ternary('','# ') }}DBTLSCipher={{ zabbix_proxy_dbtlscipher | default('') }}
