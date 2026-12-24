@@ -55,17 +55,15 @@
         _suse_php_v: "{{ zabbix_web_version is version('7.0', '>=') | ternary('8', '7') }}"
         _suse_php_json: "{{ (_suse_php_v == '7') | ternary(['php7-json'], []) }}"  # php7-json is built-in on php8. Returns list for concatenation with _php_common.
         _suse_php_common: ["php{{ _suse_php_v }}-mysql", "php{{ _suse_php_v }}-openssl", "php{{ _suse_php_v }}-pgsql", "php{{ _suse_php_v }}-xmlreader", "php{{ _suse_php_v }}-xmlwriter"]
-        # No PHP CLI with 6.0, to test the role with zabbix_web_php_installed_version set (see converge.yml)
-        _redhat_php_cli: "{{ (zabbix_web_version is version('7.0', '>=')) | ternary(['php-cli'], []) }}"
         _zabbix_web_prerequisite_packages:
           apache:
-            Debian: ["apache2", "php-cli"]
-            RedHat: "{{ ['httpd', 'php-fpm'] + _redhat_php_cli }}"
+            Debian: ["apache2"]
+            RedHat: ["httpd", "php-fpm"]
             Suse: ["apache2", "php{{ _suse_php_v }}-cli"]
           nginx:
             Debian: ["nginx", "php-fpm"]
-            RedHat: "{{ ['nginx', 'php-fpm'] + _redhat_php_cli }}"
-            Suse: ["nginx", "php{{ _suse_php_v }}-cli", "php{{ _suse_php_v }}-fpm"]
+            RedHat: ["nginx", "php-fpm"]
+            Suse: ["nginx", "php{{ _suse_php_v }}-fpm"]
         _zabbix_web_php_deps:  # php packages that aren't necessarily installed with the the main ones
           Debian: ["php-mysql", "php-pgsql"]
           Suse: "{{ _suse_php_json + _suse_php_common }}"

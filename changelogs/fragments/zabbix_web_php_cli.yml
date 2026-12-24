@@ -1,6 +1,7 @@
 ---
 bugfixes:
   - >-
-    zabbix_web role - the PHP version detection with ``php --version`` is skipped when
-    ``zabbix_web_php_installed_version`` is set, so the role can be used on hosts without the PHP CLI
+    zabbix_web role - the PHP version is detected with ``php-fpm`` on Red Hat family systems, and on
+    Suse with nginx, so the role no longer needs the PHP CLI there. Set
+    ``zabbix_web_php_installed_version`` to skip the detection
     (https://github.com/ansible-collections/community.zabbix/issues/1829).

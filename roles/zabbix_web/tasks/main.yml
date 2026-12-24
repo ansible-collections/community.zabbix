@@ -70,9 +70,13 @@
   block:
     - name: Determine PHP Version
       ansible.builtin.command:
-        cmd: php --version
+        cmd: "{{ _php_cmd[ansible_facts.os_family] | default('php') }} --version"
       register: _zabbix_web_php_installed_version
       changed_when: false
+      vars:
+        _php_cmd:
+          RedHat: php-fpm
+          Suse: "{{ (zabbix_web_http_server == 'nginx') | ternary('php-fpm', 'php') }}"
 
     - name: Set PHP Version
       ansible.builtin.set_fact:
@@ -80,8 +84,8 @@
       vars:
         _php_version_query: 'PHP\s*(\d+\.\d+)\.\d+'
         _php_version:
-          Debian: "{{ _zabbix_web_php_installed_version.stdout | regex_search(_php_version_query, '\\1') | first }}" # }}"
-          RedHat: "{{ _zabbix_web_php_installed_version.stdout | regex_search(_php_version_query, '\\1') | first | regex_replace('\\.', '') }}"
+          Debian: "{{ _zabbix_web_php_installed_version.stdout | regex_search(_php_version_query, '\\1') | first }}"
+          RedHat: "{{ _zabbix_web_php_installed_version.stdout | regex_search(_php_version_query, '\\1') | first }}"
           Suse:   "{{ _zabbix_web_php_installed_version.stdout | regex_search(_php_version_query, '\\1') | first | regex_replace('(\\d+)\\.\\d+', '\\1') }}"
 
 - name: "Create /etc/zabbix/web directory"
