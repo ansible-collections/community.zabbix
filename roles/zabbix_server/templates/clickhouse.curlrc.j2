@@ -1,0 +1,26 @@
+silent
+show-error
+fail
+max-time = 60
+{% set source_ip = _backend.source_ip | default(zabbix_server_sourceip | default(''), true) %}
+{% if _backend.ssl_verify_peer | default(1) == 0 and _backend.ssl_verify_host | default(1) == 0 %}
+insecure
+{% endif %}
+{% if _backend.username is defined or _backend.password is defined %}
+user = {{ (_backend.username | default('') ~ ':' ~ _backend.password | default('')) | to_json(ensure_ascii=false) }}
+{% endif %}
+{% if source_ip %}
+interface = {{ source_ip | to_json(ensure_ascii=false) }}
+{% endif %}
+{% if _clickhouse_ca_location %}
+{{ _zabbix_server_clickhouse_ca.stat.isdir | ternary('capath', 'cacert') }} = {{ _clickhouse_ca_location | to_json(ensure_ascii=false) }}
+{% endif %}
+{% if _backend.ssl_cert_file is defined %}
+cert = {{ [_backend.ssl_cert_location | default(zabbix_server_sslcertlocation), _backend.ssl_cert_file] | path_join | to_json(ensure_ascii=false) }}
+{% endif %}
+{% if _backend.ssl_key_file is defined %}
+key = {{ [_backend.ssl_key_location | default(zabbix_server_sslkeylocation), _backend.ssl_key_file] | path_join | to_json(ensure_ascii=false) }}
+{% endif %}
+{% if _backend.ssl_key_password is defined %}
+pass = {{ _backend.ssl_key_password | to_json(ensure_ascii=false) }}
+{% endif %}
