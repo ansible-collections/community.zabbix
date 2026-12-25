@@ -484,11 +484,14 @@ class GraphPrototype(ZabbixBase):
         """Return the properties of graph that differ from the existing graph prototype"""
         changes = {}
         for key, value in graph.items():
-            if key == 'gitems':
-                if self.graph_items_differ(value, existing['gitems']):
-                    changes[key] = value
             # The API returns all values as strings
-            elif value != type(value)(existing[key]):
+            if key == 'gitems':
+                differs = self.graph_items_differ(value, existing['gitems'])
+            elif isinstance(value, str):
+                differs = value != existing[key]
+            else:
+                differs = value != float(existing[key])
+            if differs:
                 changes[key] = value
         return changes
 
