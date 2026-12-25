@@ -127,6 +127,7 @@
         query: "SELECT mandatory FROM dbversion"
   rescue:
     - name: "MySQL | Get and set schema import overrides"
+      become: "{{ zabbix_proxy_dbhost_run_install }}"
       delegate_to: "{{ zabbix_proxy_real_dbhost | default(zabbix_proxy_dbhost_run_install | ternary(delegated_dbhost, inventory_hostname)) }}"
       block:
         - name: "MySQL | Get current value for variables"
@@ -176,6 +177,7 @@
 
   always:
     - name: "MySQL | Revert variable overrides for schema import"
+      become: "{{ zabbix_proxy_dbhost_run_install }}"
       delegate_to: "{{ zabbix_proxy_real_dbhost | default(zabbix_proxy_dbhost_run_install | ternary(delegated_dbhost, inventory_hostname)) }}"
       community.mysql.mysql_variables:
         variable: "{{ item.name }}"
