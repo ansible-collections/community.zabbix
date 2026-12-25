@@ -153,6 +153,121 @@
         port: 10050
         timeout: 30
 
+    # Paths are spelled out rather than taken from zabbix_agent_script_dir and
+    # zabbix_agent_include_dirs, to catch unexpected errors in our defaults
+    - name: Verify deployed scripts and include files
+      when: "'deploy_files' in group_names or 'userparameters' in group_names"
+      vars:
+        _include_dir: "/etc/zabbix/{{ zabbix_agent2 | ternary('zabbix_agent2.d', 'zabbix_agentd.d') }}"
+        _script_dir: /usr/local/libexec/zabbix
+        _files:
+          deploy_files:
+            - { path: "{{ _script_dir }}", mode: "0755" }
+            - { path: "{{ _script_dir }}/copied.sh", mode: "0755" }
+            - { path: "{{ _script_dir }}/whole/nested.sh", mode: "0755" }
+            - { path: "{{ _script_dir }}/whole/sub/deep.sh", mode: "0755" }
+            - { path: "{{ _script_dir }}/contents.sh", mode: "0755" }
+            - { path: "{{ _script_dir }}/rendered.sh", mode: "0755" }
+            - { path: "{{ _script_dir }}/renamed.sh", mode: "0755" }
+            - { path: "{{ _script_dir }}/inline.sh", mode: "0755" }
+            - { path: /opt/molecule/elsewhere.sh, mode: "0755" }
+            - { path: "{{ _script_dir }}/with_scripts/old.sh", mode: "0755" }
+            - { path: "{{ _include_dir }}/copied.conf", mode: "0644" }
+            - { path: "{{ _include_dir }}/rendered.conf", mode: "0644" }
+            - { path: "{{ _include_dir }}/renamed.conf", mode: "0644" }
+            - { path: "{{ _include_dir }}/inline.conf", mode: "0644" }
+            - { path: "{{ _include_dir }}/userparameter_with_scripts.conf", mode: "0644" }
+            - { path: "{{ _include_dir }}/userparameter_no_scripts.conf", mode: "0644" }
+          userparameters:
+            - { path: /etc/zabbix/scripts, mode: "0755" }
+            - { path: /etc/zabbix/scripts/with_scripts/old.sh, mode: "0755" }
+            - { path: "{{ _include_dir }}/userparameter_with_scripts.conf", mode: "0644" }
+            - { path: "{{ _include_dir }}/userparameter_no_scripts.conf", mode: "0644" }
+        _keys:
+          deploy_files:
+            - { key: "script[copied.sh]", value: copied }
+            - { key: "script[whole/nested.sh]", value: nested }
+            - { key: "script[whole/sub/deep.sh]", value: deep }
+            - { key: "script[contents.sh]", value: contents }
+            - { key: "script[rendered.sh]", value: "{{ inventory_hostname }}" }
+            - { key: "script[renamed.sh]", value: "{{ inventory_hostname }}" }
+            - { key: "script[inline.sh]", value: inline }
+            - { key: elsewhere.sh, value: elsewhere }
+            - { key: copied.conf, value: copied }
+            - { key: renamed.conf, value: "{{ inventory_hostname }}" }
+            - { key: inline.conf, value: inline }
+            - { key: "with_scripts[old.sh]", value: old }
+            # item.name in the template is the name of the entry
+            - { key: no_scripts, value: userparameter_no_scripts.conf }
+          userparameters:
+            - { key: "with_scripts[old.sh]", value: old }
+            - { key: no_scripts, value: no_scripts }
+        # The autopsk hosts only accept PSK connections
+        _tls_args:
+          deploy_files: ""
+          userparameters: >-
+            --tls-connect psk
+            --tls-psk-identity {{ _psk_identity.content | default('') | b64decode }}
+            --tls-psk-file /etc/zabbix/tls_psk_auto.secret
+        _group: "{{ group_names | intersect(['deploy_files', 'userparameters']) | first }}"
+      block:
+        - name: Stat scripts and include files
+          stat:
+            path: "{{ _file.path }}"
+          loop: "{{ _files[_group] }}"
+          loop_control:
+            loop_var: _file
+            label: "{{ _file.path }}"
+          register: _deployed
+
+        - name: Assert scripts and include files have correct ownership and mode
+          assert:
+            that:
+              - _stat.stat.exists
+              - _stat.stat.pw_name == 'root'
+              - _stat.stat.gr_name == 'root'
+              - _stat.stat.mode == _stat._file.mode
+            fail_msg: "{{ _stat._file.path }} is missing or has wrong ownership/mode"
+            quiet: true
+          loop: "{{ _deployed.results }}"
+          loop_control:
+            loop_var: _stat
+            label: "{{ _stat._file.path }}"
+
+        # zabbix_get asks the running agent, so this also shows that it loaded
+        # the include files
+        - name: Query the userparameters
+          command:
+            cmd: >-
+              zabbix_get -s 127.0.0.1 -k {{ _userparameter.key }}
+              {{ _tls_args[_group] }}
+          loop: "{{ _keys[_group] }}"
+          loop_control:
+            loop_var: _userparameter
+            label: "{{ _userparameter.key }}"
+          register: _result
+          changed_when: false
+          failed_when: _result.rc != 0 or _result.stdout != _userparameter.value
+
+    - name: Verify no scripts dir is created without scripts
+      when: "'cert' in group_names"
+      block:
+        - name: Stat scripts dirs
+          stat:
+            path: "{{ _dir }}"
+          loop:
+            - /usr/local/libexec/zabbix
+            - /etc/zabbix/scripts
+          loop_control:
+            loop_var: _dir
+          register: _script_dirs
+
+        - name: Assert scripts dirs don't exist
+          assert:
+            that:
+              - _script_dirs.results | selectattr('stat.exists') | length == 0
+            quiet: true
+
     - name: Check zabbix_agent.log
       block:
         - name: Read zabbix_agent log file
