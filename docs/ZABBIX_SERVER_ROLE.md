@@ -308,9 +308,9 @@ The following table lists all variables that are exposed to modify the configura
 |DBHost | zabbix_server_dbhost | localhost |  |
 |DBName | zabbix_server_dbname | zabbix-server |  |
 |DBPassword | zabbix_server_dbpassword | zabbix-server |  |
-|DBPort | zabbix_server_dbport | varies by database | Not set when `zabbix_server_dbsocket` is defined |
+|DBPort | zabbix_server_dbport | varies by database | Not written when `zabbix_server_dbsocket` is set |
 |DBSchema | zabbix_server_dbschema |public |  |
-|DBSocket | zabbix_server_dbsocket | |  |
+|DBSocket | zabbix_server_dbsocket | | MySQL only |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
 |DBTLSCertFile | zabbix_server_dbtlscertfile | |  |
 |DBTLSCipher | zabbix_server_dbtlscipher | |  |

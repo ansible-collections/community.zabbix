@@ -47,8 +47,12 @@
         that:
           - "'ListenPort=10051' in _server_conf_lines"
           - "'DebugLevel=3' in _server_conf_lines"
+          - _db_port[zabbix_server_database] in _server_conf_lines
         quiet: true
       vars:
+        _db_port:
+          mysql: DBPort=3306
+          pgsql: DBPort=5432
         _server_conf_lines: "{{ (_server_conf.content | b64decode).splitlines() }}"
 
     - name: Stat zabbix_server.d include directory
