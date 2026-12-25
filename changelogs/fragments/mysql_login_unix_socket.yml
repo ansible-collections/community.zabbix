@@ -1,0 +1,8 @@
+---
+bugfixes:
+  - >-
+    zabbix_proxy role - the query for active MySQL authentication plugins now uses
+    ``zabbix_proxy_mysql_login_unix_socket``, like the other database creation tasks.
+  - >-
+    zabbix_server role - the query for active MySQL authentication plugins now uses
+    ``zabbix_server_mysql_login_unix_socket``, like the other database creation tasks.
