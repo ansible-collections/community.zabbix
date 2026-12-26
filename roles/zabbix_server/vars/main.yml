@@ -3,6 +3,29 @@ _zabbix_server_database_default_port:
   mysql: 3306
   pgsql: 5432
 
+# Hosts to connect to. Tasks that need other hosts override it, see initialize-pgsql.yml.
+_zabbix_server_pgsql_hosts: "{{ zabbix_server_dbhost }}"
+# [host, port] of each entry. Empty for a single host without a port.
+_zabbix_server_pgsql_endpoints: >-
+  {{ _zabbix_server_pgsql_hosts.split(',') | map('trim') | map('regex_search', '^\[?(.+?)\]?(?::(\d+))?$', '\1', '\2')
+     if _zabbix_server_pgsql_hosts is search(',|^[^:]+:\d+$|^\[') else [] }}
+# libpq tries the hosts in order and keeps the first one that accepts writes
+_zabbix_server_pgsql_connect_params: >-
+  {{ {
+       'host': _zabbix_server_pgsql_endpoints | map(attribute=0) | join(','),
+       'port': _zabbix_server_pgsql_endpoints | map(attribute=1) | map('default', zabbix_server_dbport, true) | join(','),
+       'target_session_attrs': 'read-write'
+     } if _zabbix_server_pgsql_endpoints else {} }}
+# postgresql_db does not pass target_session_attrs on to psql when restoring
+_zabbix_server_pgsql_restore_opts: >-
+  {{ "--dbname='dbname=" ~ zabbix_server_dbname ~ " target_session_attrs=read-write'" if _zabbix_server_pgsql_endpoints else '' }}
+# Hosts to use over SSH. Older versions keep ignoring zabbix_server_real_dbhost for PostgreSQL.
+_zabbix_server_pgsql_ssh_hosts: "{{ (zabbix_server_version is version('8.0', '>=')) | ternary(zabbix_server_real_dbhost | default(zabbix_server_dbhost), zabbix_server_dbhost) }}"
+# Endpoints that accept writes, found in initialize-pgsql.yml
+_zabbix_server_pgsql_writers: >-
+  {{ _zabbix_server_pgsql_probes.results | default([]) | selectattr('query_result', 'defined')
+     | selectattr('query_result.0.transaction_read_only', 'equalto', 'off') | map(attribute='item') }}
+
 _zabbix_server_database_scripts_dir: "{{ zabbix_server_version is version('7.0', '>') | ternary(_zabbix_server_database_scripts_dir_post72, _zabbix_server_database_scripts_dir_pre72) }}"
 _zabbix_server_database_scripts_dir_post72: /usr/share/zabbix/sql-scripts
 _zabbix_server_database_scripts_dir_pre72: /usr/share/zabbix-sql-scripts

@@ -4,6 +4,29 @@ _zabbix_proxy_database_default_port:
   pgsql: 5432
   sqlite3: ""
 
+# Hosts to connect to. Tasks that need other hosts override it, see initialize-pgsql.yml.
+_zabbix_proxy_pgsql_hosts: "{{ zabbix_proxy_dbhost }}"
+# [host, port] of each entry. Empty for a single host without a port.
+_zabbix_proxy_pgsql_endpoints: >-
+  {{ _zabbix_proxy_pgsql_hosts.split(',') | map('trim') | map('regex_search', '^\[?(.+?)\]?(?::(\d+))?$', '\1', '\2')
+     if _zabbix_proxy_pgsql_hosts is search(',|^[^:]+:\d+$|^\[') else [] }}
+# libpq tries the hosts in order and keeps the first one that accepts writes
+_zabbix_proxy_pgsql_connect_params: >-
+  {{ {
+       'host': _zabbix_proxy_pgsql_endpoints | map(attribute=0) | join(','),
+       'port': _zabbix_proxy_pgsql_endpoints | map(attribute=1) | map('default', zabbix_proxy_dbport, true) | join(','),
+       'target_session_attrs': 'read-write'
+     } if _zabbix_proxy_pgsql_endpoints else {} }}
+# postgresql_db does not pass target_session_attrs on to psql when restoring
+_zabbix_proxy_pgsql_restore_opts: >-
+  {{ "--dbname='dbname=" ~ zabbix_proxy_dbname ~ " target_session_attrs=read-write'" if _zabbix_proxy_pgsql_endpoints else '' }}
+# Hosts to use over SSH. Older versions keep ignoring zabbix_proxy_real_dbhost for PostgreSQL.
+_zabbix_proxy_pgsql_ssh_hosts: "{{ (zabbix_proxy_version is version('8.0', '>=')) | ternary(zabbix_proxy_real_dbhost | default(zabbix_proxy_dbhost), zabbix_proxy_dbhost) }}"
+# Endpoints that accept writes, found in initialize-pgsql.yml
+_zabbix_proxy_pgsql_writers: >-
+  {{ _zabbix_proxy_pgsql_probes.results | default([]) | selectattr('query_result', 'defined')
+     | selectattr('query_result.0.transaction_read_only', 'equalto', 'off') | map(attribute='item') }}
+
 _zabbix_proxy_database_file_dir_post72: /usr/share/zabbix/sql-scripts
 _zabbix_proxy_database_file_dir_pre72: /usr/share/zabbix-sql-scripts
 

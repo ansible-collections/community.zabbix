@@ -137,9 +137,10 @@ provisioner:
         zabbix_proxy_mysql_login_password: changeme
       pgsql:
         zabbix_proxy_database: pgsql
-        zabbix_proxy_dbhost: "{{ inventory_hostname }}-db"
+        # 8.0 and newer skip the first host, where no database is running
+        zabbix_proxy_dbhost: "{{ (zabbix_proxy_version is version('8.0', '>=')) | ternary('localhost:5432,', '') }}{{ inventory_hostname }}-db"
         zabbix_proxy_dbhost_run_install: false
-        zabbix_proxy_pgsql_login_host: "{{ inventory_hostname }}-db"
+        zabbix_proxy_pgsql_login_host: "{{ zabbix_proxy_dbhost }}"
         zabbix_proxy_pgsql_login_user: postgres
         zabbix_proxy_pgsql_login_password: changeme
         # PostgreSQL 14+ images only accept SCRAM, and 8.0 needs PostgreSQL 15+

@@ -135,7 +135,9 @@ The following is an overview of all available configuration default for this rol
 * `zabbix_server_dbuser`: The database username which is used by the Zabbix Server.
 * `zabbix_server_dbpassword`: The database user password which is used by the Zabbix Server.
 * `zabbix_server_dbpassword_hash_method`: Default: `md5`. Allow switching postgresql user password creation to `scram-sha-256`, when anything other than `md5` is used then ansible won't hash the password with `md5`.
-* `zabbix_server_dbhost`: The hostname on which the database is running.
+* `zabbix_server_dbhost`: The hostname on which the database is running. With PostgreSQL and Zabbix 8.0 or newer, this can be a comma-separated list, see [Multiple Hosts (Failover)](#multiple-hosts-failover).
+* `zabbix_server_pgsql_login_host`: The PostgreSQL host used to create the database and user. Default: the local socket, or `zabbix_server_dbhost` when `zabbix_server_dbhost_run_install` is `false` and it is a list or contains a port.
+* `zabbix_server_pgsql_login_unix_socket`: The directory of the PostgreSQL socket used to create the database and user. Not set by default.
 * `zabbix_server_dbport`: The database port which is used by the Zabbix Server.
 * `zabbix_server_dbname`: The database name which is used by the Zabbix Server.
 * `zabbix_server_real_dbhost`: The hostname of the dbhost that is running behind a loadbalancer/VIP (loadbalancers doesn't accept ssh connections)
@@ -290,6 +292,30 @@ Please generate a value for the `zabbix_server_dbpassword` property (Maybe use `
 The `zabbix_server_privileged_host` can be set to the hostname/ip of the host running Zabbix Server for security related purposes. Also make sure that `zabbix_server_mysql_login_password` is set to the correct password for the user provided with `zabbix_server_mysql_login_host` to create a database and user in the `PgSQL` instance.
 
 3. Execute the role by running the Ansible playbook that calls this role. At the end of this run, the Zabbix Server with `PgSQL` on a different host will be running.
+
+#### Multiple Hosts (Failover)
+
+With Zabbix 8.0 or newer, `zabbix_server_dbhost` accepts a comma-separated list of `host:port` entries. Hosts without a port use `zabbix_server_dbport`, and IPv6 addresses need square brackets when a port or multiple hosts are given (`[2001:db8::1]:5432`).
+
+```yaml
+zabbix_server_database: pgsql
+zabbix_server_dbhost: "db1.example.com:5432,db2.example.com:5432"
+zabbix_server_dbpassword: <SOME_SECRET_STRING>
+```
+
+Older Zabbix versions accept a list without ports, but do not check which host accepts writes.
+
+The list is written to `DBHost` unchanged. The schema is loaded by `zabbix_server_dbuser` on the first host that accepts writes, so the role can be run again after a failover. How the database and user are created depends on `zabbix_server_dbhost_run_install`:
+
+* `true` (default): The role connects to each host over SSH, asks PostgreSQL through the local socket whether it accepts writes, and creates the database on the first one that does. The `postgres` user needs no remote access. Hosts that are down are skipped. Leave `zabbix_server_pgsql_login_host` unset.
+* `false`: The role connects from the Zabbix host with `zabbix_server_pgsql_login_user` and uses the first host that accepts writes. `zabbix_server_pgsql_login_host` accepts the same list; a single host or `zabbix_server_pgsql_login_unix_socket` is used as is.
+
+A virtual IP or load balancer usually does not accept SSH connections. From Zabbix 8.0, set `zabbix_server_real_dbhost` to the host to connect to over SSH instead. A single host without a port is used without checking whether it accepts writes, and must listen on `zabbix_server_dbport`. A list is searched as described above:
+
+```yaml
+zabbix_server_dbhost: "vip1.example.com:5000,vip2.example.com:5000"
+zabbix_server_real_dbhost: "db1.example.com:5432,db2.example.com:5432"
+```
 
 ## Configuration Variables
 
