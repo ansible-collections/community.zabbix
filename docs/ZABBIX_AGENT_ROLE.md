@@ -346,7 +346,7 @@ The following table lists all variables that are exposed to modify the configura
 | AllowRoot | zabbix_agent_allowroot | `False` | `True`/`False` Agent Linux Systems Only |
 | BufferSend | zabbix_agent_buffersend | 5 |  |
 | BufferSize | zabbix_agent_buffersize | 100 |  |
-| ControlSocket | zabbix_agent_controlsocket | /tmp/agent.sock | Agent 2 Only |
+| ControlSocket | zabbix_agent_controlsocket | /run/zabbix/agent.sock | Agent 2 Only |
 | DebugLevel | zabbix_agent_debuglevel | 3 |  |
 | DenyKey | zabbix_agent_denykeys |  | Can be a string or a list |
 | EnablePersistentBuffer | zabbix_agent_enablepersistentbuffer | `False` | `True`/`False` Agent 2 Only |
@@ -376,14 +376,14 @@ The following table lists all variables that are exposed to modify the configura
 | PersistentBufferPeriod | zabbix_agent_persistentbufferperiod | 1h | Agent 2 Only |
 | PidFile | zabbix_agent_pidfile | /var/run/zabbix/`{{ agent version specific }}`.pid | Linux Systems Only |
 | Plugin | zabbix_agent_plugins |  |  |
-| PluginSocket | zabbix_agent_pluginsocket | /tmp/agent.plugin.sock | Agent 2 Only  |
+| PluginSocket | zabbix_agent_pluginsocket | /run/zabbix/agent.plugin.sock | Agent 2 Only  |
 | PluginTimeout | zabbix_agent_plugintimeout | 3 | Agent 2 Only |
 | RefreshActiveChecks | zabbix_agent_refreshactivechecks |  |  |
 | Server | zabbix_agent_server |  |  |
 | ServerActive | zabbix_agent_serveractive |  |  |
 | SourceIP | zabbix_agent_sourceip |  |  |
 | StartAgents | zabbix_agent_startagents | 3 | Agent Only |
-| StatusPort | zabbix_agent_statusport | 9999 | Agent 2 Only |
+| StatusPort | zabbix_agent_statusport |  | Agent 2 Only, disabled by default |
 | Timeout | zabbix_agent_timeout | 3 |  |
 | TLSAccept | zabbix_agent_tlsaccept | unencrypted | Is overridden with `zabbix_agent_tlspsk_auto` == True |
 | TLSCAFile | zabbix_agent_tlscafile | /etc/zabbix/tls_psk_auto.secret |  |

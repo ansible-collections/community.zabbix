@@ -1,0 +1,10 @@
+---
+bugfixes:
+  - >-
+    zabbix_agent role - Zabbix agent 2 now starts with SELinux enforcing. ``zabbix_agent_controlsocket``
+    and ``zabbix_agent_pluginsocket`` default to ``/run/zabbix``, as in the packages. They were in
+    ``/tmp``, where SELinux doesn't let the agent create sockets.
+minor_changes:
+  - >-
+    zabbix_agent role - ``zabbix_agent_statusport`` is no longer set by default, as in the
+    packages, so Zabbix agent 2 doesn't open port 9999. Set it to ``9999`` to keep the status page.
