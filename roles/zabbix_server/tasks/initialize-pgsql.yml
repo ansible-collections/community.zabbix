@@ -13,13 +13,56 @@
     - database
     - dependencies
 
+# delegate_to needs a single host, so ask each host whether it accepts writes. Hosts
+# that are down are skipped, and a single host without a port is used without asking.
+- name: "PostgreSQL | Find the writable host over SSH"
+  when:
+    - zabbix_server_database_creation | bool
+    - zabbix_server_dbhost_run_install | bool
+    - _zabbix_server_pgsql_endpoints | length > 0
+  vars:
+    _zabbix_server_pgsql_hosts: "{{ _zabbix_server_pgsql_ssh_hosts }}"
+  tags:
+    - database
+  block:
+    - name: "PostgreSQL | Ask each host whether it accepts writes"
+      become: true
+      become_user: postgres
+      delegate_to: "{{ (item.0 == 'localhost') | ternary(inventory_hostname, item.0) }}"
+      community.postgresql.postgresql_query:
+        login_user: "{{ zabbix_server_pgsql_login_user | default(omit) }}"
+        login_password: "{{ zabbix_server_pgsql_login_password | default(omit) }}"
+        login_host: "{{ zabbix_server_pgsql_login_host | default(omit) }}"
+        login_port: "{{ item.1 | default(zabbix_server_dbport, true) }}"
+        login_unix_socket: "{{ zabbix_server_pgsql_login_unix_socket | default(omit) }}"
+        login_db: postgres
+        query: SHOW transaction_read_only
+      loop: "{{ _zabbix_server_pgsql_endpoints }}"
+      register: _zabbix_server_pgsql_probes
+      ignore_unreachable: true
+      failed_when: false
+
+    - name: "PostgreSQL | Check that a writable host was found"
+      ansible.builtin.assert:
+        that:
+          - _zabbix_server_pgsql_writers | length > 0
+        fail_msg: >-
+          No writable PostgreSQL host found over SSH.
+          {% for probe in _zabbix_server_pgsql_probes.results %}{{ probe.item.0 }}: {{ probe.msg | default('read-only') }}. {% endfor %}
+
 - name: "PostgreSQL Database prep"
   when: zabbix_server_database_creation | bool
   become: "{{ zabbix_server_dbhost_run_install }}"
   become_user: postgres
   delegate_to: "{{ zabbix_server_dbhost_run_install | ternary(delegated_dbhost, inventory_hostname) }}"
   vars:
-    delegated_dbhost: "{{ (zabbix_server_dbhost == 'localhost') | ternary(inventory_hostname, zabbix_server_dbhost) }}"
+    # The writable host found above, or the single host
+    _zabbix_server_pgsql_writer: "{{ _zabbix_server_pgsql_writers | first | default([_zabbix_server_pgsql_ssh_hosts, zabbix_server_dbport]) }}"
+    delegated_dbhost: "{{ (_zabbix_server_pgsql_writer.0 == 'localhost') | ternary(inventory_hostname, _zabbix_server_pgsql_writer.0) }}"
+    # Without SSH, libpq finds the writable host
+    _zabbix_server_pgsql_hosts: "{{ zabbix_server_pgsql_login_host | default(zabbix_server_pgsql_login_unix_socket) | default(zabbix_server_dbhost) }}"
+    _zabbix_server_pgsql_admin_connect_params: >-
+      {{ zabbix_server_dbhost_run_install | ternary({'port': _zabbix_server_pgsql_writer.1 | default(zabbix_server_dbport, true)}, _zabbix_server_pgsql_connect_params) }}
   tags:
     - database
   block:
@@ -30,6 +73,7 @@
         login_host: "{{ zabbix_server_pgsql_login_host | default(omit) }}"
         login_port: "{{ zabbix_server_dbport }}"
         login_unix_socket: "{{ zabbix_server_pgsql_login_unix_socket | default(omit) }}"
+        connect_params: "{{ _zabbix_server_pgsql_admin_connect_params }}"
         name: "{{ zabbix_server_dbuser }}"
         password: "{{ ('md5' + (zabbix_server_dbpassword + zabbix_server_dbuser)|hash('md5')) if zabbix_server_dbpassword_hash_method == 'md5' else zabbix_server_dbpassword }}"
 
@@ -40,6 +84,7 @@
         login_host: "{{ zabbix_server_pgsql_login_host | default(omit) }}"
         login_port: "{{ zabbix_server_dbport }}"
         login_unix_socket: "{{ zabbix_server_pgsql_login_unix_socket | default(omit) }}"
+        connect_params: "{{ _zabbix_server_pgsql_admin_connect_params }}"
         name: "{{ zabbix_server_dbname }}"
         owner: "{{ zabbix_server_dbuser }}"
 
@@ -51,6 +96,7 @@
         login_host: "{{ zabbix_server_pgsql_login_host | default(omit) }}"
         login_port: "{{ zabbix_server_dbport }}"
         login_unix_socket: "{{ zabbix_server_pgsql_login_unix_socket | default(omit) }}"
+        connect_params: "{{ _zabbix_server_pgsql_admin_connect_params }}"
         login_db: "{{ zabbix_server_dbname }}"
         name: "{{ zabbix_server_dbschema }}"
         owner: "{{ zabbix_server_dbuser }}"
@@ -62,6 +108,7 @@
         login_host: "{{ zabbix_server_pgsql_login_host | default(omit) }}"
         login_port: "{{ zabbix_server_dbport }}"
         login_unix_socket: "{{ zabbix_server_pgsql_login_unix_socket | default(omit) }}"
+        connect_params: "{{ _zabbix_server_pgsql_admin_connect_params }}"
         login_db: "{{ zabbix_server_dbname }}"
         type: schema
         objs: "{{ zabbix_server_dbschema }}"
@@ -76,6 +123,7 @@
         login_host: "{{ zabbix_server_pgsql_login_host | default(omit) }}"
         login_port: "{{ zabbix_server_dbport }}"
         login_unix_socket: "{{ zabbix_server_pgsql_login_unix_socket | default(omit) }}"
+        connect_params: "{{ _zabbix_server_pgsql_admin_connect_params }}"
         name: "{{ zabbix_server_dbuser }}"
         configuration:
           search_path: "{{ zabbix_server_dbschema }}"
@@ -92,6 +140,7 @@
             login_host: "{{ zabbix_server_pgsql_login_host | default(omit) }}"
             login_port: "{{ zabbix_server_dbport }}"
             login_unix_socket: "{{ zabbix_server_pgsql_login_unix_socket | default(omit) }}"
+            connect_params: "{{ _zabbix_server_pgsql_admin_connect_params }}"
             login_db: "{{ zabbix_server_dbname }}"
             query: |
               SELECT n.nspname AS schema_name
@@ -126,6 +175,7 @@
             login_host: "{{ zabbix_server_pgsql_login_host | default(omit) }}"
             login_port: "{{ zabbix_server_dbport }}"
             login_unix_socket: "{{ zabbix_server_pgsql_login_unix_socket | default(omit) }}"
+            connect_params: "{{ _zabbix_server_pgsql_admin_connect_params }}"
             login_db: "{{ zabbix_server_dbname }}"
             query: "DROP EXTENSION IF EXISTS timescaledb CASCADE"
 
@@ -137,6 +187,7 @@
             login_host: "{{ zabbix_server_pgsql_login_host | default(omit) }}"
             login_port: "{{ zabbix_server_dbport }}"
             login_unix_socket: "{{ zabbix_server_pgsql_login_unix_socket | default(omit) }}"
+            connect_params: "{{ _zabbix_server_pgsql_admin_connect_params }}"
             login_db: "{{ zabbix_server_dbname }}"
             name: "timescaledb"
             cascade: true
@@ -153,6 +204,7 @@
         login_password: "{{ zabbix_server_dbpassword }}"
         login_host: "{{ zabbix_server_dbhost }}"
         login_port: "{{ zabbix_server_dbport }}"
+        connect_params: "{{ _zabbix_server_pgsql_connect_params }}"
         login_db: "{{ zabbix_server_dbname }}"
         query: "SELECT mandatory FROM dbversion"
   rescue:
@@ -163,7 +215,9 @@
         login_password: "{{ zabbix_server_dbpassword }}"
         login_host: "{{ zabbix_server_dbhost }}"
         login_port: "{{ zabbix_server_dbport }}"
+        connect_params: "{{ _zabbix_server_pgsql_connect_params }}"
         state: restore
+        target_opts: "{{ _zabbix_server_pgsql_restore_opts }}"
         target: "{{ item }}"
       loop: "{{ zabbix_server_database_schemas }}"
 
@@ -179,6 +233,7 @@
         login_password: "{{ zabbix_server_dbpassword }}"
         login_host: "{{ zabbix_server_dbhost }}"
         login_port: "{{ zabbix_server_dbport }}"
+        connect_params: "{{ _zabbix_server_pgsql_connect_params }}"
         login_db: "{{ zabbix_server_dbname }}"
         query: "{{ _is_pre74 | ternary(legacy_qry, modern_qry) }}"
       register: _config_db_extension
@@ -194,6 +249,7 @@
         login_password: "{{ zabbix_server_dbpassword }}"
         login_host: "{{ zabbix_server_dbhost }}"
         login_port: "{{ zabbix_server_dbport }}"
+        connect_params: "{{ _zabbix_server_pgsql_connect_params }}"
         login_db: "{{ zabbix_server_dbname }}"
         query: "SELECT hypertable_name FROM timescaledb_information.hypertables WHERE hypertable_schema = '{{ zabbix_server_dbschema }}' AND hypertable_name = 'auditlog'"
       register: _hypertable_auditlog
@@ -207,8 +263,10 @@
         login_password: "{{ zabbix_server_dbpassword }}"
         login_host: "{{ zabbix_server_dbhost }}"
         login_port: "{{ zabbix_server_dbport }}"
+        connect_params: "{{ _zabbix_server_pgsql_connect_params }}"
         db: "{{ zabbix_server_dbname }}"
         state: restore
+        target_opts: "{{ _zabbix_server_pgsql_restore_opts }}"
         target: "{{ _zabbix_server_database_scripts_dir }}/{{ _is_pre70 | ternary(legacy_path, modern_path) }}"
       vars:
         _is_pre70: "{{ zabbix_server_version is version('7.0', '<') }}"

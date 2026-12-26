@@ -215,7 +215,7 @@ The database variables tell the frontend how to reach the Zabbix database. Each 
 * `zabbix_web_database`: The type of database used. Can be: `mysql` or `pgsql`. Falls back to `zabbix_server_database`. Default: `pgsql`
 * `zabbix_web_dbuser`: The database username. Falls back to `zabbix_server_dbuser`. Default: `zabbix-server`
 * `zabbix_web_dbpassword`: The database user password. Falls back to `zabbix_server_dbpassword`. Default: `zabbix-server`
-* `zabbix_web_dbhost`: The hostname on which the database is running. Falls back to `zabbix_server_dbhost`. Default: `localhost`
+* `zabbix_web_dbhost`: The hostname on which the database is running. With PostgreSQL and Zabbix 8.0 or newer, this can be a comma-separated list of `host:port` entries. Falls back to `zabbix_server_dbhost`. Default: `localhost`
 * `zabbix_web_dbport`: The database port. Falls back to `zabbix_server_dbport`. Default: `5432` for pgsql, `3306` for mysql
 * `zabbix_web_dbname`: The database name. Falls back to `zabbix_server_dbname`. Default: `zabbix-server`
 * `zabbix_web_dbschema`: The database schema. Falls back to `zabbix_server_dbschema`. Default: `public`

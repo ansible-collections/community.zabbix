@@ -1,0 +1,5 @@
+---
+minor_changes:
+  - zabbix_server, zabbix_proxy roles - ``zabbix_server_dbhost``, ``zabbix_proxy_dbhost`` and the matching ``*_pgsql_login_host`` variables accept a comma-separated list of PostgreSQL ``host:port`` entries with Zabbix 8.0 or newer. Database creation and schema loading use the first host that accepts writes, also when ``*_dbhost_run_install`` is ``true`` (https://github.com/ansible-collections/community.zabbix/issues/1818).
+  - zabbix_server, zabbix_proxy roles - from Zabbix 8.0, ``zabbix_server_real_dbhost`` and ``zabbix_proxy_real_dbhost`` are used for PostgreSQL too when ``*_dbhost_run_install`` is ``true``. They were only used for MySQL.
+  - The minimum version of the ``community.postgresql`` dependency is now 2.4.2 to support ``connect_params``.
