@@ -8,3 +8,4 @@ bugfixes:
   - zabbix_httptest - compare supplied configuration, steps, and tags before updating, ignoring variable and tag order, so unchanged runs and check mode report changes accurately (https://github.com/ansible-collections/community.zabbix/issues/1783).
   - zabbix_httptest - validate nested parameters and protect web scenario passwords in module output (https://github.com/ansible-collections/community.zabbix/issues/1783).
   - zabbix_httptest - scope web scenario lookups to the selected host or template so same-named scenarios on other targets are preserved (https://github.com/ansible-collections/community.zabbix/issues/1783).
+  - zabbix_httptest - allow updating web scenarios inherited from a template through ``host_name`` by sending the scenario name only when renaming (https://github.com/ansible-collections/community.zabbix/issues/1783).

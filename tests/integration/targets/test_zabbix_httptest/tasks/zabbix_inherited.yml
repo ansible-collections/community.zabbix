@@ -1,0 +1,45 @@
+---
+- name: Create a web scenario on the linked template
+  community.zabbix.zabbix_httptest:
+    template_name: ExampleTemplate
+    name: ExampleTest
+    params:
+      delay: 1h
+      status: enabled
+      steps:
+        - name: Test
+          url: https://example.com
+          status_codes: ["200"]
+
+- name: Update and repeat the update of the inherited web scenario
+  community.zabbix.zabbix_httptest:
+    host_name: ExampleHost
+    name: ExampleTest
+    params:
+      delay: 5m
+      status: disabled
+  loop: [first, repeat]
+  register: zbx_httptest_inherited_update
+
+- name: Check that the template web scenario was not modified
+  community.zabbix.zabbix_httptest:
+    template_name: ExampleTemplate
+    name: ExampleTest
+    params:
+      delay: 1h
+      status: enabled
+  check_mode: true
+  register: zbx_httptest_inherited_template
+
+- name: Assert that only the inherited web scenario was updated
+  ansible.builtin.assert:
+    that:
+      - zbx_httptest_inherited_update.results[0] is changed
+      - zbx_httptest_inherited_update.results[1] is not changed
+      - zbx_httptest_inherited_template is not changed
+
+- name: Remove the web scenario from the template
+  community.zabbix.zabbix_httptest:
+    template_name: ExampleTemplate
+    name: ExampleTest
+    state: absent

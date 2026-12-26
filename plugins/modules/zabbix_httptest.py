@@ -638,6 +638,9 @@ class Httptest(ZabbixBase):
         try:
             payload = {key: params[key] for key in self.HTTPTEST_PARAMETERS if key in params}
             payload['httptestid'] = params['httptestid']
+            # Zabbix rejects the name of an inherited scenario even when it is unchanged.
+            if params['name'] == self._module.params['name']:
+                payload.pop('name')
             results = self._zapi.httptest.update(payload)
         except Exception as e:
             self._module.fail_json(msg="Failed to update httptest: %s" % e)

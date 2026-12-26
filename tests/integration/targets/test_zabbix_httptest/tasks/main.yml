@@ -30,6 +30,9 @@
     - name: Test httptest target validation
       ansible.builtin.include_tasks: zabbix_validation.yml
 
+    - name: Test updating an inherited httptest
+      ansible.builtin.include_tasks: zabbix_inherited.yml
+
   always:
     - name: Cleanup template httptests if tests failed
       community.zabbix.zabbix_httptest:
