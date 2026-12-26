@@ -1,0 +1,853 @@
+---
+- name: test - fail to create graph prototype without graph_items
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    state: present
+  ignore_errors: true
+  register: result
+
+- name: assert - fail to create graph prototype without graph_items
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search('graph_items is required')
+
+- name: test - create graph prototype in check mode
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    width: 1000
+    height: 300
+    graph_type: normal
+    show_legend: false
+    show_work_period: false
+    show_triggers: false
+    percent_left: 5.5
+    percent_right: 95
+    ymin_type: fixed
+    ymin_value: 0.5
+    ymax_type: item
+    ymax_item_key: "{% raw %}vfs.fs.size[{#FSNAME},total]{% endraw %}"
+    discover: false
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00aa00"
+        calc_fnc: max
+        draw_type: gradient_line
+        yaxis_side: right
+      - item_name: "{% raw %}{#FSNAME}: Total{% endraw %}"
+        color: "3333FF"
+      - item_key: system.uptime
+        color: "000000"
+  check_mode: true
+  register: result
+
+- name: assert - create graph prototype in check mode
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - create graph prototype with many options set
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    width: 1000
+    height: 300
+    graph_type: normal
+    show_legend: false
+    show_work_period: false
+    show_triggers: false
+    percent_left: 5.5
+    percent_right: 95
+    ymin_type: fixed
+    ymin_value: 0.5
+    ymax_type: item
+    ymax_item_key: "{% raw %}vfs.fs.size[{#FSNAME},total]{% endraw %}"
+    discover: false
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00aa00"
+        calc_fnc: max
+        draw_type: gradient_line
+        yaxis_side: right
+      - item_name: "{% raw %}{#FSNAME}: Total{% endraw %}"
+        color: "3333FF"
+      - item_key: system.uptime
+        color: "000000"
+  register: result
+
+- name: assert - create graph prototype with many options set
+  ansible.builtin.assert:
+    that:
+      - result is changed
+      - result.result.graphids | length == 1
+
+- name: test - create same graph prototype again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    width: 1000
+    height: 300
+    graph_type: normal
+    show_legend: false
+    show_work_period: false
+    show_triggers: false
+    percent_left: 5.5
+    percent_right: 95
+    ymin_type: fixed
+    ymin_value: 0.5
+    ymax_type: item
+    ymax_item_key: "{% raw %}vfs.fs.size[{#FSNAME},total]{% endraw %}"
+    discover: false
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00aa00"
+        calc_fnc: max
+        draw_type: gradient_line
+        yaxis_side: right
+      - item_name: "{% raw %}{#FSNAME}: Total{% endraw %}"
+        color: "3333FF"
+      - item_key: system.uptime
+        color: "000000"
+  register: result
+
+- name: assert - create same graph prototype again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - create same graph prototype again in check mode
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    width: 1000
+    height: 300
+    graph_type: normal
+    show_legend: false
+    show_work_period: false
+    show_triggers: false
+    percent_left: 5.5
+    percent_right: 95
+    ymin_type: fixed
+    ymin_value: 0.5
+    ymax_type: item
+    ymax_item_key: "{% raw %}vfs.fs.size[{#FSNAME},total]{% endraw %}"
+    discover: false
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00aa00"
+        calc_fnc: max
+        draw_type: gradient_line
+        yaxis_side: right
+      - item_name: "{% raw %}{#FSNAME}: Total{% endraw %}"
+        color: "3333FF"
+      - item_key: system.uptime
+        color: "000000"
+  check_mode: true
+  register: result
+
+- name: assert - create same graph prototype again in check mode
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - options that are not set are left unchanged
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    width: 1000
+  register: result
+
+- name: assert - options that are not set are left unchanged
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - update width in check mode
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    width: 1100
+  check_mode: true
+  register: result
+
+- name: assert - update width in check mode
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - update width
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    width: 1100
+  register: result
+
+- name: assert - update width
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - update width again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    width: 1100
+  register: result
+
+- name: assert - update width again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - update did not touch the other options
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    height: 300
+    graph_type: normal
+    show_legend: false
+    show_work_period: false
+    show_triggers: false
+    percent_left: 5.5
+    percent_right: 95
+    ymin_type: fixed
+    ymin_value: 0.5
+    ymax_type: item
+    ymax_item_key: "{% raw %}vfs.fs.size[{#FSNAME},total]{% endraw %}"
+    discover: false
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00aa00"
+        calc_fnc: max
+        draw_type: gradient_line
+        yaxis_side: right
+      - item_name: "{% raw %}{#FSNAME}: Total{% endraw %}"
+        color: "3333FF"
+      - item_key: system.uptime
+        color: "000000"
+  register: result
+
+- name: assert - update did not touch the other options
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - remove and reorder graph items
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    graph_items:
+      - item_name: "{% raw %}{#FSNAME}: Total{% endraw %}"
+        color: "3333FF"
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+        calc_fnc: max
+        draw_type: gradient_line
+        yaxis_side: right
+  register: result
+
+- name: assert - remove and reorder graph items
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - remove and reorder graph items again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    graph_items:
+      - item_name: "{% raw %}{#FSNAME}: Total{% endraw %}"
+        color: "3333FF"
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+        calc_fnc: max
+        draw_type: gradient_line
+        yaxis_side: right
+  register: result
+
+- name: assert - remove and reorder graph items again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - change color of a graph item
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    graph_items:
+      - item_name: "{% raw %}{#FSNAME}: Total{% endraw %}"
+        color: "FF3333"
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+        calc_fnc: max
+        draw_type: gradient_line
+        yaxis_side: right
+  register: result
+
+- name: assert - change color of a graph item
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - change color of a graph item again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    graph_items:
+      - item_name: "{% raw %}{#FSNAME}: Total{% endraw %}"
+        color: "FF3333"
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+        calc_fnc: max
+        draw_type: gradient_line
+        yaxis_side: right
+  register: result
+
+- name: assert - change color of a graph item again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - change Y axis
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    ymin_type: item
+    ymin_item_key: system.uptime
+    ymax_type: fixed
+    ymax_value: 100
+  register: result
+
+- name: assert - change Y axis
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - change Y axis again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    ymin_type: item
+    ymin_item_key: system.uptime
+    ymax_type: fixed
+    ymax_value: 100
+  register: result
+
+- name: assert - change Y axis again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - reset Y axis
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    ymin_type: calculated
+    ymax_type: calculated
+  register: result
+
+- name: assert - reset Y axis
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - reset Y axis again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    ymin_type: calculated
+    ymax_type: calculated
+  register: result
+
+- name: assert - reset Y axis again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - change boolean options
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    show_legend: true
+    show_work_period: true
+    show_triggers: true
+    discover: true
+  register: result
+
+- name: assert - change boolean options
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - change boolean options again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    show_legend: true
+    show_work_period: true
+    show_triggers: true
+    discover: true
+  register: result
+
+- name: assert - change boolean options again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - change to pie graph
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    graph_type: pie
+    show_3d: true
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},total]{% endraw %}"
+        color: "3333FF"
+        calc_fnc: last
+        type: graph_sum
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+        calc_fnc: last
+  register: result
+
+- name: assert - change to pie graph
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - change to pie graph again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    graph_type: pie
+    show_3d: true
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},total]{% endraw %}"
+        color: "3333FF"
+        calc_fnc: last
+        type: graph_sum
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+        calc_fnc: last
+  register: result
+
+- name: assert - change to pie graph again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - rename graph prototype in check mode
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    new_name: "{% raw %}{#FSNAME}: Disk space{% endraw %}"
+  check_mode: true
+  register: result
+
+- name: assert - rename graph prototype in check mode
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - rename graph prototype
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    new_name: "{% raw %}{#FSNAME}: Disk space{% endraw %}"
+  register: result
+
+- name: assert - rename graph prototype
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - rename graph prototype again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    new_name: "{% raw %}{#FSNAME}: Disk space{% endraw %}"
+  register: result
+
+- name: assert - rename graph prototype again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - fail to rename missing graph prototype
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    new_name: Another name
+  ignore_errors: true
+  register: result
+
+- name: assert - fail to rename missing graph prototype
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search('it does not exist')
+
+- name: test - create second graph prototype
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+  register: result
+
+- name: assert - create second graph prototype
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - fail to rename to an existing name
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    new_name: "{% raw %}{#FSNAME}: Disk space{% endraw %}"
+  ignore_errors: true
+  register: result
+
+- name: assert - fail to rename to an existing name
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search('already exists')
+
+- name: test - graph prototype is not found in another discovery rule
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: OtherRule
+    template_name: GraphTemplate
+    state: absent
+  register: result
+
+- name: assert - graph prototype is not found in another discovery rule
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - second graph prototype still exists
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+  register: result
+
+- name: assert - second graph prototype still exists
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - fail with an ambiguous item name
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    graph_items:
+      - item_name: "{% raw %}{#FSNAME}: Duplicate{% endraw %}"
+        color: "00AA00"
+  ignore_errors: true
+  register: result
+
+- name: assert - fail with an ambiguous item name
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search('More than one item')
+
+- name: test - fail with a missing item
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    graph_items:
+      - item_key: missing
+        color: "00AA00"
+  ignore_errors: true
+  register: result
+
+- name: assert - fail with a missing item
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search('No item with the key')
+
+- name: test - fail with an invalid color
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: green
+  ignore_errors: true
+  register: result
+
+- name: assert - fail with an invalid color
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search('Invalid color')
+
+- name: test - fail with a Y axis value without the matching type
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    ymin_value: 1
+  ignore_errors: true
+  register: result
+
+- name: assert - fail with a Y axis value without the matching type
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search('ymin_value can only be used')
+
+- name: test - fail with a missing discovery rule
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: MissingRule
+    template_name: GraphTemplate
+    width: 100
+  ignore_errors: true
+  register: result
+
+- name: assert - fail with a missing discovery rule
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search('not found')
+
+- name: test - inherited graph prototype matches the template
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+  register: result
+
+- name: assert - inherited graph prototype matches the template
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - fail to change inherited graph prototype
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    host_name: GraphHost
+    width: 1234
+    discover: false
+  ignore_errors: true
+  register: result
+
+- name: assert - fail to change inherited graph prototype
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("inherited from template 'GraphTemplate'")
+
+- name: test - change discover of inherited graph prototype
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    host_name: GraphHost
+    discover: false
+  register: result
+
+- name: assert - change discover of inherited graph prototype
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - change discover of inherited graph prototype again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    host_name: GraphHost
+    discover: false
+  register: result
+
+- name: assert - change discover of inherited graph prototype again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - fail to delete inherited graph prototype
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    host_name: GraphHost
+    state: absent
+  ignore_errors: true
+  register: result
+
+- name: assert - fail to delete inherited graph prototype
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("inherited from template 'GraphTemplate'")
+
+- name: test - create graph prototype on host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Traffic{% endraw %}"
+    discoveryrule_name: HostRule
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        color: "AA0000"
+  register: result
+
+- name: assert - create graph prototype on host
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - create graph prototype on host again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Traffic{% endraw %}"
+    discoveryrule_name: HostRule
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        color: "AA0000"
+  register: result
+
+- name: assert - create graph prototype on host again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - delete graph prototype on host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Traffic{% endraw %}"
+    discoveryrule_name: HostRule
+    host_name: GraphHost
+    state: absent
+  register: result
+
+- name: assert - delete graph prototype on host
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - delete graph prototype on host again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Traffic{% endraw %}"
+    discoveryrule_name: HostRule
+    host_name: GraphHost
+    state: absent
+  register: result
+
+- name: assert - delete graph prototype on host again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - delete graph prototype in check mode
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    state: absent
+  check_mode: true
+  register: result
+
+- name: assert - delete graph prototype in check mode
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - delete graph prototype
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    state: absent
+  register: result
+
+- name: assert - delete graph prototype
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - delete graph prototype again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    state: absent
+  register: result
+
+- name: assert - delete graph prototype again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - delete renamed graph prototype
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Disk space{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    state: absent
+  register: result
+
+- name: assert - delete renamed graph prototype
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - delete graph prototype of a missing host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Space{% endraw %}"
+    discoveryrule_name: FsRule
+    host_name: MissingHost
+    state: absent
+  register: result
+
+- name: assert - delete graph prototype of a missing host
+  ansible.builtin.assert:
+    that:
+      - result is not changed

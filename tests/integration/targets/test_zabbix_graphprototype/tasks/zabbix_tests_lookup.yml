@@ -1,0 +1,1041 @@
+---
+- name: test - create graph prototype without discoveryrule_name in check mode
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+  check_mode: true
+  register: result
+
+- name: assert - create graph prototype without discoveryrule_name in check mode
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - create graph prototype without discoveryrule_name
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+  register: result
+
+- name: assert - create graph prototype without discoveryrule_name
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - create graph prototype without discoveryrule_name again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+  register: result
+
+- name: assert - create graph prototype without discoveryrule_name again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - graph prototype was created in the discovery rule of its item prototype
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    discoveryrule_name: HostRule
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+  register: result
+
+- name: assert - graph prototype was created in the discovery rule of its item prototype
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - graph prototype is not found in the other discovery rule
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    discoveryrule_name: SecondHostRule
+    state: absent
+  register: result
+
+- name: assert - graph prototype is not found in the other discovery rule
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - find item prototype by name without discoveryrule_name
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_name: "{% raw %}{#IFNAME}: In{% endraw %}"
+        color: "00AA00"
+  register: result
+
+- name: assert - find item prototype by name without discoveryrule_name
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - update graph prototype without discoveryrule_name
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    width: 500
+  register: result
+
+- name: assert - update graph prototype without discoveryrule_name
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - update graph prototype without discoveryrule_name again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    width: 500
+  register: result
+
+- name: assert - update graph prototype without discoveryrule_name again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - do not move graph prototype to another discovery rule
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}vfs.dev.write[{#DEVNAME}]{% endraw %}"
+        color: "00AA00"
+  ignore_errors: true
+  register: result
+
+- name: assert - do not move graph prototype to another discovery rule
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("neither on the host or template nor as item prototype in the discovery rule")
+
+- name: test - fail to mix item prototypes of two discovery rules
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Mixed{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_key: "{% raw %}vfs.dev.write[{#DEVNAME}]{% endraw %}"
+        color: "00AA00"
+  ignore_errors: true
+  register: result
+
+- name: assert - fail to mix item prototypes of two discovery rules
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("multiple discovery rules")
+
+- name: test - fail with a missing item on create
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Mixed{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: missing
+        color: "00AA00"
+  ignore_errors: true
+  register: result
+
+- name: assert - fail with a missing item on create
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("No item or item prototype with the key")
+
+- name: test - create graph prototype with the same name in another discovery rule
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    discoveryrule_name: SecondHostRule
+    graph_items:
+      - item_key: "{% raw %}vfs.dev.write[{#DEVNAME}]{% endraw %}"
+        color: "00AA00"
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - create graph prototype with the same name in another discovery rule
+  ansible.builtin.assert:
+    that:
+      - result is changed
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - fail to update ambiguous graph prototype
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    width: 600
+  ignore_errors: true
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - fail to update ambiguous graph prototype
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("discoveryrule_name is required")
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - fail to delete ambiguous graph prototype
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    state: absent
+  ignore_errors: true
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - fail to delete ambiguous graph prototype
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("discoveryrule_name is required")
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - update graph prototype with discoveryrule_name
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    discoveryrule_name: SecondHostRule
+    width: 600
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - update graph prototype with discoveryrule_name
+  ansible.builtin.assert:
+    that:
+      - result is changed
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - graph prototype in the first discovery rule is unchanged
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    discoveryrule_name: HostRule
+    width: 500
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - graph prototype in the first discovery rule is unchanged
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - rename graph prototype in the other discovery rule
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    discoveryrule_name: SecondHostRule
+    new_name: "{% raw %}{#IFNAME}: Renamed{% endraw %}"
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - rename graph prototype in the other discovery rule
+  ansible.builtin.assert:
+    that:
+      - result is changed
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - fail to rename without discoveryrule_name to a name used in another discovery rule
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    new_name: "{% raw %}{#IFNAME}: Renamed{% endraw %}"
+  ignore_errors: true
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - fail to rename without discoveryrule_name to a name used in another discovery rule
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("already exists. Set discoveryrule_name")
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - rename graph prototype to a name used in another discovery rule
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    discoveryrule_name: HostRule
+    new_name: "{% raw %}{#IFNAME}: Renamed{% endraw %}"
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - rename graph prototype to a name used in another discovery rule
+  ansible.builtin.assert:
+    that:
+      - result is changed
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - rename graph prototype to a name used in another discovery rule again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    discoveryrule_name: HostRule
+    new_name: "{% raw %}{#IFNAME}: Renamed{% endraw %}"
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - rename graph prototype to a name used in another discovery rule again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - both graph prototypes have the new name now
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Renamed{% endraw %}"
+    host_name: GraphHost
+    width: 500
+  ignore_errors: true
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - both graph prototypes have the new name now
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("discoveryrule_name is required")
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - delete graph prototype of the other discovery rule
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Renamed{% endraw %}"
+    host_name: GraphHost
+    discoveryrule_name: SecondHostRule
+    state: absent
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - delete graph prototype of the other discovery rule
+  ansible.builtin.assert:
+    that:
+      - result is changed
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - rename graph prototype back
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Renamed{% endraw %}"
+    host_name: GraphHost
+    new_name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - rename graph prototype back
+  ansible.builtin.assert:
+    that:
+      - result is changed
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - rename graph prototype back again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Renamed{% endraw %}"
+    host_name: GraphHost
+    new_name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - rename graph prototype back again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - replace item by item of another host with the same key
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        color: "AA0000"
+  register: result
+
+- name: assert - replace item by item of another host with the same key
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - item of another host with the same key differs
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        host_name: OtherHost
+        color: "AA0000"
+  check_mode: true
+  register: result
+
+- name: assert - item of another host with the same key differs
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - use item of another host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        host_name: OtherHost
+        color: "AA0000"
+  register: result
+
+- name: assert - use item of another host
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - use item of another host again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        host_name: OtherHost
+        color: "AA0000"
+  register: result
+
+- name: assert - use item of another host again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - find item of another host by name
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_name: Uptime
+        host_name: OtherHost
+        color: "AA0000"
+  register: result
+
+- name: assert - find item of another host by name
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - update graph prototype with item of another host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    width: 700
+  register: result
+
+- name: assert - update graph prototype with item of another host
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - graph items are unchanged after update
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        host_name: OtherHost
+        color: "AA0000"
+  register: result
+
+- name: assert - graph items are unchanged after update
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - host_name of the graph prototype itself is allowed for item prototypes
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+        host_name: GraphHost
+      - item_key: system.uptime
+        host_name: OtherHost
+        color: "AA0000"
+  register: result
+
+- name: assert - host_name of the graph prototype itself is allowed for item prototypes
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - graph prototype is not found on the other host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: OtherHost
+    state: absent
+  register: result
+
+- name: assert - graph prototype is not found on the other host
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - use item of another host first
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: net.if.in[uplink]
+        host_name: OtherHost
+        color: "0000AA"
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+  register: result
+
+- name: assert - use item of another host first
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - use item of another host first again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: net.if.in[uplink]
+        host_name: OtherHost
+        color: "0000AA"
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+  register: result
+
+- name: assert - use item of another host first again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - graph prototype is still not found on the other host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: OtherHost
+    state: absent
+  register: result
+
+- name: assert - graph prototype is still not found on the other host
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - use item of a web scenario
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_key: web.test.time[GraphWeb,Home,resp]
+        color: "0000AA"
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - use item of a web scenario
+  ansible.builtin.assert:
+    that:
+      - result is changed
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - use item of a web scenario again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_key: web.test.time[GraphWeb,Home,resp]
+        color: "0000AA"
+  when: zabbix_version is version('7.0', '>=')
+  register: result
+
+- name: assert - use item of a web scenario again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+  when: zabbix_version is version('7.0', '>=')
+
+- name: test - fail with item of a missing host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        host_name: MissingHost
+        color: "AA0000"
+  ignore_errors: true
+  register: result
+
+- name: assert - fail with item of a missing host
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("Host 'MissingHost' not found")
+
+- name: test - fail with missing item of another host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_key: missing
+        host_name: OtherHost
+        color: "AA0000"
+  ignore_errors: true
+  register: result
+
+- name: assert - fail with missing item of another host
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("found on host 'OtherHost'")
+
+- name: test - fail with item prototype of another host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_key: "{% raw %}vfs.dev.read[{#DEVNAME},other]{% endraw %}"
+        host_name: OtherHost
+        color: "AA0000"
+  ignore_errors: true
+  register: result
+
+- name: assert - fail with item prototype of another host
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("found on host 'OtherHost'")
+
+- name: test - delete graph prototype without discoveryrule_name in check mode
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    state: absent
+  check_mode: true
+  register: result
+
+- name: assert - delete graph prototype without discoveryrule_name in check mode
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - delete graph prototype without discoveryrule_name
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    state: absent
+  register: result
+
+- name: assert - delete graph prototype without discoveryrule_name
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - delete graph prototype without discoveryrule_name again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    state: absent
+  register: result
+
+- name: assert - delete graph prototype without discoveryrule_name again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - create graph prototype with item of another host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        host_name: OtherHost
+        color: "AA0000"
+  register: result
+
+- name: assert - create graph prototype with item of another host
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - delete graph prototype with item of another host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#IFNAME}: Scope{% endraw %}"
+    host_name: GraphHost
+    state: absent
+  register: result
+
+- name: assert - delete graph prototype with item of another host
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - fail with item of a host on a template
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    template_name: GraphTemplate
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        host_name: OtherHost
+        color: "AA0000"
+  ignore_errors: true
+  register: result
+
+- name: assert - fail with item of a host on a template
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("host_name is not allowed in graph_items")
+
+- name: test - create graph prototype on template without discoveryrule_name
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    template_name: GraphTemplate
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        color: "AA0000"
+  register: result
+
+- name: assert - create graph prototype on template without discoveryrule_name
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - create graph prototype on template without discoveryrule_name again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    template_name: GraphTemplate
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        color: "AA0000"
+  register: result
+
+- name: assert - create graph prototype on template without discoveryrule_name again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - graph prototype is inherited by host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        color: "AA0000"
+  register: result
+
+- name: assert - graph prototype is inherited by host
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - fail to update graph prototype inherited by host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    host_name: GraphHost
+    width: 1234
+  ignore_errors: true
+  register: result
+
+- name: assert - fail to update graph prototype inherited by host
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("inherited from template 'GraphTemplate'.*Differing properties. width")
+
+- name: test - fail to delete graph prototype inherited by host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    host_name: GraphHost
+    state: absent
+  ignore_errors: true
+  register: result
+
+- name: assert - fail to delete graph prototype inherited by host
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("inherited from template 'GraphTemplate'")
+
+- name: test - change discover of graph prototype inherited by host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    host_name: GraphHost
+    discover: false
+  register: result
+
+- name: assert - change discover of graph prototype inherited by host
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - change discover of graph prototype inherited by host again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    host_name: GraphHost
+    discover: false
+  register: result
+
+- name: assert - change discover of graph prototype inherited by host again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - graph prototype is inherited by nested template
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    template_name: NestedTemplate
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        color: "AA0000"
+  register: result
+
+- name: assert - graph prototype is inherited by nested template
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - fail to update graph prototype inherited by nested template
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    template_name: NestedTemplate
+    width: 1234
+  ignore_errors: true
+  register: result
+
+- name: assert - fail to update graph prototype inherited by nested template
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("inherited from template 'GraphTemplate'.*Differing properties. width")
+
+- name: test - fail to delete graph prototype inherited by nested template
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    template_name: NestedTemplate
+    state: absent
+  ignore_errors: true
+  register: result
+
+- name: assert - fail to delete graph prototype inherited by nested template
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("inherited from template 'GraphTemplate'")
+
+- name: test - change discover of graph prototype inherited by nested template
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    template_name: NestedTemplate
+    discover: false
+  register: result
+
+- name: assert - change discover of graph prototype inherited by nested template
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - change discover of graph prototype inherited by nested template again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    template_name: NestedTemplate
+    discover: false
+  register: result
+
+- name: assert - change discover of graph prototype inherited by nested template again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - graph prototype is inherited by host of nested template
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    host_name: NestedHost
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        color: "AA0000"
+  register: result
+
+- name: assert - graph prototype is inherited by host of nested template
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - fail to update graph prototype inherited by host of nested template
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    host_name: NestedHost
+    width: 1234
+  ignore_errors: true
+  register: result
+
+- name: assert - fail to update graph prototype inherited by host of nested template
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("inherited from template 'GraphTemplate'.*Differing properties. width")
+
+- name: test - fail to delete graph prototype inherited by host of nested template
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    host_name: NestedHost
+    state: absent
+  ignore_errors: true
+  register: result
+
+- name: assert - fail to delete graph prototype inherited by host of nested template
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("inherited from template 'GraphTemplate'")
+
+- name: test - change discover of graph prototype inherited by host of nested template
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    host_name: NestedHost
+    discover: true
+  register: result
+
+- name: assert - change discover of graph prototype inherited by host of nested template
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - change discover of graph prototype inherited by host of nested template again
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    host_name: NestedHost
+    discover: true
+  register: result
+
+- name: assert - change discover of graph prototype inherited by host of nested template again
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - fail to add item of another host to inherited graph prototype
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    host_name: GraphHost
+    graph_items:
+      - item_key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+        color: "00AA00"
+      - item_key: system.uptime
+        host_name: OtherHost
+        color: "AA0000"
+  ignore_errors: true
+  register: result
+
+- name: assert - fail to add item of another host to inherited graph prototype
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg is search("inherited from template 'GraphTemplate'")
+
+- name: test - update inherited graph prototype in its template
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    template_name: GraphTemplate
+    width: 1234
+  register: result
+
+- name: assert - update inherited graph prototype in its template
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - update of the template was inherited by host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    host_name: GraphHost
+    width: 1234
+  register: result
+
+- name: assert - update of the template was inherited by host
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - update of the template was inherited by host of nested template
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    host_name: NestedHost
+    width: 1234
+  register: result
+
+- name: assert - update of the template was inherited by host of nested template
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: test - delete graph prototype on template without discoveryrule_name
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    template_name: GraphTemplate
+    state: absent
+  register: result
+
+- name: assert - delete graph prototype on template without discoveryrule_name
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: test - inherited graph prototype was deleted on host
+  community.zabbix.zabbix_graphprototype:
+    name: "{% raw %}{#FSNAME}: Inherited{% endraw %}"
+    host_name: GraphHost
+    state: absent
+  register: result
+
+- name: assert - inherited graph prototype was deleted on host
+  ansible.builtin.assert:
+    that:
+      - result is not changed
