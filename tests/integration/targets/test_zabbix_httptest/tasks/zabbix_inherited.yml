@@ -10,6 +10,12 @@
         - name: Test
           url: https://example.com
           status_codes: ["200"]
+          timeout: 20s
+          headers:
+            - name: X-Test
+              value: original
+        - name: Second
+          url: https://example.com/second
 
 - name: Update and repeat the update of the inherited web scenario
   community.zabbix.zabbix_httptest:
@@ -37,6 +43,83 @@
       - zbx_httptest_inherited_update.results[0] is changed
       - zbx_httptest_inherited_update.results[1] is not changed
       - zbx_httptest_inherited_template is not changed
+
+- name: Update and repeat the update of an inherited step
+  community.zabbix.zabbix_httptest:
+    host_name: ExampleHost
+    name: ExampleTest
+    params:
+      steps:
+        - name: Test
+          url: https://example.org
+        - name: Second
+          url: https://example.com/second
+  loop: [first, repeat]
+  register: zbx_httptest_inherited_steps
+
+- name: Check that omitted inherited step fields were retained
+  community.zabbix.zabbix_httptest:
+    host_name: ExampleHost
+    name: ExampleTest
+    params:
+      steps:
+        - name: Test
+          url: https://example.org
+          status_codes: ["200"]
+          timeout: 20s
+          headers:
+            - name: X-Test
+              value: original
+        - name: Second
+          url: https://example.com/second
+  check_mode: true
+  register: zbx_httptest_inherited_retained
+
+- name: Check that the template steps were not modified
+  community.zabbix.zabbix_httptest:
+    template_name: ExampleTemplate
+    name: ExampleTest
+    params:
+      steps:
+        - name: Test
+          url: https://example.com
+          status_codes: ["200"]
+        - name: Second
+          url: https://example.com/second
+  check_mode: true
+  register: zbx_httptest_inherited_template_steps
+
+- name: Reject unsupported inherited step changes
+  community.zabbix.zabbix_httptest:
+    host_name: ExampleHost
+    name: ExampleTest
+    params:
+      steps: "{{ item.steps }}"
+  loop:
+    - message: require all 2 steps
+      steps:
+        - {name: Test, url: https://example.org}
+    - message: "not found in the inherited web scenario: Unknown"
+      steps:
+        - {name: Test, url: https://example.org}
+        - {name: Unknown, url: https://example.org}
+    - message: cannot be renamed or reordered
+      steps:
+        - {name: Second, url: https://example.com/second}
+        - {name: Test, url: https://example.org}
+  check_mode: true
+  register: zbx_httptest_inherited_invalid
+  failed_when: >-
+    zbx_httptest_inherited_invalid is changed or
+    item.message not in zbx_httptest_inherited_invalid.msg | default('')
+
+- name: Assert that only the inherited step was updated
+  ansible.builtin.assert:
+    that:
+      - zbx_httptest_inherited_steps.results[0] is changed
+      - zbx_httptest_inherited_steps.results[1] is not changed
+      - zbx_httptest_inherited_retained is not changed
+      - zbx_httptest_inherited_template_steps is not changed
 
 - name: Remove the web scenario from the template
   community.zabbix.zabbix_httptest:

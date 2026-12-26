@@ -158,6 +158,8 @@ options:
                         description:
                             - ID of an existing step to update. Allows omitting fields such as I(params.steps.name) and I(params.steps.url).
                             - The I(params.steps) list still replaces all existing steps; include every step to retain.
+                            - For web scenarios inherited from a template, steps are matched by I(params.steps.name) when this is not supplied.
+                            - List every inherited step in its original order. Inherited steps cannot be added, removed, renamed, or reordered.
                         type: str
                     'no':
                         description:
@@ -632,7 +634,21 @@ class Httptest(ZabbixBase):
             self._module.fail_json(msg="Failed to create httptest: %s" % e)
         return results
 
-    def update_httptest(self, params):
+    def match_inherited_steps(self, steps, current_steps):
+        # Zabbix identifies inherited steps by ID and does not allow changing their number, names, or order.
+        if len(steps) != len(current_steps):
+            self._module.fail_json(msg="Inherited web scenarios require all %d steps of the template" % len(current_steps))
+        for step in steps:
+            key = 'httpstepid' if 'httpstepid' in step else 'name'
+            matches = [current for current in current_steps if current[key] == step[key]]
+            if not matches:
+                self._module.fail_json(msg="Step not found in the inherited web scenario: %s" % step[key])
+            current = matches[0]
+            if step.get('name', current['name']) != current['name'] or step['no'] != int(current['no']):
+                self._module.fail_json(msg="Steps of inherited web scenarios cannot be renamed or reordered: %s" % current['name'])
+            step['httpstepid'] = current['httpstepid']
+
+    def update_httptest(self, params, inherited):
         if self._module.check_mode:
             self._module.exit_json(changed=True)
         try:
@@ -641,6 +657,11 @@ class Httptest(ZabbixBase):
             # Zabbix rejects the name of an inherited scenario even when it is unchanged.
             if params['name'] == self._module.params['name']:
                 payload.pop('name')
+            if inherited and 'steps' in payload:
+                payload['steps'] = [
+                    {key: value for key, value in step.items() if key not in ('name', 'no')}
+                    for step in payload['steps']
+                ]
             results = self._zapi.httptest.update(payload)
         except Exception as e:
             self._module.fail_json(msg="Failed to update httptest: %s" % e)
@@ -730,8 +751,11 @@ def main():
             changed = False
             for h in httptests:
                 params['httptestid'] = h['httptestid']
+                inherited = h['templateid'] != '0'
+                if inherited and 'steps' in params:
+                    httptest.match_inherited_steps(params['steps'], h['steps'])
                 if not httptest.params_equal(params, h):
-                    results.append(httptest.update_httptest(params))
+                    results.append(httptest.update_httptest(params, inherited))
                     changed = True
                 else:
                     results.append({'httptestids': [h['httptestid']]})
