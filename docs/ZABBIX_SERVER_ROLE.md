@@ -330,6 +330,7 @@ The following table lists all variables that are exposed to modify the configura
 |StartHTTPAgentPollers        | zabbix_server_starthttpagentpollers        | 1                                       | v7.0+ |
 |StartSNMPPollers             | zabbix_server_startsnmppollers             | 1                                       | v7.0+ |
 |StartTelemetryQueryPollers   |                                            |                                         | v8.0+ |
+|MaxConcurrentChecksPerPoller | zabbix_server_maxconcurrentchecksperpoller | 1000                                    | v7.0+ |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -358,7 +359,6 @@ The following table lists all variables that are exposed to modify the configura
 |LoadModule | zabbix_server_loadmodule | |  |
 |LoadModulePath | zabbix_server_loadmodulepath | ${libdir}/modules |  |
 |LogSlowQueries | zabbix_server_logslowqueries | 0 |  |
-|MaxConcurrentChecksPerPoller | zabbix_server_maxconcurrentchecksperpoller | 1000 | Version 7.0 or later |
 |MaxHousekeeperDelete | zabbix_server_maxhousekeeperdelete | 5000 |  |
 |NodeAddress | zabbix_server_nodeaddress | |  |
 |ProblemHousekeepingFrequency | zabbix_server_problemhousekeepingfrequency |  |  |

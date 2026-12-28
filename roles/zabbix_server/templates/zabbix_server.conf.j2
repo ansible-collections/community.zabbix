@@ -349,6 +349,18 @@ DBHost={{ zabbix_server_dbhost }}
 # StartTelemetryQueryPollers=1
 {% endif %}
 
+{% if zabbix_server_version is version('7.0', '>=') %}
+### Option: MaxConcurrentChecksPerPoller
+#	Maximum number of asynchronous checks that can be executed at once by each HTTP agent poller or agent poller.
+#
+# Mandatory: no
+# Range: 1-1000
+# Default:
+# MaxConcurrentChecksPerPoller=1000
+
+{{ zabbix_server_maxconcurrentchecksperpoller | ternary('', '# ') }}MaxConcurrentChecksPerPoller={{ zabbix_server_maxconcurrentchecksperpoller }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -384,9 +396,6 @@ DBHost={{ zabbix_server_dbhost }}
 {{ (zabbix_server_loadmodule is defined and zabbix_server_loadmodule is not none) | ternary('', '# ') }}LoadModule={{ zabbix_server_loadmodule | default('') }}
 {{ (zabbix_server_loadmodulepath is defined and zabbix_server_loadmodulepath is not none) | ternary('', '# ') }}LoadModulePath={{ zabbix_server_loadmodulepath | default('') }}
 {{ (zabbix_server_logslowqueries is defined and zabbix_server_logslowqueries is not none) | ternary('', '# ') }}LogSlowQueries={{ zabbix_server_logslowqueries | default('') }}
-{% if zabbix_server_version is version('7.0', '>=') %}
-{{ (zabbix_server_maxconcurrentchecksperpoller is defined and zabbix_server_maxconcurrentchecksperpoller is not none) | ternary('', '# ') }}MaxConcurrentChecksPerPoller={{ zabbix_server_maxconcurrentchecksperpoller | default('') }}
-{% endif %}
 {{ (zabbix_server_maxhousekeeperdelete is defined and zabbix_server_maxhousekeeperdelete is not none) | ternary('', '# ') }}MaxHousekeeperDelete={{ zabbix_server_maxhousekeeperdelete | default('') }}
 {{ (zabbix_server_nodeaddress is defined and zabbix_server_nodeaddress is not none) | ternary('', '# ') }}NodeAddress={{ zabbix_server_nodeaddress | default('') }}
 {{ (zabbix_server_problemhousekeepingfreqnecy is defined and zabbix_server_problemhousekeepingfreqnecy is not none) | ternary('', '# ') }}ProblemHousekeepingFrequency={{ zabbix_server_problemhousekeepingfreqnecy | default('') }}

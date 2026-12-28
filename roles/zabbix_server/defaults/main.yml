@@ -67,6 +67,7 @@ zabbix_server_startinternalpollers: ""
 zabbix_server_startagentpollers: 1
 zabbix_server_starthttpagentpollers: 1
 zabbix_server_startsnmppollers: 1
+zabbix_server_maxconcurrentchecksperpoller: 1000
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
@@ -85,7 +86,6 @@ zabbix_server_javagatewayport: 10052
 zabbix_server_listenip: 0.0.0.0
 zabbix_server_loadmodulepath: ${libdir}/modules
 zabbix_server_logslowqueries: 0
-zabbix_server_maxconcurrentchecksperpoller: 1000
 zabbix_server_maxhousekeeperdelete: 5000
 zabbix_server_proxyconfigfrequency: 10
 zabbix_server_proxydatafrequency: 1
