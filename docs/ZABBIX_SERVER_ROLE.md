@@ -326,6 +326,7 @@ The following table lists all variables that are exposed to modify the configura
 |ExportType                   | zabbix_server_exporttype                   |                                         |       |
 |StartPollers                 | zabbix_server_startpollers                 | 5                                       |       |
 |StartInternalPollers         | zabbix_server_startinternalpollers         |                                         | v7.0.33+, v8.0.1+, not in v7.4 |
+|StartAgentPollers            | zabbix_server_startagentpollers            | 1                                       | v7.0+ |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -366,7 +367,6 @@ The following table lists all variables that are exposed to modify the configura
 |SSLCALocation | zabbix_server_sslcalocation | |  |
 |SSLCertLocation | zabbix_server_sslcertlocation | ${datadir}/zabbix/ssl/certs |  |
 |SSLKeyLocation | zabbix_server_sslkeylocation | ${datadir}/zabbix/ssl/keys |  |
-|StartAgentPollers | zabbix_server_startagentpollers | 1 | Version 7.0 or later |
 |StartAlerters | zabbix_server_startalerters | 3 |  |
 |StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
 |StartConnectors | zabbix_server_connectors | 0 | Version 6.4 or later |

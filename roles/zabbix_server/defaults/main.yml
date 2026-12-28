@@ -64,6 +64,7 @@ zabbix_server_exportfilesize: 1G
 zabbix_server_exporttype: ""
 zabbix_server_startpollers: 5
 zabbix_server_startinternalpollers: ""
+zabbix_server_startagentpollers: 1
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
@@ -90,7 +91,6 @@ zabbix_server_servicemanagersyncfrequency: 60
 zabbix_server_snmptrapperfile: /tmp/zabbix_traps.tmp
 zabbix_server_sslcertlocation: ${datadir}/zabbix/ssl/certs
 zabbix_server_sslkeylocation: ${datadir}/zabbix/ssl/keys
-zabbix_server_startagentpollers: 1
 zabbix_server_startalerters: 3
 zabbix_server_startbrowserpollers: 1
 zabbix_server_connectors: 0
