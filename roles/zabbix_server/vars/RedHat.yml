@@ -11,8 +11,8 @@ _zabbix_server_pgsql_dependencies:
   - "{{ zabbix_server_install_database_client | ternary('postgresql', '') }}"
   - python3-psycopg2
 
-_zabbix_server_fping6location: /usr/sbin/fping6
 _zabbix_server_fpinglocation: /usr/sbin/fping
+_zabbix_server_fping6location: /usr/sbin/fping6
 
 _zabbix_server_disable_repo:
   - epel
