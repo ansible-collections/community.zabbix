@@ -316,6 +316,7 @@ The following table lists all variables that are exposed to modify the configura
 |DBSocket                     | zabbix_server_dbsocket                     |                                         | MySQL only |
 |DBPort                       | zabbix_server_dbport                       | varies by database                      | Not written when `zabbix_server_dbsocket` is set |
 |AllowUnsupportedDBVersions   | zabbix_server_allowunsupporteddbversions   | `false`                                 | bool  |
+|HistoryStorageURL            | zabbix_server_historystorageurl            |                                         |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -340,7 +341,6 @@ The following table lists all variables that are exposed to modify the configura
 |HistoryIndexCacheSize | zabbix_server_historyindexcachesize | 4M |  |
 |HistoryStorageDateIndex | zabbix_server_historystoragedateindex | `False` | `True`/`False` |
 |HistoryStorageTypes | zabbix_server_historystoragetypes |  uint,dbl,str,log,text |  |
-|HistoryStorageURL | zabbix_server_historystorageurl | |  |
 |HousekeepingFrequency | zabbix_server_housekeepingfrequency | 1 |  |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
 |JavaGateway | zabbix_server_javagateway | |  |
