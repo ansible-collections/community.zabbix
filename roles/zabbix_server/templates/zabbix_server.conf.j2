@@ -830,6 +830,18 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ zabbix_server_sshkeylocation | ternary('', '# ') }}SSHKeyLocation={{ zabbix_server_sshkeylocation }}
 
+### Option: LogSlowQueries
+#	How long a database query may take before being logged (in milliseconds).
+#	Only works if DebugLevel set to 3, 4 or 5.
+#	0 - don't log slow queries.
+#
+# Mandatory: no
+# Range: 1-3600000
+# Default:
+# LogSlowQueries=0
+
+{{ zabbix_server_logslowqueries | ternary('', '# ') }}LogSlowQueries={{ zabbix_server_logslowqueries }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -852,7 +864,6 @@ DBHost={{ zabbix_server_dbhost }}
 {{ (zabbix_server_listenbacklog is defined and zabbix_server_listenbacklog is not none) | ternary('', '# ') }}ListenBacklog={{ zabbix_server_listenbacklog | default('') }}
 {{ (zabbix_server_loadmodule is defined and zabbix_server_loadmodule is not none) | ternary('', '# ') }}LoadModule={{ zabbix_server_loadmodule | default('') }}
 {{ (zabbix_server_loadmodulepath is defined and zabbix_server_loadmodulepath is not none) | ternary('', '# ') }}LoadModulePath={{ zabbix_server_loadmodulepath | default('') }}
-{{ (zabbix_server_logslowqueries is defined and zabbix_server_logslowqueries is not none) | ternary('', '# ') }}LogSlowQueries={{ zabbix_server_logslowqueries | default('') }}
 {{ (zabbix_server_nodeaddress is defined and zabbix_server_nodeaddress is not none) | ternary('', '# ') }}NodeAddress={{ zabbix_server_nodeaddress | default('') }}
 {{ (zabbix_server_problemhousekeepingfreqnecy is defined and zabbix_server_problemhousekeepingfreqnecy is not none) | ternary('', '# ') }}ProblemHousekeepingFrequency={{ zabbix_server_problemhousekeepingfreqnecy | default('') }}
 {{ (zabbix_server_proxyconfigfrequency is defined and zabbix_server_proxyconfigfrequency is not none) | ternary('', '# ') }}ProxyConfigFrequency={{ zabbix_server_proxyconfigfrequency | default('') }}

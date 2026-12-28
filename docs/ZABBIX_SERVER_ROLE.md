@@ -374,6 +374,7 @@ The following table lists all variables that are exposed to modify the configura
 |FpingLocation                | zabbix_server_fpinglocation                | OS Specific Value                       |       |
 |Fping6Location               | zabbix_server_fping6location               | OS Specific Value                       |       |
 |SSHKeyLocation               | zabbix_server_sshkeylocation               |                                         |       |
+|LogSlowQueries               | zabbix_server_logslowqueries               | 0                                       | Milliseconds, 0 is off. Needs `zabbix_server_debuglevel` 3 or higher |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
@@ -389,7 +390,6 @@ The following table lists all variables that are exposed to modify the configura
 |ListenBacklog | zabbix_server_listenbacklog | |  |
 |LoadModule | zabbix_server_loadmodule | |  |
 |LoadModulePath | zabbix_server_loadmodulepath | ${libdir}/modules |  |
-|LogSlowQueries | zabbix_server_logslowqueries | 0 |  |
 |NodeAddress | zabbix_server_nodeaddress | |  |
 |ProblemHousekeepingFrequency | zabbix_server_problemhousekeepingfrequency |  |  |
 |ProxyConfigFrequency | zabbix_server_proxyconfigfrequency | 10 |  |

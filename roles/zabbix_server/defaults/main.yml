@@ -111,6 +111,7 @@ zabbix_server_externalscriptspath: /usr/lib/zabbix/externalscripts
 zabbix_server_fpinglocation: "{{ _zabbix_server_fpinglocation }}"
 zabbix_server_fping6location: "{{ _zabbix_server_fping6location }}"
 zabbix_server_sshkeylocation: ""
+zabbix_server_logslowqueries: 0 # 3000
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
 zabbix_server_enableglobalscripts: false
@@ -118,7 +119,6 @@ zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"
 zabbix_server_include: "{{ zabbix_server_include_dir }}/*.conf"
 zabbix_server_include_mode: "0755"
 zabbix_server_loadmodulepath: ${libdir}/modules
-zabbix_server_logslowqueries: 0
 zabbix_server_proxyconfigfrequency: 10
 zabbix_server_proxydatafrequency: 1
 zabbix_server_servicemanagersyncfrequency: 60
