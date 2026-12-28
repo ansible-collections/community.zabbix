@@ -383,6 +383,19 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ zabbix_server_startpreprocessors | ternary('', '# ') }}StartPreprocessors={{ zabbix_server_startpreprocessors }}
 
+{% if zabbix_server_version is version('6.4', '>=') %}
+### Option: StartConnectors
+#	Number of pre-forked instances of connector workers.
+#		The connector manager process is automatically started when connector worker is started.
+#
+# Mandatory: no
+# Range: 0-1000
+# Default:
+# StartConnectors=0
+
+{{ zabbix_server_startconnectors | ternary('', '# ') }}StartConnectors={{ zabbix_server_startconnectors }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -432,9 +445,6 @@ DBHost={{ zabbix_server_dbhost }}
 {{ (zabbix_server_startalerters is defined and zabbix_server_startalerters is not none) | ternary('', '# ') }}StartAlerters={{ zabbix_server_startalerters | default('') }}
 {% if zabbix_server_version is version('7.0', '>=') %}
 {{ (zabbix_server_startbrowserpollers is defined and zabbix_server_startbrowserpollers is not none) | ternary('', '# ') }}StartBrowserPollers={{ zabbix_server_startbrowserpollers | default('') }}
-{% endif %}
-{% if zabbix_server_version is version('6.4', '>=') %}
-{{ (zabbix_server_startconnectors is defined and zabbix_server_startconnectors is not none) | ternary('', '# ') }}StartConnectors={{ zabbix_server_startconnectors | default('') }}
 {% endif %}
 {{ (zabbix_server_startdbsyncers is defined and zabbix_server_startdbsyncers is not none) | ternary('', '# ') }}StartDBSyncers={{ zabbix_server_startdbsyncers | default('') }}
 {{ (zabbix_server_startdiscoverers is defined and zabbix_server_startdiscoverers is not none) | ternary('', '# ') }}StartDiscoverers={{ zabbix_server_startdiscoverers | default('') }}

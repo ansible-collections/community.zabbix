@@ -333,6 +333,7 @@ The following table lists all variables that are exposed to modify the configura
 |MaxConcurrentChecksPerPoller | zabbix_server_maxconcurrentchecksperpoller | 1000                                    | v7.0+ |
 |StartIPMIPollers             | zabbix_server_startipmipollers             | 0                                       |       |
 |StartPreprocessors           | zabbix_server_startpreprocessors           | 16                                      |       |
+|StartConnectors              | zabbix_server_startconnectors              | 0                                       | v6.4+ |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -374,7 +375,6 @@ The following table lists all variables that are exposed to modify the configura
 |SSLKeyLocation | zabbix_server_sslkeylocation | ${datadir}/zabbix/ssl/keys |  |
 |StartAlerters | zabbix_server_startalerters | 3 |  |
 |StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
-|StartConnectors | zabbix_server_connectors | 0 | Version 6.4 or later |
 |StartDBSyncers | zabbix_server_startdbsyncers | 4 |  |
 |StartDiscoverers | zabbix_server_startdiscoverers | 1 |  |
 |StartEscalators | zabbix_server_startescalators | 1 |  |
