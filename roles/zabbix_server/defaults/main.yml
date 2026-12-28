@@ -88,6 +88,8 @@ zabbix_server_vmwarefrequency: 60
 zabbix_server_vmwareperffrequency: 60
 zabbix_server_vmwarecachesize: 8M
 zabbix_server_vmwaretimeout: 10
+zabbix_server_snmptrapperfile: /tmp/zabbix_traps.tmp # /var/log/snmptrap/snmptrap.log
+zabbix_server_startsnmptrapper: 0
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
@@ -109,7 +111,6 @@ zabbix_server_maxhousekeeperdelete: 5000
 zabbix_server_proxyconfigfrequency: 10
 zabbix_server_proxydatafrequency: 1
 zabbix_server_servicemanagersyncfrequency: 60
-zabbix_server_snmptrapperfile: /tmp/zabbix_traps.tmp
 zabbix_server_sslcertlocation: ${datadir}/zabbix/ssl/certs
 zabbix_server_sslkeylocation: ${datadir}/zabbix/ssl/keys
 zabbix_server_startbrowserpollers: 1
@@ -118,7 +119,6 @@ zabbix_server_startlldprocessors: 2
 zabbix_server_startodbcpollers: 1
 zabbix_server_startproxypollers: 1
 zabbix_server_startreportwriters: 0
-zabbix_server_startsnmptrapper: 0
 zabbix_server_timeout: 3
 zabbix_server_tmpdir: /tmp
 zabbix_server_trappertimeout: 300

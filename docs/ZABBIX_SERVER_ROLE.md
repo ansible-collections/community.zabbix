@@ -351,6 +351,8 @@ The following table lists all variables that are exposed to modify the configura
 |VMwarePerfFrequency          | zabbix_server_vmwareperffrequency          | 60                                      |       |
 |VMwareCacheSize              | zabbix_server_vmwarecachesize              | 8M                                      |       |
 |VMwareTimeout                | zabbix_server_vmwaretimeout                | 10                                      |       |
+|SNMPTrapperFile              | zabbix_server_snmptrapperfile              | /tmp/zabbix_traps.tmp                   | Must match the file your trap receiver writes to |
+|StartSNMPTrapper             | zabbix_server_startsnmptrapper             | 0                                       |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -383,7 +385,6 @@ The following table lists all variables that are exposed to modify the configura
 |ProxyConfigFrequency | zabbix_server_proxyconfigfrequency | 10 |  |
 |ProxyDataFrequency | zabbix_server_proxydatafrequency | 1 |  |
 |ServiceManagerSyncFrequency | zabbix_server_servicemanagersyncfrequency | 60 |  |
-|SNMPTrapperFile | zabbix_server_snmptrapperfile | /tmp/zabbix_traps.tmp |  |
 |SSHKeyLocation | zabbix_server_sshkeylocation | |  |
 |SSLCALocation | zabbix_server_sslcalocation | |  |
 |SSLCertLocation | zabbix_server_sslcertlocation | ${datadir}/zabbix/ssl/certs |  |
@@ -394,7 +395,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartODBCPollers | zabbix_server_startodbcpollers | 1 |  |
 |StartProxyPollers | zabbix_server_startproxypollers | 1 |  |
 |StartReportWriters | zabbix_server_startreportwriters | 0 |  |
-|StartSNMPTrapper | zabbix_server_startsnmptrapper | 0 |  |
 |StasAllowedIP | zabbix_server_statsallowedip | |  |
 |Timeout | zabbix_server_timeout | 3 |  |
 |TLSCAFile | zabbix_server_tlscafile | |  |
