@@ -359,6 +359,7 @@ The following table lists all variables that are exposed to modify the configura
 |CacheSize                    | zabbix_server_cachesize                    | 32M                                     |       |
 |CacheUpdateFrequency         | zabbix_server_cacheupdatefrequency         | 10                                      |       |
 |StartDBSyncers               | zabbix_server_startdbsyncers               | 4                                       |       |
+|HistoryCacheSize             | zabbix_server_historycachesize             | 16M                                     |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -374,7 +375,6 @@ The following table lists all variables that are exposed to modify the configura
 |FpingLocation | zabbix_server_fpinglocation | OS Specific Value |  |
 |FrontendAllowedIP | zabbix_server_frontendallowedip | | Version 7.4 or later |
 |HANodeName | zabbix_server_hanodename | |  |
-|HistoryCacheSize | zabbix_server_historycachesize | 16M |  |
 |HistoryIndexCacheSize | zabbix_server_historyindexcachesize | 4M |  |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
 |ListenBacklog | zabbix_server_listenbacklog | |  |

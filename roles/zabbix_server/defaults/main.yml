@@ -96,6 +96,7 @@ zabbix_server_maxhousekeeperdelete: 5000
 zabbix_server_cachesize: 32M
 zabbix_server_cacheupdatefrequency: 10
 zabbix_server_startdbsyncers: 4
+zabbix_server_historycachesize: 16M
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
@@ -103,7 +104,6 @@ zabbix_server_enableglobalscripts: false
 zabbix_server_externalscriptspath: /usr/lib/zabbix/externalscripts
 zabbix_server_fpinglocation: "{{ _zabbix_server_fpinglocation }}"
 zabbix_server_fping6location: "{{ _zabbix_server_fping6location }}"
-zabbix_server_historycachesize: 16M
 zabbix_server_historyindexcachesize: 4M
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"
 zabbix_server_include: "{{ zabbix_server_include_dir }}/*.conf"
