@@ -65,6 +65,7 @@ zabbix_server_exporttype: ""
 zabbix_server_startpollers: 5
 zabbix_server_startinternalpollers: ""
 zabbix_server_startagentpollers: 1
+zabbix_server_starthttpagentpollers: 1
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
@@ -98,7 +99,6 @@ zabbix_server_startdbsyncers: 4
 zabbix_server_startdiscoverers: 1
 zabbix_server_startescalators: 1
 zabbix_server_starthistorypollers: 5
-zabbix_server_starthttpagentpollers: 1
 zabbix_server_starthttppollers: 1
 zabbix_server_startipmipollers: 0
 zabbix_server_startjavapollers: 0

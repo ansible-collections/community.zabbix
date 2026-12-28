@@ -327,6 +327,7 @@ The following table lists all variables that are exposed to modify the configura
 |StartPollers                 | zabbix_server_startpollers                 | 5                                       |       |
 |StartInternalPollers         | zabbix_server_startinternalpollers         |                                         | v7.0.33+, v8.0.1+, not in v7.4 |
 |StartAgentPollers            | zabbix_server_startagentpollers            | 1                                       | v7.0+ |
+|StartHTTPAgentPollers        | zabbix_server_starthttpagentpollers        | 1                                       | v7.0+ |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -374,7 +375,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartDiscoverers | zabbix_server_startdiscoverers | 1 |  |
 |StartEscalators | zabbix_server_startescalators | 1 |  |
 |StartHistoryPollers | zabbix_server_starthistorypollers | 5 |  |
-|StartHTTPAgentPollers | zabbix_server_starthttpagentpollers | 1 | Version 7.0 or later |
 |StartHTTPPollers | zabbix_server_starthttppollers | 1 |  |
 |StartIPMIPollers | zabbix_server_startipmipollers | 0 |  |
 |StartJavaPollers | zabbix_server_startjavapollers | 0 |  |
