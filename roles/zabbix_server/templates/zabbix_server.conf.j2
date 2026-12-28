@@ -624,6 +624,20 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ (zabbix_server_housekeepingfrequency | string | length > 0) | ternary('', '# ') }}HousekeepingFrequency={{ zabbix_server_housekeepingfrequency }}
 
+### Option: MaxHousekeeperDelete
+#	The table "housekeeper" contains "tasks" for housekeeping procedure in the format:
+#	[housekeeperid], [object], [objectid].
+#	No more than 'MaxHousekeeperDelete' rows from history, history_str, history_log, history_uint, history_text,
+#	history_bin, history_json, trends, trends_uint and problem tables will be deleted per one task in one
+#	housekeeping cycle. If set to 0 then no limit is used at all. In this case you must know what you are doing!
+#
+# Mandatory: no
+# Range: 0-1000000
+# Default:
+# MaxHousekeeperDelete=5000
+
+{{ (zabbix_server_maxhousekeeperdelete | string | length > 0) | ternary('', '# ') }}MaxHousekeeperDelete={{ zabbix_server_maxhousekeeperdelete }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -655,7 +669,6 @@ DBHost={{ zabbix_server_dbhost }}
 {{ (zabbix_server_loadmodule is defined and zabbix_server_loadmodule is not none) | ternary('', '# ') }}LoadModule={{ zabbix_server_loadmodule | default('') }}
 {{ (zabbix_server_loadmodulepath is defined and zabbix_server_loadmodulepath is not none) | ternary('', '# ') }}LoadModulePath={{ zabbix_server_loadmodulepath | default('') }}
 {{ (zabbix_server_logslowqueries is defined and zabbix_server_logslowqueries is not none) | ternary('', '# ') }}LogSlowQueries={{ zabbix_server_logslowqueries | default('') }}
-{{ (zabbix_server_maxhousekeeperdelete is defined and zabbix_server_maxhousekeeperdelete is not none) | ternary('', '# ') }}MaxHousekeeperDelete={{ zabbix_server_maxhousekeeperdelete | default('') }}
 {{ (zabbix_server_nodeaddress is defined and zabbix_server_nodeaddress is not none) | ternary('', '# ') }}NodeAddress={{ zabbix_server_nodeaddress | default('') }}
 {{ (zabbix_server_problemhousekeepingfreqnecy is defined and zabbix_server_problemhousekeepingfreqnecy is not none) | ternary('', '# ') }}ProblemHousekeepingFrequency={{ zabbix_server_problemhousekeepingfreqnecy | default('') }}
 {{ (zabbix_server_proxyconfigfrequency is defined and zabbix_server_proxyconfigfrequency is not none) | ternary('', '# ') }}ProxyConfigFrequency={{ zabbix_server_proxyconfigfrequency | default('') }}

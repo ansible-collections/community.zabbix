@@ -355,6 +355,7 @@ The following table lists all variables that are exposed to modify the configura
 |SNMPTrapperFile              | zabbix_server_snmptrapperfile              | /tmp/zabbix_traps.tmp                   | Must match the file your trap receiver writes to |
 |StartSNMPTrapper             | zabbix_server_startsnmptrapper             | 0                                       |       |
 |HousekeepingFrequency        | zabbix_server_housekeepingfrequency        | 1                                       |       |
+|MaxHousekeeperDelete         | zabbix_server_maxhousekeeperdelete         | 5000                                    |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -379,7 +380,6 @@ The following table lists all variables that are exposed to modify the configura
 |LoadModule | zabbix_server_loadmodule | |  |
 |LoadModulePath | zabbix_server_loadmodulepath | ${libdir}/modules |  |
 |LogSlowQueries | zabbix_server_logslowqueries | 0 |  |
-|MaxHousekeeperDelete | zabbix_server_maxhousekeeperdelete | 5000 |  |
 |NodeAddress | zabbix_server_nodeaddress | |  |
 |ProblemHousekeepingFrequency | zabbix_server_problemhousekeepingfrequency |  |  |
 |ProxyConfigFrequency | zabbix_server_proxyconfigfrequency | 10 |  |
