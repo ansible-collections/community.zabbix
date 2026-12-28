@@ -341,6 +341,7 @@ The following table lists all variables that are exposed to modify the configura
 |StartDiscoverers             | zabbix_server_startdiscoverers             | 5                                       |       |
 |StartHTTPPollers             | zabbix_server_starthttppollers             | 1                                       |       |
 |StartTimers                  | zabbix_server_starttimers                  | 1                                       |       |
+|StartEscalators              | zabbix_server_startescalators              | 1                                       |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -383,7 +384,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartAlerters | zabbix_server_startalerters | 3 |  |
 |StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
 |StartDBSyncers | zabbix_server_startdbsyncers | 4 |  |
-|StartEscalators | zabbix_server_startescalators | 1 |  |
 |StartJavaPollers | zabbix_server_startjavapollers | 0 |  |
 |StartLLDProcessors | zabbix_server_startlldprocessors | 2 |  |
 |StartODBCPollers | zabbix_server_startodbcpollers | 1 |  |
