@@ -412,6 +412,12 @@ The following table lists all variables that are exposed to modify the configura
 |FrontendAllowedIP            | zabbix_server_frontendallowedip            |                                         | v7.4+ |
 |TLSFrontendCertIssuer        | zabbix_server_tlsfrontendcertissuer        |                                         | v7.4+ |
 |TLSFrontendCertSubject       | zabbix_server_tlsfrontendcertsubject       |                                         | v7.4+ |
+|TLSCipherCert13              | zabbix_server_tlsciphercert13              |                                         |       |
+|TLSCipherCert                | zabbix_server_tlsciphercert                |                                         |       |
+|TLSCipherPSK13               | zabbix_server_tlscipherpsk13               |                                         |       |
+|TLSCipherPSK                 | zabbix_server_tlscipherpsk                 |                                         |       |
+|TLSCipherAll13               | zabbix_server_tlscipherall13               |                                         |       |
+|TLSCipherAll                 | zabbix_server_tlscipherall                 |                                         |       |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
 |DBTLSCertFile | zabbix_server_dbtlscertfile | |  |
@@ -429,12 +435,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
 |StartODBCPollers | zabbix_server_startodbcpollers | 1 |  |
 |StartReportWriters | zabbix_server_startreportwriters | 0 |  |
-|TLSCipherAll | zabbix_server_tlscipherall | |  |
-|TLSCipherAll13 | zabbix_server_tlscipherall13 | |  |
-|TLSCipherCert | zabbix_server_tlsciphercert | |  |
-|TLSCipherCert13 | zabbix_server_tlsciphercert13 | |  |
-|TLSCipherPSK | zabbix_server_tlscipherpsk | |  |
-|TLSCipherPSK13 | zabbix_server_tlscipherpsk13 | |  |
 |Vault | zabbix_server_vault | | Version 6.2 or later  |
 |VaultDBPath | zabbix_server_vaultdbpath | |  |
 |VaultPrefix | zabbix_server_vaultdbprefix | | Version 7.0 or later |
