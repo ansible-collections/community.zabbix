@@ -778,12 +778,21 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ zabbix_server_unreachabledelay | ternary('', '# ') }}UnreachableDelay={{ zabbix_server_unreachabledelay }}
 
+### Option: AlertScriptsPath
+#	Full path to location of custom alert scripts.
+#	Default depends on compilation options.
+#	To see the default path run command "zabbix_server --help".
+#
+# Mandatory: no
+# Default:
+# AlertScriptsPath=/usr/lib/zabbix/alertscripts
+
+{{ zabbix_server_alertscriptspath | ternary('', '# ') }}AlertScriptsPath={{ zabbix_server_alertscriptspath }}
 
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
 
-{{ (zabbix_server_alertscriptspath is defined and zabbix_server_alertscriptspath is not none) | ternary('', '# ') }}AlertScriptsPath={{ zabbix_server_alertscriptspath | default('') }}
 {{ (zabbix_server_allowroot is defined and zabbix_server_allowroot is not none) | ternary('', '# ') }}AllowRoot={{ zabbix_server_allowroot | default (false) | ternary('1', '0') }}
 {% if zabbix_server_version is version('7.0', '>=') %}
 {{ (zabbix_server_allowsoftwareupdatecheck is defined and zabbix_server_allowsoftwareupdatecheck is not none) | ternary('', '# ') }}AllowSoftwareUpdateCheck={{ zabbix_server_allowsoftwareupdatecheck | default (true) | ternary('1', '0') }}

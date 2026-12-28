@@ -369,7 +369,7 @@ The following table lists all variables that are exposed to modify the configura
 |UnreachablePeriod            | zabbix_server_unreachableperiod            | 45                                      |       |
 |UnavailableDelay             | zabbix_server_unavailabledelay             | 60                                      |       |
 |UnreachableDelay             | zabbix_server_unreachabledelay             | 15                                      |       |
-|AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
+|AlertScriptsPath             | zabbix_server_alertscriptspath             | /usr/lib/zabbix/alertscripts            |       |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
