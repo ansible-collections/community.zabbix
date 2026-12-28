@@ -379,6 +379,7 @@ The following table lists all variables that are exposed to modify the configura
 |StartProxyPollers            | zabbix_server_startproxypollers            | 1                                       |       |
 |ProxyConfigFrequency         | zabbix_server_proxyconfigfrequency         | 10                                      |       |
 |ProxyDataFrequency           | zabbix_server_proxydatafrequency           | 1                                       |       |
+|StartLLDProcessors           | zabbix_server_startlldprocessors           | 2                                       |       |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
@@ -401,7 +402,6 @@ The following table lists all variables that are exposed to modify the configura
 |SSLCertLocation | zabbix_server_sslcertlocation | ${datadir}/zabbix/ssl/certs |  |
 |SSLKeyLocation | zabbix_server_sslkeylocation | ${datadir}/zabbix/ssl/keys |  |
 |StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
-|StartLLDProcessors | zabbix_server_startlldprocessors | 2 |  |
 |StartODBCPollers | zabbix_server_startodbcpollers | 1 |  |
 |StartReportWriters | zabbix_server_startreportwriters | 0 |  |
 |StasAllowedIP | zabbix_server_statsallowedip | |  |
