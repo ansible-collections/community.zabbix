@@ -339,6 +339,16 @@ DBHost={{ zabbix_server_dbhost }}
 {{ (zabbix_server_startsnmppollers | string | length > 0) | ternary('', '# ') }}StartSNMPPollers={{ zabbix_server_startsnmppollers }}
 {% endif %}
 
+{% if zabbix_server_version is version('8.0', '>=') %}
+### Option: StartTelemetryQueryPollers
+#	Number of pre-forked instances of asynchronous Telemetry query pollers. Also see MaxConcurrentChecksPerPoller.
+#
+# Mandatory: no
+# Range: 0-1000
+# Default:
+# StartTelemetryQueryPollers=1
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
