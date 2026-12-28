@@ -47,6 +47,7 @@ zabbix_server_packages: "{{ _zabbix_server_packages }}"
 zabbix_server_package_state: present
 
 # Server Configuration Variables (Only ones with role provided defaults)
+zabbix_server_listenip: 0.0.0.0
 zabbix_server_listenport: 10051
 zabbix_server_sourceip: ""
 zabbix_server_logtype: file
@@ -104,7 +105,6 @@ zabbix_server_housekeepingfrequency: 1
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"
 zabbix_server_include: "{{ zabbix_server_include_dir }}/*.conf"
 zabbix_server_include_mode: "0755"
-zabbix_server_listenip: 0.0.0.0
 zabbix_server_loadmodulepath: ${libdir}/modules
 zabbix_server_logslowqueries: 0
 zabbix_server_maxhousekeeperdelete: 5000

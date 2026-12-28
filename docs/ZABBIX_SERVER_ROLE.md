@@ -300,6 +300,7 @@ The following table lists all variables that are exposed to modify the configura
 
 | Zabbix Name                 | Variable Name                              | Default Value                           | Notes |
 |-----------------------------|--------------------------------------------|-----------------------------------------|-------|
+|ListenIP                     | zabbix_server_listenip                     | 0.0.0.0                                 |       |
 |ListenPort                   | zabbix_server_listenport                   | 10051                                   |       |
 |SourceIP                     | zabbix_server_sourceip                     |                                         |       |
 |LogType                      | zabbix_server_logtype                      | file                                    |       |
@@ -375,7 +376,6 @@ The following table lists all variables that are exposed to modify the configura
 |HousekeepingFrequency | zabbix_server_housekeepingfrequency | 1 |  |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
 |ListenBacklog | zabbix_server_listenbacklog | |  |
-|ListenIP | zabbix_server_listenip | 0.0.0.0 |  |
 |LoadModule | zabbix_server_loadmodule | |  |
 |LoadModulePath | zabbix_server_loadmodulepath | ${libdir}/modules |  |
 |LogSlowQueries | zabbix_server_logslowqueries | 0 |  |
