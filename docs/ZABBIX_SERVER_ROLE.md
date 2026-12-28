@@ -408,6 +408,10 @@ The following table lists all variables that are exposed to modify the configura
 |TLSCertFile                  | zabbix_server_tlscertfile                  |                                         | See [TLS](#tls-specific-configuration) |
 |TLSKeyFile                   | zabbix_server_tlskeyfile                   |                                         | See [TLS](#tls-specific-configuration) |
 |TLSListen                    | zabbix_server_tlslisten                    |                                         | v7.4+ |
+|TLSFrontendAccept            | zabbix_server_tlsfrontendaccept            | unencrypted                             | v7.4+ |
+|FrontendAllowedIP            | zabbix_server_frontendallowedip            |                                         | v7.4+ |
+|TLSFrontendCertIssuer        | zabbix_server_tlsfrontendcertissuer        |                                         | v7.4+ |
+|TLSFrontendCertSubject       | zabbix_server_tlsfrontendcertsubject       |                                         | v7.4+ |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
 |DBTLSCertFile | zabbix_server_dbtlscertfile | |  |
@@ -416,7 +420,6 @@ The following table lists all variables that are exposed to modify the configura
 |DBTLSConnect | zabbix_server_dbtlsconnect | |  |
 |DBTLSKeyFile | zabbix_server_dbtlskeyfile | |  |
 |EnableGlobalScripts | zabbix_server_enableglobalscripts | `False` | `True`/`False` Version 7.0 or later |
-|FrontendAllowedIP | zabbix_server_frontendallowedip | | Version 7.4 or later |
 |HANodeName | zabbix_server_hanodename | |  |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
 |ListenBacklog | zabbix_server_listenbacklog | |  |
@@ -432,9 +435,6 @@ The following table lists all variables that are exposed to modify the configura
 |TLSCipherCert13 | zabbix_server_tlsciphercert13 | |  |
 |TLSCipherPSK | zabbix_server_tlscipherpsk | |  |
 |TLSCipherPSK13 | zabbix_server_tlscipherpsk13 | |  |
-|TLSFrontendAccept | zabbix_server_tlsfrontendaccept | unencrypted | Version 7.4 or later |
-|TLSFrontendCertIssuer | zabbix_server_tlsfrontendcertissuer | | Optional. Version 7.4 or later |
-|TLSFrontendCertSubject | zabbix_server_tlsfrontendcertsubject | | Optional. Version 7.4 or later |
 |Vault | zabbix_server_vault | | Version 6.2 or later  |
 |VaultDBPath | zabbix_server_vaultdbpath | |  |
 |VaultPrefix | zabbix_server_vaultdbprefix | | Version 7.0 or later |

@@ -138,6 +138,10 @@ zabbix_server_tlscertfile: "{{ zabbix_server_tlscert | default('') | ternary(_za
 zabbix_server_tlskeyfile: "{{ zabbix_server_tlskey | default('') | ternary(_zabbix_server_enc_dir ~ '/zabbix_server.key', '') }}"
 
 zabbix_server_tlslisten: ""
+zabbix_server_tlsfrontendaccept: unencrypted
+zabbix_server_frontendallowedip: ""
+zabbix_server_tlsfrontendcertissuer: ""
+zabbix_server_tlsfrontendcertsubject: ""
 zabbix_server_allowsoftwareupdatecheck: true
 zabbix_server_enableglobalscripts: false
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"
