@@ -376,6 +376,7 @@ The following table lists all variables that are exposed to modify the configura
 |SSHKeyLocation               | zabbix_server_sshkeylocation               |                                         |       |
 |LogSlowQueries               | zabbix_server_logslowqueries               | 0                                       | Milliseconds, 0 is off. Needs `zabbix_server_debuglevel` 3 or higher |
 |TmpDir                       | zabbix_server_tmpdir                       | /tmp                                    |       |
+|StartProxyPollers            | zabbix_server_startproxypollers            | 1                                       |       |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
@@ -402,7 +403,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
 |StartLLDProcessors | zabbix_server_startlldprocessors | 2 |  |
 |StartODBCPollers | zabbix_server_startodbcpollers | 1 |  |
-|StartProxyPollers | zabbix_server_startproxypollers | 1 |  |
 |StartReportWriters | zabbix_server_startreportwriters | 0 |  |
 |StasAllowedIP | zabbix_server_statsallowedip | |  |
 |TLSCAFile | zabbix_server_tlscafile | |  |
