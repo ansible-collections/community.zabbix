@@ -55,10 +55,10 @@ zabbix_server_logfilesize: 10
 zabbix_server_debuglevel: 3
 zabbix_server_pidfile: /var/run/zabbix/zabbix_server.pid
 zabbix_server_socketdir: /var/run/zabbix
+zabbix_server_allowunsupporteddbversions: false
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
-zabbix_server_allowunsupporteddbversions: flase
 zabbix_server_cachesize: 32M
 zabbix_server_enableglobalscripts: false
 zabbix_server_exportfilesize: 1G

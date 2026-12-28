@@ -1,0 +1,2 @@
+bugfixes:
+  - zabbix_server role - fixed a typo in the default of ``zabbix_server_allowunsupporteddbversions`` that made the role write ``AllowUnsupportedDBVersions=1``. Set it to ``true`` if the server runs on an unsupported database version.

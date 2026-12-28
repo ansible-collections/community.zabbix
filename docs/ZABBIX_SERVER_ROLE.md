@@ -315,10 +315,10 @@ The following table lists all variables that are exposed to modify the configura
 |DBPassword                   | zabbix_server_dbpassword                   | zabbix-server                           |       |
 |DBSocket                     | zabbix_server_dbsocket                     |                                         | MySQL only |
 |DBPort                       | zabbix_server_dbport                       | varies by database                      | Not written when `zabbix_server_dbsocket` is set |
+|AllowUnsupportedDBVersions   | zabbix_server_allowunsupporteddbversions   | `false`                                 | bool  |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
-|AllowUnsupportedDBVersions | zabbix_server_allowunsupporteddbversions | `False` | `True`/`False` |
 |CacheSize | zabbix_server_cachesize | 32M |  |
 |CacheUpdateFrequency | zabbix_server_cacheupdatefrequency | varies by version |  |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
