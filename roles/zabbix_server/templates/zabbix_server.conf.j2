@@ -116,6 +116,15 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ zabbix_server_dbname | ternary('', '# ') }}DBName={{ zabbix_server_dbname }}
 
+### Option: DBSchema
+#	Schema name. Used for PostgreSQL.
+#
+# Mandatory: no
+# Default:
+# DBSchema=
+
+{{ zabbix_server_dbschema | ternary('', '# ') }}DBSchema={{ zabbix_server_dbschema }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -131,7 +140,6 @@ DBHost={{ zabbix_server_dbhost }}
 {{ (zabbix_server_dbpassword is defined and zabbix_server_dbpassword is not none) | ternary('', '# ') }}DBPassword={{ zabbix_server_dbpassword | default('') }}
 {# The server refuses to start when both DBPort and DBSocket are set #}
 {{ (zabbix_server_dbport and not zabbix_server_dbsocket) | ternary('', '# ') }}DBPort={{ zabbix_server_dbport }}
-{{ (zabbix_server_dbschema is defined and zabbix_server_dbschema is not none) | ternary('', '# ') }}DBSchema={{ zabbix_server_dbschema | default('') }}
 {{ zabbix_server_dbsocket | ternary('', '# ') }}DBSocket={{ zabbix_server_dbsocket }}
 {{ (zabbix_server_dbtlscafile is defined and zabbix_server_dbtlscafile is not none) | ternary('', '# ') }}DBTLSCAFile={{ zabbix_server_dbtlscafile | default('') }}
 {{ (zabbix_server_dbtlscertfile is defined and zabbix_server_dbtlscertfile is not none) | ternary('', '# ') }}DBTLSCertFile={{ zabbix_server_dbtlscertfile | default('') }}

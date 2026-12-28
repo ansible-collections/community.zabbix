@@ -310,6 +310,7 @@ The following table lists all variables that are exposed to modify the configura
 |SocketDir                    | zabbix_server_socketdir                    | /var/run/zabbix                         |       |
 |DBHost                       | zabbix_server_dbhost                       | localhost                               |       |
 |DBName                       | zabbix_server_dbname                       | zabbix-server                           |       |
+|DBSchema                     | zabbix_server_dbschema                     |public                                   |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -318,7 +319,6 @@ The following table lists all variables that are exposed to modify the configura
 |CacheUpdateFrequency | zabbix_server_cacheupdatefrequency | varies by version |  |
 |DBPassword | zabbix_server_dbpassword | zabbix-server |  |
 |DBPort | zabbix_server_dbport | varies by database | Not written when `zabbix_server_dbsocket` is set |
-|DBSchema | zabbix_server_dbschema |public |  |
 |DBSocket | zabbix_server_dbsocket | | MySQL only |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
 |DBTLSCertFile | zabbix_server_dbtlscertfile | |  |
