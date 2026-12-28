@@ -382,6 +382,9 @@ The following table lists all variables that are exposed to modify the configura
 |StartLLDProcessors           | zabbix_server_startlldprocessors           | 2                                       |       |
 |AllowRoot                    | zabbix_server_allowroot                    | `false`                                 | bool  |
 |User                         | zabbix_server_user                         | zabbix                                  |       |
+|SSLCertLocation              | zabbix_server_sslcertlocation              | /usr/share/zabbix/ssl/certs             |       |
+|SSLKeyLocation               | zabbix_server_sslkeylocation               | /usr/share/zabbix/ssl/keys              |       |
+|SSLCALocation                | zabbix_server_sslcalocation                |                                         |       |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
 |DBTLSCertFile | zabbix_server_dbtlscertfile | |  |
@@ -399,9 +402,6 @@ The following table lists all variables that are exposed to modify the configura
 |NodeAddress | zabbix_server_nodeaddress | |  |
 |ProblemHousekeepingFrequency | zabbix_server_problemhousekeepingfrequency |  |  |
 |ServiceManagerSyncFrequency | zabbix_server_servicemanagersyncfrequency | 60 |  |
-|SSLCALocation | zabbix_server_sslcalocation | |  |
-|SSLCertLocation | zabbix_server_sslcertlocation | ${datadir}/zabbix/ssl/certs |  |
-|SSLKeyLocation | zabbix_server_sslkeylocation | ${datadir}/zabbix/ssl/keys |  |
 |StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
 |StartODBCPollers | zabbix_server_startodbcpollers | 1 |  |
 |StartReportWriters | zabbix_server_startreportwriters | 0 |  |
