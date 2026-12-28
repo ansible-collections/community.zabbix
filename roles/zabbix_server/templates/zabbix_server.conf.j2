@@ -144,6 +144,26 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ zabbix_server_dbpassword | ternary('', '# ') }}DBPassword={{ zabbix_server_dbpassword }}
 
+### Option: DBSocket
+#	Path to MySQL socket.
+#
+# Mandatory: no
+# Default:
+# DBSocket=
+
+{{ zabbix_server_dbsocket | ternary('', '# ') }}DBSocket={{ zabbix_server_dbsocket }}
+
+### Option: DBPort
+#	Database port when not using local socket.
+#
+# Mandatory: no
+# Range: 1024-65535
+# Default for MySQL: 3306
+# Default for PostgreSQL: 5432
+# DBPort=
+
+{{ (zabbix_server_dbport and not zabbix_server_dbsocket) | ternary('', '# ') }}DBPort={{ zabbix_server_dbport }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -156,9 +176,6 @@ DBHost={{ zabbix_server_dbhost }}
 {{ (zabbix_server_allowunsupporteddbversions is defined and zabbix_server_allowunsupporteddbversions is not none) | ternary('', '# ') }}AllowUnsupportedDBVersions={{ zabbix_server_allowunsupporteddbversions | default (false) | ternary('1', '0') }}
 {{ (zabbix_server_cachesize is defined and zabbix_server_cachesize is not none) | ternary('', '# ') }}CacheSize={{ zabbix_server_cachesize | default('') }}
 {{ (zabbix_server_cacheupdatefrequency is defined and zabbix_server_cacheupdatefrequency is not none) | ternary('', '# ') }}CacheUpdateFrequency={{ zabbix_server_cacheupdatefrequency | default('') }}
-{# The server refuses to start when both DBPort and DBSocket are set #}
-{{ (zabbix_server_dbport and not zabbix_server_dbsocket) | ternary('', '# ') }}DBPort={{ zabbix_server_dbport }}
-{{ zabbix_server_dbsocket | ternary('', '# ') }}DBSocket={{ zabbix_server_dbsocket }}
 {{ (zabbix_server_dbtlscafile is defined and zabbix_server_dbtlscafile is not none) | ternary('', '# ') }}DBTLSCAFile={{ zabbix_server_dbtlscafile | default('') }}
 {{ (zabbix_server_dbtlscertfile is defined and zabbix_server_dbtlscertfile is not none) | ternary('', '# ') }}DBTLSCertFile={{ zabbix_server_dbtlscertfile | default('') }}
 {{ (zabbix_server_dbtlscipher is defined and zabbix_server_dbtlscipher is not none) | ternary('', '# ') }}DBTLSCipher={{ zabbix_server_dbtlscipher | default('') }}
