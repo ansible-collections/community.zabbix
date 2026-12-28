@@ -319,6 +319,8 @@ The following table lists all variables that are exposed to modify the configura
 |HistoryStorageURL            | zabbix_server_historystorageurl            |                                         |       |
 |HistoryStorageTypes          | zabbix_server_historystoragetypes          | uint,dbl,str,log,text                   | v8.0+ adds `,json` |
 |HistoryStorageDateIndex      | zabbix_server_historystoragedateindex      | `false`                                 | bool  |
+|HistoryProvider              |                                            |                                         | v8.0+ |
+|TelemetryProvider            |                                            |                                         | v8.0+ |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
