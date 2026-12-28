@@ -95,6 +95,7 @@ zabbix_server_housekeepingfrequency: 1
 zabbix_server_maxhousekeeperdelete: 5000
 zabbix_server_cachesize: 32M
 zabbix_server_cacheupdatefrequency: 10
+zabbix_server_startdbsyncers: 4
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
@@ -115,7 +116,6 @@ zabbix_server_servicemanagersyncfrequency: 60
 zabbix_server_sslcertlocation: ${datadir}/zabbix/ssl/certs
 zabbix_server_sslkeylocation: ${datadir}/zabbix/ssl/keys
 zabbix_server_startbrowserpollers: 1
-zabbix_server_startdbsyncers: 4
 zabbix_server_startlldprocessors: 2
 zabbix_server_startodbcpollers: 1
 zabbix_server_startproxypollers: 1
