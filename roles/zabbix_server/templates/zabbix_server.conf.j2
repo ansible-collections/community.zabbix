@@ -251,6 +251,16 @@ DBHost={{ zabbix_server_dbhost }}
 # TelemetryProvider=
 {% endif %}
 
+### Option: ExportDir
+#	Directory for real time export of events, history and trends in newline delimited JSON format.
+#	If set, enables real time export.
+#
+# Mandatory: no
+# Default:
+# ExportDir=
+
+{{ zabbix_server_exportdir | ternary('', '# ') }}ExportDir={{ zabbix_server_exportdir }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -271,7 +281,6 @@ DBHost={{ zabbix_server_dbhost }}
 {% if zabbix_server_version is version('7.0', '>=') %}
 {{ (zabbix_server_enableglobalscripts is defined and zabbix_server_enableglobalscripts is not none) | ternary('', '# ') }}EnableGlobalScripts={{ zabbix_server_enableglobalscripts | default (false) | ternary('1', '0') }}
 {% endif %}
-{{ (zabbix_server_exportdir is defined and zabbix_server_exportdir is not none) | ternary('', '# ') }}ExportDir={{ zabbix_server_exportdir | default('') }}
 {{ (zabbix_server_exportfilesize is defined and zabbix_server_exportfilesize is not none) | ternary('', '# ') }}ExportFileSize={{ zabbix_server_exportfilesize | default('') }}
 {{ (zabbix_server_exporttype is defined and zabbix_server_exporttype is not none) | ternary('', '# ') }}ExportType={{ zabbix_server_exporttype | default('') }}
 {{ (zabbix_server_externalscriptspath is defined and zabbix_server_externalscriptspath is not none) | ternary('', '# ') }}ExternalScripts={{ zabbix_server_externalscriptspath | default('') }}

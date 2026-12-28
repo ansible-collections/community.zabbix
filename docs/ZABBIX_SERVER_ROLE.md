@@ -321,6 +321,7 @@ The following table lists all variables that are exposed to modify the configura
 |HistoryStorageDateIndex      | zabbix_server_historystoragedateindex      | `false`                                 | bool  |
 |HistoryProvider              |                                            |                                         | v8.0+ |
 |TelemetryProvider            |                                            |                                         | v8.0+ |
+|ExportDir                    | zabbix_server_exportdir                    |                                         |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -333,7 +334,6 @@ The following table lists all variables that are exposed to modify the configura
 |DBTLSConnect | zabbix_server_dbtlsconnect | |  |
 |DBTLSKeyFile | zabbix_server_dbtlskeyfile | |  |
 |EnableGlobalScripts | zabbix_server_enableglobalscripts | `False` | `True`/`False` Version 7.0 or later |
-|ExportDir | zabbix_server_exportdir | |  |
 |ExportFileSize | zabbix_server_exportfilesize | 1G |  |
 |ExportType | zabbix_server_exporttype | |  |
 |ExternalScripts | zabbix_server_externalscriptspath | /usr/lib/zabbix/externalscripts |  |
