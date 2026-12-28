@@ -318,6 +318,7 @@ The following table lists all variables that are exposed to modify the configura
 |AllowUnsupportedDBVersions   | zabbix_server_allowunsupporteddbversions   | `false`                                 | bool  |
 |HistoryStorageURL            | zabbix_server_historystorageurl            |                                         |       |
 |HistoryStorageTypes          | zabbix_server_historystoragetypes          | uint,dbl,str,log,text                   | v8.0+ adds `,json` |
+|HistoryStorageDateIndex      | zabbix_server_historystoragedateindex      | `false`                                 | bool  |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -340,7 +341,6 @@ The following table lists all variables that are exposed to modify the configura
 |HANodeName | zabbix_server_hanodename | |  |
 |HistoryCacheSize | zabbix_server_historycachesize | 16M |  |
 |HistoryIndexCacheSize | zabbix_server_historyindexcachesize | 4M |  |
-|HistoryStorageDateIndex | zabbix_server_historystoragedateindex | `False` | `True`/`False` |
 |HousekeepingFrequency | zabbix_server_housekeepingfrequency | 1 |  |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
 |JavaGateway | zabbix_server_javagateway | |  |
