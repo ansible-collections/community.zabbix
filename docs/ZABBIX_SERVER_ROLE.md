@@ -304,6 +304,7 @@ The following table lists all variables that are exposed to modify the configura
 |SourceIP                     | zabbix_server_sourceip                     |                                         |       |
 |LogType                      | zabbix_server_logtype                      | file                                    |       |
 |LogFile                      | zabbix_server_logfile                      | /var/log/zabbix/zabbix_server.log       |       |
+|LogFileSize                  | zabbix_server_logfilesize                  | 10                                      |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -346,7 +347,6 @@ The following table lists all variables that are exposed to modify the configura
 |ListenIP | zabbix_server_listenip | 0.0.0.0 |  |
 |LoadModule | zabbix_server_loadmodule | |  |
 |LoadModulePath | zabbix_server_loadmodulepath | ${libdir}/modules |  |
-|LogFileSize | zabbix_server_logfilesize | 10 |  |
 |LogSlowQueries | zabbix_server_logslowqueries | 0 |  |
 |MaxConcurrentChecksPerPoller | zabbix_server_maxconcurrentchecksperpoller | 1000 | Version 7.0 or later |
 |MaxHousekeeperDelete | zabbix_server_maxhousekeeperdelete | 5000 |  |
