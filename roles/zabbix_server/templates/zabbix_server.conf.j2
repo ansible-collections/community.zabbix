@@ -443,6 +443,16 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ (zabbix_server_startpingers | string | length > 0) | ternary('', '# ') }}StartPingers={{ zabbix_server_startpingers }}
 
+### Option: StartDiscoverers
+#	Number of pre-started instances of discovery workers.
+#
+# Mandatory: no
+# Range: 0-1000
+# Default:
+# StartDiscoverers=5
+
+{{ (zabbix_server_startdiscoverers | string | length > 0) | ternary('', '# ') }}StartDiscoverers={{ zabbix_server_startdiscoverers }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -494,7 +504,6 @@ DBHost={{ zabbix_server_dbhost }}
 {{ (zabbix_server_startbrowserpollers is defined and zabbix_server_startbrowserpollers is not none) | ternary('', '# ') }}StartBrowserPollers={{ zabbix_server_startbrowserpollers | default('') }}
 {% endif %}
 {{ (zabbix_server_startdbsyncers is defined and zabbix_server_startdbsyncers is not none) | ternary('', '# ') }}StartDBSyncers={{ zabbix_server_startdbsyncers | default('') }}
-{{ (zabbix_server_startdiscoverers is defined and zabbix_server_startdiscoverers is not none) | ternary('', '# ') }}StartDiscoverers={{ zabbix_server_startdiscoverers | default('') }}
 {{ (zabbix_server_startescalators is defined and zabbix_server_startescalators is not none) | ternary('', '# ') }}StartEscalators={{ zabbix_server_startescalators | default('') }}
 {{ (zabbix_server_starthttppollers is defined and zabbix_server_starthttppollers is not none) | ternary('', '# ') }}StartHTTPPollers={{ zabbix_server_starthttppollers | default('') }}
 {{ (zabbix_server_startjavapollers is defined and zabbix_server_startjavapollers is not none) | ternary('', '# ') }}StartJavaPollers={{ zabbix_server_startjavapollers | default('') }}

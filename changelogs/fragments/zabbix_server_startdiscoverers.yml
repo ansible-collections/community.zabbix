@@ -1,0 +1,2 @@
+minor_changes:
+  - zabbix_server role - the default of ``zabbix_server_startdiscoverers`` is now ``5`` instead of ``1``, on all Zabbix versions. Zabbix raised its own default to ``5`` in 7.0, and the role follows the more recent default.
