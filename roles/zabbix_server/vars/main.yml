@@ -1,4 +1,9 @@
 ---
+# Deprecated variable names, to be removed in community.zabbix 5.0.0
+_zabbix_server_renamed_vars:
+  enable_version_check: zabbix_server_version_check
+  zabbix_server_config: zabbix_server_conf_file
+
 _zabbix_server_database_default_port:
   mysql: 3306
   pgsql: 5432

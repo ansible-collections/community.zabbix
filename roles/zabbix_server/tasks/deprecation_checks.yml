@@ -25,34 +25,23 @@
       set_fact:
         zabbix_server_include_dir: "/etc/zabbix/zabbix_server.conf.d"
 
-- name: Deprecation zabbix_server_config
+- name: Deprecation renamed variables
+  vars:
+    _deprecated: "{{ query('varnames', '^(' ~ (_zabbix_server_renamed_vars | list | join('|')) ~ ')$') }}"
   block:
-    - name: Verify zabbix_server_config goes undefined
+    - name: Verify renamed variables go undefined
       assert:
         that:
-          - zabbix_server_config is not defined
-        fail_msg: Deprecated configuration option provided
-  rescue:
-    - name: Deprecation notice for zabbix_server_config
-      debug:
-        msg: "{{ deprecation_notice.split('\n') }}"
-      vars:
-        deprecation_notice: |
-          zabbix_server_config has been deprecated, changed name to zabbix_server_conf_file.
-
-- name: Deprecation enable_version_check
-  block:
-    - name: Verify enable_version_check goes undefined
-      assert:
-        that:
-          - enable_version_check is not defined
-        fail_msg: Deprecated configuration option provided
+          - _deprecated | length == 0
+        fail_msg: Deprecated variable names in use, see the notice below
         quiet: true
   rescue:
-    - name: Deprecation notice for enable_version_check
+    - name: Deprecation notice for renamed variables
       debug:
-        msg: "{{ deprecation_notice.split('\n') }}"
+        msg: "{{ (deprecation_notice | trim).split('\n') }}"
       vars:
         deprecation_notice: |
-          enable_version_check has been deprecated, use zabbix_server_version_check instead.
-          enable_version_check will be removed in community.zabbix 5.0.0.
+          {% for old in _deprecated %}
+          {{ old }} has been deprecated, use {{ _zabbix_server_renamed_vars[old] }} instead.
+          {% endfor %}
+          These will be removed in community.zabbix 5.0.0.
