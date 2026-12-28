@@ -309,13 +309,13 @@ The following table lists all variables that are exposed to modify the configura
 |PidFile                      | zabbix_server_pidfile                      | /var/run/zabbix/zabbix_server.pid       |       |
 |SocketDir                    | zabbix_server_socketdir                    | /var/run/zabbix                         |       |
 |DBHost                       | zabbix_server_dbhost                       | localhost                               |       |
+|DBName                       | zabbix_server_dbname                       | zabbix-server                           |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |AllowUnsupportedDBVersions | zabbix_server_allowunsupporteddbversions | `False` | `True`/`False` |
 |CacheSize | zabbix_server_cachesize | 32M |  |
 |CacheUpdateFrequency | zabbix_server_cacheupdatefrequency | varies by version |  |
-|DBName | zabbix_server_dbname | zabbix-server |  |
 |DBPassword | zabbix_server_dbpassword | zabbix-server |  |
 |DBPort | zabbix_server_dbport | varies by database | Not written when `zabbix_server_dbsocket` is set |
 |DBSchema | zabbix_server_dbschema |public |  |
