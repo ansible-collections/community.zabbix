@@ -373,6 +373,7 @@ The following table lists all variables that are exposed to modify the configura
 |ExternalScripts              | zabbix_server_externalscriptspath          | /usr/lib/zabbix/externalscripts         |       |
 |FpingLocation                | zabbix_server_fpinglocation                | OS Specific Value                       |       |
 |Fping6Location               | zabbix_server_fping6location               | OS Specific Value                       |       |
+|SSHKeyLocation               | zabbix_server_sshkeylocation               |                                         |       |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
@@ -394,7 +395,6 @@ The following table lists all variables that are exposed to modify the configura
 |ProxyConfigFrequency | zabbix_server_proxyconfigfrequency | 10 |  |
 |ProxyDataFrequency | zabbix_server_proxydatafrequency | 1 |  |
 |ServiceManagerSyncFrequency | zabbix_server_servicemanagersyncfrequency | 60 |  |
-|SSHKeyLocation | zabbix_server_sshkeylocation | |  |
 |SSLCALocation | zabbix_server_sslcalocation | |  |
 |SSLCertLocation | zabbix_server_sslcertlocation | ${datadir}/zabbix/ssl/certs |  |
 |SSLKeyLocation | zabbix_server_sslkeylocation | ${datadir}/zabbix/ssl/keys |  |
