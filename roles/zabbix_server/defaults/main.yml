@@ -53,6 +53,7 @@ zabbix_server_logtype: file
 zabbix_server_logfile: /var/log/zabbix/zabbix_server.log
 zabbix_server_logfilesize: 10
 zabbix_server_debuglevel: 3
+zabbix_server_pidfile: /var/run/zabbix/zabbix_server.pid
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
@@ -77,7 +78,6 @@ zabbix_server_loadmodulepath: ${libdir}/modules
 zabbix_server_logslowqueries: 0
 zabbix_server_maxconcurrentchecksperpoller: 1000
 zabbix_server_maxhousekeeperdelete: 5000
-zabbix_server_pidfile: /var/run/zabbix/zabbix_server.pid
 zabbix_server_proxyconfigfrequency: 10
 zabbix_server_proxydatafrequency: 1
 zabbix_server_servicemanagersyncfrequency: 60

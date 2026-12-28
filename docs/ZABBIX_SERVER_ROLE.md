@@ -306,6 +306,7 @@ The following table lists all variables that are exposed to modify the configura
 |LogFile                      | zabbix_server_logfile                      | /var/log/zabbix/zabbix_server.log       |       |
 |LogFileSize                  | zabbix_server_logfilesize                  | 10                                      |       |
 |DebugLevel                   | zabbix_server_debuglevel                   | 3                                       |       |
+|PidFile                      | zabbix_server_pidfile                      | /var/run/zabbix/zabbix_server.pid       |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -351,7 +352,6 @@ The following table lists all variables that are exposed to modify the configura
 |MaxConcurrentChecksPerPoller | zabbix_server_maxconcurrentchecksperpoller | 1000 | Version 7.0 or later |
 |MaxHousekeeperDelete | zabbix_server_maxhousekeeperdelete | 5000 |  |
 |NodeAddress | zabbix_server_nodeaddress | |  |
-|PidFile | zabbix_server_pidfile | /var/run/zabbix/zabbix_server.pid |  |
 |ProblemHousekeepingFrequency | zabbix_server_problemhousekeepingfrequency |  |  |
 |ProxyConfigFrequency | zabbix_server_proxyconfigfrequency | 10 |  |
 |ProxyDataFrequency | zabbix_server_proxydatafrequency | 1 |  |
