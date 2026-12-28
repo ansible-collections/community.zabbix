@@ -295,6 +295,18 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ (zabbix_server_startpollers | string | length > 0) | ternary('', '# ') }}StartPollers={{ zabbix_server_startpollers }}
 
+{% if zabbix_server_version is version('7.0', '>=') %}
+### Option: StartInternalPollers
+#	Number of pre-forked instances of internal pollers.
+#
+# Mandatory: no
+# Range: 1-1000
+# Default:
+# StartInternalPollers=3
+
+{{ zabbix_server_startinternalpollers | ternary('', '# ') }}StartInternalPollers={{ zabbix_server_startinternalpollers }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server

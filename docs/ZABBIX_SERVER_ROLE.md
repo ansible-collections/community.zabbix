@@ -325,6 +325,7 @@ The following table lists all variables that are exposed to modify the configura
 |ExportFileSize               | zabbix_server_exportfilesize               | 1G                                      |       |
 |ExportType                   | zabbix_server_exporttype                   |                                         |       |
 |StartPollers                 | zabbix_server_startpollers                 | 5                                       |       |
+|StartInternalPollers         | zabbix_server_startinternalpollers         |                                         | v7.0.33+, v8.0.1+, not in v7.4 |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |

@@ -63,6 +63,7 @@ zabbix_server_exportdir: ""
 zabbix_server_exportfilesize: 1G
 zabbix_server_exporttype: ""
 zabbix_server_startpollers: 5
+zabbix_server_startinternalpollers: ""
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
