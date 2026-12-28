@@ -343,6 +343,9 @@ The following table lists all variables that are exposed to modify the configura
 |StartTimers                  | zabbix_server_starttimers                  | 1                                       |       |
 |StartEscalators              | zabbix_server_startescalators              | 1                                       |       |
 |StartAlerters                | zabbix_server_startalerters                | 3                                       |       |
+|JavaGateway                  | zabbix_server_javagateway                  |                                         |       |
+|JavaGatewayPort              | zabbix_server_javagatewayport              | 10052                                   |       |
+|StartJavaPollers             | zabbix_server_startjavapollers             | 0                                       |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -364,8 +367,6 @@ The following table lists all variables that are exposed to modify the configura
 |HistoryIndexCacheSize | zabbix_server_historyindexcachesize | 4M |  |
 |HousekeepingFrequency | zabbix_server_housekeepingfrequency | 1 |  |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
-|JavaGateway | zabbix_server_javagateway | |  |
-|JavaGatewayPort | zabbix_server_javagatewayport | 10052 |  |
 |ListenBacklog | zabbix_server_listenbacklog | |  |
 |ListenIP | zabbix_server_listenip | 0.0.0.0 |  |
 |LoadModule | zabbix_server_loadmodule | |  |
@@ -384,7 +385,6 @@ The following table lists all variables that are exposed to modify the configura
 |SSLKeyLocation | zabbix_server_sslkeylocation | ${datadir}/zabbix/ssl/keys |  |
 |StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
 |StartDBSyncers | zabbix_server_startdbsyncers | 4 |  |
-|StartJavaPollers | zabbix_server_startjavapollers | 0 |  |
 |StartLLDProcessors | zabbix_server_startlldprocessors | 2 |  |
 |StartODBCPollers | zabbix_server_startodbcpollers | 1 |  |
 |StartProxyPollers | zabbix_server_startproxypollers | 1 |  |
