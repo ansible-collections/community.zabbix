@@ -346,6 +346,11 @@ The following table lists all variables that are exposed to modify the configura
 |JavaGateway                  | zabbix_server_javagateway                  |                                         |       |
 |JavaGatewayPort              | zabbix_server_javagatewayport              | 10052                                   |       |
 |StartJavaPollers             | zabbix_server_startjavapollers             | 0                                       |       |
+|StartVMwareCollectors        | zabbix_server_startvmwarecollectors        | 0                                       |       |
+|VMwareFrequency              | zabbix_server_vmwarefrequency              | 60                                      |       |
+|VMwarePerfFrequency          | zabbix_server_vmwareperffrequency          | 60                                      |       |
+|VMwareCacheSize              | zabbix_server_vmwarecachesize              | 8M                                      |       |
+|VMwareTimeout                | zabbix_server_vmwaretimeout                | 10                                      |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -390,7 +395,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartProxyPollers | zabbix_server_startproxypollers | 1 |  |
 |StartReportWriters | zabbix_server_startreportwriters | 0 |  |
 |StartSNMPTrapper | zabbix_server_startsnmptrapper | 0 |  |
-|StartVMwareCollectors | zabbix_server_startvmwarecollectors | 0 |  |
 |StasAllowedIP | zabbix_server_statsallowedip | |  |
 |Timeout | zabbix_server_timeout | 3 |  |
 |TLSCAFile | zabbix_server_tlscafile | |  |
@@ -423,10 +427,6 @@ The following table lists all variables that are exposed to modify the configura
 |VaultTLSKeyFile | zabbix_server_vaulttlskeyfile | | Version 6.4 or later |
 |VaultToken | zabbix_server_vaulttoken | |  |
 |VaultURL | zabbix_server_vaulturl | https://127.0.0.1:8200 |  |
-|VMwareCacheSize | zabbix_server_vmwarecachesize | |  |
-|VMwareFrequency | zabbix_server_vmwarefrequency | 60 |  |
-|VMwarePerfFrequency | zabbix_server_vmwareperffrequency | 60 |  |
-|VMwareTimeout | zabbix_server_vmwaretimeout | 10 |  |
 |WebDriverURL | zabbix_server_webdriverurl | | Version 7.0 or later |
 |WebServiceURL | zabbix_server_webserviceurl | |  |
 
