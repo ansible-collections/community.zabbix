@@ -331,6 +331,7 @@ The following table lists all variables that are exposed to modify the configura
 |StartSNMPPollers             | zabbix_server_startsnmppollers             | 1                                       | v7.0+ |
 |StartTelemetryQueryPollers   |                                            |                                         | v8.0+ |
 |MaxConcurrentChecksPerPoller | zabbix_server_maxconcurrentchecksperpoller | 1000                                    | v7.0+ |
+|StartIPMIPollers             | zabbix_server_startipmipollers             | 0                                       |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -378,7 +379,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartEscalators | zabbix_server_startescalators | 1 |  |
 |StartHistoryPollers | zabbix_server_starthistorypollers | 5 |  |
 |StartHTTPPollers | zabbix_server_starthttppollers | 1 |  |
-|StartIPMIPollers | zabbix_server_startipmipollers | 0 |  |
 |StartJavaPollers | zabbix_server_startjavapollers | 0 |  |
 |StartLLDProcessors | zabbix_server_startlldprocessors | 2 |  |
 |StartODBCPollers | zabbix_server_startodbcpollers | 1 |  |
