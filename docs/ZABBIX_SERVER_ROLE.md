@@ -301,6 +301,7 @@ The following table lists all variables that are exposed to modify the configura
 | Zabbix Name                 | Variable Name                              | Default Value                           | Notes |
 |-----------------------------|--------------------------------------------|-----------------------------------------|-------|
 |ListenPort                   | zabbix_server_listenport                   | 10051                                   |       |
+|SourceIP                     | zabbix_server_sourceip                     |                                         |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -357,7 +358,6 @@ The following table lists all variables that are exposed to modify the configura
 |ServiceManagerSyncFrequency | zabbix_server_servicemanagersyncfrequency | 60 |  |
 |SNMPTrapperFile | zabbix_server_snmptrapperfile | /tmp/zabbix_traps.tmp |  |
 |SocketDir | zabbix_server_socketdir | /var/run/zabbix |  |
-|SourceIP | zabbix_server_sourceip | |  |
 |SSHKeyLocation | zabbix_server_sshkeylocation | |  |
 |SSLCALocation | zabbix_server_sslcalocation | |  |
 |SSLCertLocation | zabbix_server_sslcertlocation | ${datadir}/zabbix/ssl/certs |  |

@@ -48,6 +48,7 @@ zabbix_server_package_state: present
 
 # Server Configuration Variables (Only ones with role provided defaults)
 zabbix_server_listenport: 10051
+zabbix_server_sourceip: ""
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
