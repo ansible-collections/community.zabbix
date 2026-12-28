@@ -23,6 +23,18 @@
 
 {{ zabbix_server_sourceip | ternary('', '# ') }}SourceIP={{ zabbix_server_sourceip }}
 
+### Option: LogType
+#	Specifies where log messages are written to:
+#		system  - syslog
+#		file    - file specified with LogFile parameter
+#		console - standard output
+#
+# Mandatory: no
+# Default:
+# LogType=file
+
+{{ zabbix_server_logtype | ternary('', '# ') }}LogType={{ zabbix_server_logtype }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -76,7 +88,6 @@
 {{ (zabbix_server_logfile is defined and zabbix_server_logfile is not none) | ternary('', '# ') }}LogFile={{ zabbix_server_logfile | default('') }}
 {{ (zabbix_server_logfilesize is defined and zabbix_server_logfilesize is not none) | ternary('', '# ') }}LogFileSize={{ zabbix_server_logfilesize | default('') }}
 {{ (zabbix_server_logslowqueries is defined and zabbix_server_logslowqueries is not none) | ternary('', '# ') }}LogSlowQueries={{ zabbix_server_logslowqueries | default('') }}
-{{ (zabbix_server_logtype is defined and zabbix_server_logtype is not none) | ternary('', '# ') }}LogType={{ zabbix_server_logtype | default('') }}
 {% if zabbix_server_version is version('7.0', '>=') %}
 {{ (zabbix_server_maxconcurrentchecksperpoller is defined and zabbix_server_maxconcurrentchecksperpoller is not none) | ternary('', '# ') }}MaxConcurrentChecksPerPoller={{ zabbix_server_maxconcurrentchecksperpoller | default('') }}
 {% endif %}
