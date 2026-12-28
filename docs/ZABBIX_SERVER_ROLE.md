@@ -363,6 +363,7 @@ The following table lists all variables that are exposed to modify the configura
 |HistoryIndexCacheSize        | zabbix_server_historyindexcachesize        | 4M                                      |       |
 |TrendCacheSize               | zabbix_server_trendcachesize               | 4M                                      |       |
 |TrendFunctionCacheSize       | zabbix_server_trendfunctioncachesize       | 4M                                      |       |
+|ValueCacheSize               | zabbix_server_valuecachesize               | 8M                                      |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -419,7 +420,6 @@ The following table lists all variables that are exposed to modify the configura
 |UnreachableDelay | zabbix_server_unreachabledelay | 15 |  |
 |UnreachablePeriod | zabbix_server_unreachableperiod | 45 |  |
 |User | zabbix_server_user | zabbix |  |
-|ValueCacheSize | zabbix_server_valuecachesize | 8M |  |
 |Vault | zabbix_server_vault | | Version 6.2 or later  |
 |VaultDBPath | zabbix_server_vaultdbpath | |  |
 |VaultPrefix | zabbix_server_vaultdbprefix | | Version 7.0 or later |
