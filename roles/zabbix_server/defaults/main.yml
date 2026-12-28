@@ -104,6 +104,7 @@ zabbix_server_valuecachesize: 8M
 zabbix_server_timeout: 3
 zabbix_server_trappertimeout: 300
 zabbix_server_unreachableperiod: 45
+zabbix_server_unavailabledelay: 60
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
@@ -127,7 +128,6 @@ zabbix_server_startodbcpollers: 1
 zabbix_server_startproxypollers: 1
 zabbix_server_startreportwriters: 0
 zabbix_server_tmpdir: /tmp
-zabbix_server_unavailabledelay: 60
 zabbix_server_unreachabledelay: 15
 zabbix_server_user: zabbix
 zabbix_server_vaulturl: https://127.0.0.1:8200
