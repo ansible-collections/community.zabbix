@@ -893,11 +893,23 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ zabbix_server_startlldprocessors | ternary('', '# ') }}StartLLDProcessors={{ zabbix_server_startlldprocessors }}
 
+### Option: AllowRoot
+#	Allow the server to run as 'root'. If disabled and the server is started by 'root', the server
+#	will try to switch to the user specified by the User configuration option instead.
+#	Has no effect if started under a regular user.
+#	0 - do not allow
+#	1 - allow
+#
+# Mandatory: no
+# Default:
+# AllowRoot=0
+
+{{ zabbix_server_allowroot | ternary('', '# ') }}AllowRoot={{ zabbix_server_allowroot | ternary('1', '0') }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
 
-{{ (zabbix_server_allowroot is defined and zabbix_server_allowroot is not none) | ternary('', '# ') }}AllowRoot={{ zabbix_server_allowroot | default (false) | ternary('1', '0') }}
 {% if zabbix_server_version is version('7.0', '>=') %}
 {{ (zabbix_server_allowsoftwareupdatecheck is defined and zabbix_server_allowsoftwareupdatecheck is not none) | ternary('', '# ') }}AllowSoftwareUpdateCheck={{ zabbix_server_allowsoftwareupdatecheck | default (true) | ternary('1', '0') }}
 {% endif %}

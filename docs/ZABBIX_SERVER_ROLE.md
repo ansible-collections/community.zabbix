@@ -380,7 +380,7 @@ The following table lists all variables that are exposed to modify the configura
 |ProxyConfigFrequency         | zabbix_server_proxyconfigfrequency         | 10                                      |       |
 |ProxyDataFrequency           | zabbix_server_proxydatafrequency           | 1                                       |       |
 |StartLLDProcessors           | zabbix_server_startlldprocessors           | 2                                       |       |
-|AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
+|AllowRoot                    | zabbix_server_allowroot                    | `false`                                 | bool  |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
 |DBTLSCertFile | zabbix_server_dbtlscertfile | |  |
