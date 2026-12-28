@@ -328,6 +328,7 @@ The following table lists all variables that are exposed to modify the configura
 |StartInternalPollers         | zabbix_server_startinternalpollers         |                                         | v7.0.33+, v8.0.1+, not in v7.4 |
 |StartAgentPollers            | zabbix_server_startagentpollers            | 1                                       | v7.0+ |
 |StartHTTPAgentPollers        | zabbix_server_starthttpagentpollers        | 1                                       | v7.0+ |
+|StartSNMPPollers             | zabbix_server_startsnmppollers             | 1                                       | v7.0+ |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -385,7 +386,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartPreprocessors | zabbix_server_startpreprocessors | 3 |  |
 |StartProxyPollers | zabbix_server_startproxypollers | 1 |  |
 |StartReportWriters | zabbix_server_startreportwriters | 0 |  |
-|StartSNMPPollers | zabbix_server_startsnmppollers | 1  | Version 7.0 or later |
 |StartSNMPTrapper | zabbix_server_startsnmptrapper | 0 |  |
 |StartTimers | zabbix_server_starttimers | 1 |  |
 |StartTrappers | zabbix_server_starttrappers | 5 |  |

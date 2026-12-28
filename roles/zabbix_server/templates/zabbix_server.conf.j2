@@ -327,6 +327,16 @@ DBHost={{ zabbix_server_dbhost }}
 # StartHTTPAgentPollers=1
 
 {{ (zabbix_server_starthttpagentpollers | string | length > 0) | ternary('', '# ') }}StartHTTPAgentPollers={{ zabbix_server_starthttpagentpollers }}
+
+### Option: StartSNMPPollers
+#	Number of pre-forked instances of asynchronous SNMP pollers. Also see MaxConcurrentChecksPerPoller.
+#
+# Mandatory: no
+# Range: 0-1000
+# Default:
+# StartSNMPPollers=1
+
+{{ (zabbix_server_startsnmppollers | string | length > 0) | ternary('', '# ') }}StartSNMPPollers={{ zabbix_server_startsnmppollers }}
 {% endif %}
 
 # This configuration file is "minimalized", which means all the original comments 
@@ -399,9 +409,6 @@ DBHost={{ zabbix_server_dbhost }}
 {{ (zabbix_server_startpreprocessors is defined and zabbix_server_startpreprocessors is not none) | ternary('', '# ') }}StartPreprocessors={{ zabbix_server_startpreprocessors | default('') }}
 {{ (zabbix_server_startproxypollers is defined and zabbix_server_startproxypollers is not none) | ternary('', '# ') }}StartProxyPollers={{ zabbix_server_startproxypollers | default('') }}
 {{ (zabbix_server_startreportwriters is defined and zabbix_server_startreportwriters is not none) | ternary('', '# ') }}StartReportWriters={{ zabbix_server_startreportwriters | default('') }}
-{% if zabbix_server_version is version('7.0', '>=') %}
-{{ (zabbix_server_startsnmppollers is defined and zabbix_server_startsnmppollers is not none) | ternary('', '# ') }}StartSNMPPollers={{ zabbix_server_startsnmppollers | default('') }}
-{% endif %}
 {{ (zabbix_server_startsnmptrapper is defined and zabbix_server_startsnmptrapper is not none) | ternary('', '# ') }}StartSNMPTrapper={{ zabbix_server_startsnmptrapper | default('') }}
 {{ (zabbix_server_starttimers is defined and zabbix_server_starttimers is not none) | ternary('', '# ') }}StartTimers={{ zabbix_server_starttimers | default('') }}
 {{ (zabbix_server_starttrappers is defined and zabbix_server_starttrappers is not none) | ternary('', '# ') }}StartTrappers={{ zabbix_server_starttrappers | default('') }}
