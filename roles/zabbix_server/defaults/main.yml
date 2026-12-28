@@ -148,6 +148,12 @@ zabbix_server_tlscipherpsk13: ""
 zabbix_server_tlscipherpsk: ""
 zabbix_server_tlscipherall13: ""
 zabbix_server_tlscipherall: ""
+zabbix_server_dbtlsconnect: ""
+zabbix_server_dbtlscafile: ""
+zabbix_server_dbtlscertfile: ""
+zabbix_server_dbtlskeyfile: ""
+zabbix_server_dbtlscipher: ""
+zabbix_server_dbtlscipher13: ""
 zabbix_server_allowsoftwareupdatecheck: true
 zabbix_server_enableglobalscripts: false
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"

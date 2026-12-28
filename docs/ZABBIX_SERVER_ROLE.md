@@ -418,13 +418,13 @@ The following table lists all variables that are exposed to modify the configura
 |TLSCipherPSK                 | zabbix_server_tlscipherpsk                 |                                         |       |
 |TLSCipherAll13               | zabbix_server_tlscipherall13               |                                         |       |
 |TLSCipherAll                 | zabbix_server_tlscipherall                 |                                         |       |
+|DBTLSConnect                 | zabbix_server_dbtlsconnect                 |                                         |       |
+|DBTLSCAFile                  | zabbix_server_dbtlscafile                  |                                         |       |
+|DBTLSCertFile                | zabbix_server_dbtlscertfile                |                                         |       |
+|DBTLSKeyFile                 | zabbix_server_dbtlskeyfile                 |                                         |       |
+|DBTLSCipher                  | zabbix_server_dbtlscipher                  |                                         |       |
+|DBTLSCipher13                | zabbix_server_dbtlscipher13                |                                         |       |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
-|DBTLSCAFile | zabbix_server_dbtlscafile | |  |
-|DBTLSCertFile | zabbix_server_dbtlscertfile | |  |
-|DBTLSCipher | zabbix_server_dbtlscipher | |  |
-|DBTLSCipher13 | zabbix_server_dbtlscipher13 | |  |
-|DBTLSConnect | zabbix_server_dbtlsconnect | |  |
-|DBTLSKeyFile | zabbix_server_dbtlskeyfile | |  |
 |EnableGlobalScripts | zabbix_server_enableglobalscripts | `False` | `True`/`False` Version 7.0 or later |
 |HANodeName | zabbix_server_hanodename | |  |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
