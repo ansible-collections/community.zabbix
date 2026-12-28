@@ -134,6 +134,16 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ zabbix_server_dbuser | ternary('', '# ') }}DBUser={{ zabbix_server_dbuser }}
 
+### Option: DBPassword
+#	Database password.
+#	Comment this line if no password is used.
+#
+# Mandatory: no
+# Default:
+# DBPassword=
+
+{{ zabbix_server_dbpassword | ternary('', '# ') }}DBPassword={{ zabbix_server_dbpassword }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -146,7 +156,6 @@ DBHost={{ zabbix_server_dbhost }}
 {{ (zabbix_server_allowunsupporteddbversions is defined and zabbix_server_allowunsupporteddbversions is not none) | ternary('', '# ') }}AllowUnsupportedDBVersions={{ zabbix_server_allowunsupporteddbversions | default (false) | ternary('1', '0') }}
 {{ (zabbix_server_cachesize is defined and zabbix_server_cachesize is not none) | ternary('', '# ') }}CacheSize={{ zabbix_server_cachesize | default('') }}
 {{ (zabbix_server_cacheupdatefrequency is defined and zabbix_server_cacheupdatefrequency is not none) | ternary('', '# ') }}CacheUpdateFrequency={{ zabbix_server_cacheupdatefrequency | default('') }}
-{{ (zabbix_server_dbpassword is defined and zabbix_server_dbpassword is not none) | ternary('', '# ') }}DBPassword={{ zabbix_server_dbpassword | default('') }}
 {# The server refuses to start when both DBPort and DBSocket are set #}
 {{ (zabbix_server_dbport and not zabbix_server_dbsocket) | ternary('', '# ') }}DBPort={{ zabbix_server_dbport }}
 {{ zabbix_server_dbsocket | ternary('', '# ') }}DBSocket={{ zabbix_server_dbsocket }}
