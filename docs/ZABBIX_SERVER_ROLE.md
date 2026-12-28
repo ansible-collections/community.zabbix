@@ -305,6 +305,7 @@ The following table lists all variables that are exposed to modify the configura
 |LogType                      | zabbix_server_logtype                      | file                                    |       |
 |LogFile                      | zabbix_server_logfile                      | /var/log/zabbix/zabbix_server.log       |       |
 |LogFileSize                  | zabbix_server_logfilesize                  | 10                                      |       |
+|DebugLevel                   | zabbix_server_debuglevel                   | 3                                       |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -324,7 +325,6 @@ The following table lists all variables that are exposed to modify the configura
 |DBTLSConnect | zabbix_server_dbtlsconnect | |  |
 |DBTLSKeyFile | zabbix_server_dbtlskeyfile | |  |
 |DBUser | zabbix_server_dbuser | zabbix-server |  |
-|DebugLevel | zabbix_server_debuglevel | 3 |  |
 |EnableGlobalScripts | zabbix_server_enableglobalscripts | `False` | `True`/`False` Version 7.0 or later |
 |ExportDir | zabbix_server_exportdir | |  |
 |ExportFileSize | zabbix_server_exportfilesize | 1G |  |
