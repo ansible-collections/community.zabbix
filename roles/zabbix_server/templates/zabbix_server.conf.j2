@@ -372,6 +372,17 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ zabbix_server_startipmipollers | ternary('', '# ') }}StartIPMIPollers={{ zabbix_server_startipmipollers }}
 
+### Option: StartPreprocessors
+#	Number of pre-started instances of preprocessing worker threads should be set to no less than
+#	the available CPU core count. More workers should be set if preprocessing is not CPU-bound and has
+#	lots of network requests.
+# Mandatory: no
+# Range: 1-1000
+# Default:
+# StartPreprocessors=16
+
+{{ zabbix_server_startpreprocessors | ternary('', '# ') }}StartPreprocessors={{ zabbix_server_startpreprocessors }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -435,7 +446,6 @@ DBHost={{ zabbix_server_dbhost }}
 {{ (zabbix_server_startodbcpollers is defined and zabbix_server_startodbcpollers is not none) | ternary('', '# ', '# ') }}StartODBCPollers={{ zabbix_server_startodbcpollers | default('') }}
 {{ (zabbix_server_startpingers is defined and zabbix_server_startpingers is not none) | ternary('', '# ') }}StartPingers={{ zabbix_server_startpingers | default('') }}
 {{ (zabbix_server_startpollersunreachable is defined and zabbix_server_startpollersunreachable is not none) | ternary('', '# ') }}StartPollersUnreachable={{ zabbix_server_startpollersunreachable | default('') }}
-{{ (zabbix_server_startpreprocessors is defined and zabbix_server_startpreprocessors is not none) | ternary('', '# ') }}StartPreprocessors={{ zabbix_server_startpreprocessors | default('') }}
 {{ (zabbix_server_startproxypollers is defined and zabbix_server_startproxypollers is not none) | ternary('', '# ') }}StartProxyPollers={{ zabbix_server_startproxypollers | default('') }}
 {{ (zabbix_server_startreportwriters is defined and zabbix_server_startreportwriters is not none) | ternary('', '# ') }}StartReportWriters={{ zabbix_server_startreportwriters | default('') }}
 {{ (zabbix_server_startsnmptrapper is defined and zabbix_server_startsnmptrapper is not none) | ternary('', '# ') }}StartSNMPTrapper={{ zabbix_server_startsnmptrapper | default('') }}

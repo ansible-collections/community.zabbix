@@ -332,6 +332,7 @@ The following table lists all variables that are exposed to modify the configura
 |StartTelemetryQueryPollers   |                                            |                                         | v8.0+ |
 |MaxConcurrentChecksPerPoller | zabbix_server_maxconcurrentchecksperpoller | 1000                                    | v7.0+ |
 |StartIPMIPollers             | zabbix_server_startipmipollers             | 0                                       |       |
+|StartPreprocessors           | zabbix_server_startpreprocessors           | 16                                      |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -384,7 +385,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartODBCPollers | zabbix_server_startodbcpollers | 1 |  |
 |StartPingers | zabbix_server_startpingers | 1 |  |
 |StartPollersUnreachable | zabbix_server_startpollersunreachable | 1 |  |
-|StartPreprocessors | zabbix_server_startpreprocessors | 3 |  |
 |StartProxyPollers | zabbix_server_startproxypollers | 1 |  |
 |StartReportWriters | zabbix_server_startreportwriters | 0 |  |
 |StartSNMPTrapper | zabbix_server_startsnmptrapper | 0 |  |
