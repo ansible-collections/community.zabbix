@@ -298,8 +298,9 @@ The following table lists all variables that are exposed to modify the configura
 
 **NOTE**:  Only variables with a default value appear in the defaults file, all others must be added.
 
-| Zabbix Name | Variable Name | Default Value |Notes |
-|-----------|------------------|--------|--------|
+| Zabbix Name                 | Variable Name                              | Default Value                           | Notes |
+|-----------------------------|--------------------------------------------|-----------------------------------------|-------|
+|ListenPort                   | zabbix_server_listenport                   | 10051                                   |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -340,7 +341,6 @@ The following table lists all variables that are exposed to modify the configura
 |JavaGatewayPort | zabbix_server_javagatewayport | 10052 |  |
 |ListenBacklog | zabbix_server_listenbacklog | |  |
 |ListenIP | zabbix_server_listenip | 0.0.0.0 |  |
-|ListenPort | zabbix_server_listenport | 10051 |  |
 |LoadModule | zabbix_server_loadmodule | |  |
 |LoadModulePath | zabbix_server_loadmodulepath | ${libdir}/modules |  |
 |LogFile | zabbix_server_logfile | /var/log/zabbix/zabbix_server.log |  |
