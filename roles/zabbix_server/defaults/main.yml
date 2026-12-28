@@ -107,10 +107,10 @@ zabbix_server_unreachableperiod: 45
 zabbix_server_unavailabledelay: 60
 zabbix_server_unreachabledelay: 15
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
+zabbix_server_externalscriptspath: /usr/lib/zabbix/externalscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
 zabbix_server_enableglobalscripts: false
-zabbix_server_externalscriptspath: /usr/lib/zabbix/externalscripts
 zabbix_server_fpinglocation: "{{ _zabbix_server_fpinglocation }}"
 zabbix_server_fping6location: "{{ _zabbix_server_fping6location }}"
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"
