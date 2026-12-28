@@ -982,6 +982,24 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ zabbix_server_loadmodulepath | ternary('', '# ') }}LoadModulePath={{ zabbix_server_loadmodulepath }}
 
+### Option: LoadModule
+#	Module to load at server startup. Modules are used to extend functionality of the server.
+#	Formats:
+#		LoadModule=<module.so>
+#		LoadModule=<path/module.so>
+#		LoadModule=</abs_path/module.so>
+#	Either the module must be located in directory specified by LoadModulePath or the path must precede the module name.
+#	If the preceding path is absolute (starts with '/') then LoadModulePath is ignored.
+#	It is allowed to include multiple LoadModule parameters.
+#
+# Mandatory: no
+# Default:
+# LoadModule=
+
+{% for _loadmodule in zabbix_server_loadmodules %}
+LoadModule={{ _loadmodule }}
+{% endfor %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -1001,7 +1019,6 @@ DBHost={{ zabbix_server_dbhost }}
 {{ (zabbix_server_hanodename is defined and zabbix_server_hanodename is not none) | ternary('', '# ') }}HANodeName={{ zabbix_server_hanodename | default('') }}
 {{ (zabbix_server_include is defined and zabbix_server_include is not none) | ternary('', '# ') }}Include={{ zabbix_server_include | default('') }}
 {{ (zabbix_server_listenbacklog is defined and zabbix_server_listenbacklog is not none) | ternary('', '# ') }}ListenBacklog={{ zabbix_server_listenbacklog | default('') }}
-{{ (zabbix_server_loadmodule is defined and zabbix_server_loadmodule is not none) | ternary('', '# ') }}LoadModule={{ zabbix_server_loadmodule | default('') }}
 {{ (zabbix_server_nodeaddress is defined and zabbix_server_nodeaddress is not none) | ternary('', '# ') }}NodeAddress={{ zabbix_server_nodeaddress | default('') }}
 {{ (zabbix_server_problemhousekeepingfreqnecy is defined and zabbix_server_problemhousekeepingfreqnecy is not none) | ternary('', '# ') }}ProblemHousekeepingFrequency={{ zabbix_server_problemhousekeepingfreqnecy | default('') }}
 {{ (zabbix_server_servicemanagersyncfreqnecy is defined and zabbix_server_servicemanagersyncfreqnecy is not none) | ternary('', '# ') }}ServiceManagerSyncFrequency={{ zabbix_server_servicemanagersyncfreqnecy | default('') }}

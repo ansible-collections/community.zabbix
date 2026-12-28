@@ -387,6 +387,7 @@ The following table lists all variables that are exposed to modify the configura
 |SSLCALocation                | zabbix_server_sslcalocation                |                                         |       |
 |StatsAllowedIP               | zabbix_server_statsallowedip               | 127.0.0.1                               |       |
 |LoadModulePath               | zabbix_server_loadmodulepath               | OS Specific Value                       |       |
+|LoadModule                   | zabbix_server_loadmodules                  | []                                      | list  |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
 |DBTLSCertFile | zabbix_server_dbtlscertfile | |  |
@@ -399,7 +400,6 @@ The following table lists all variables that are exposed to modify the configura
 |HANodeName | zabbix_server_hanodename | |  |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
 |ListenBacklog | zabbix_server_listenbacklog | |  |
-|LoadModule | zabbix_server_loadmodule | |  |
 |NodeAddress | zabbix_server_nodeaddress | |  |
 |ProblemHousekeepingFrequency | zabbix_server_problemhousekeepingfrequency |  |  |
 |ServiceManagerSyncFrequency | zabbix_server_servicemanagersyncfrequency | 60 |  |

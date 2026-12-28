@@ -4,6 +4,7 @@ _zabbix_server_renamed_vars:
   enable_version_check: zabbix_server_version_check
   zabbix_os_user: zabbix_server_user
   zabbix_server_config: zabbix_server_conf_file
+  zabbix_server_loadmodule: zabbix_server_loadmodules
 
 _zabbix_server_database_default_port:
   mysql: 3306

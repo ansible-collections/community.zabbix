@@ -124,6 +124,7 @@ zabbix_server_sslkeylocation: /usr/share/zabbix/ssl/keys
 zabbix_server_sslcalocation: ""
 zabbix_server_statsallowedip: 127.0.0.1
 zabbix_server_loadmodulepath: "{{ _zabbix_server_loadmodulepath | default('${libdir}/modules') }}"
+zabbix_server_loadmodules: "{{ zabbix_server_loadmodule is defined | ternary([zabbix_server_loadmodule], []) }}"
 zabbix_server_allowsoftwareupdatecheck: true
 zabbix_server_enableglobalscripts: false
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"
