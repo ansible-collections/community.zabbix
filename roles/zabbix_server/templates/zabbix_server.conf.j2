@@ -1039,6 +1039,18 @@ LoadModule={{ _loadmodule }}
 
 {{ zabbix_server_tlskeyfile | ternary('', '# ') }}TLSKeyFile={{ zabbix_server_tlskeyfile }}
 
+{% if zabbix_server_version is version('7.4', '>=') %}
+### Option: TLSListen
+#	Setting this option enforces that only encrypted connections are accepted by trappers.
+#	Supported values:
+#		required - accept only TLS connections
+# Mandatory: no
+# Default:
+# TLSListen=
+
+{{ zabbix_server_tlslisten | ternary('', '# ') }}TLSListen={{ zabbix_server_tlslisten }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -1077,9 +1089,6 @@ LoadModule={{ _loadmodule }}
 {{ (zabbix_server_tlsfrontendcertissuer is defined and zabbix_server_tlsfrontendcertissuer is not none) | ternary('', '# ') }}TLSFrontendCertIssuer={{ zabbix_server_tlsfrontendcertissuer | default('') }}
 {{ (zabbix_server_tlsfrontendcertsubject is defined and zabbix_server_tlsfrontendcertsubject is not none) | ternary('', '# ') }}TLSFrontendCertSubject={{ zabbix_server_tlsfrontendcertsubject | default('') }}
 {{ (zabbix_server_frontendallowedip is defined and zabbix_server_frontendallowedip is not none) | ternary('', '# ') }}FrontendAllowedIP={{ zabbix_server_frontendallowedip | default('') }}
-{% endif %}
-{% if zabbix_server_version is version('7.4', '>=') %}
-{{ (zabbix_server_tlslisten is defined and zabbix_server_tlslisten is not none) | ternary('', '# ') }}TLSListen={{ zabbix_server_tlslisten | default('') }}
 {% endif %}
 {% if zabbix_server_version is version('6.4', '>=') %}
 {{ (zabbix_server_vault is defined and zabbix_server_vault is not none) | ternary('', '# ') }}Vault={{ zabbix_server_vault | default('') }}

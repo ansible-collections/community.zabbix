@@ -137,6 +137,7 @@ zabbix_server_tlscrlfile: "{{ zabbix_server_tlscrl | default('') | ternary(_zabb
 zabbix_server_tlscertfile: "{{ zabbix_server_tlscert | default('') | ternary(_zabbix_server_enc_dir ~ '/zabbix_server.crt', '') }}"
 zabbix_server_tlskeyfile: "{{ zabbix_server_tlskey | default('') | ternary(_zabbix_server_enc_dir ~ '/zabbix_server.key', '') }}"
 
+zabbix_server_tlslisten: ""
 zabbix_server_allowsoftwareupdatecheck: true
 zabbix_server_enableglobalscripts: false
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"

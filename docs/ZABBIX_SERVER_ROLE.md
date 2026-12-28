@@ -407,6 +407,7 @@ The following table lists all variables that are exposed to modify the configura
 |TLSCRLFile                   | zabbix_server_tlscrlfile                   |                                         | See [TLS](#tls-specific-configuration) |
 |TLSCertFile                  | zabbix_server_tlscertfile                  |                                         | See [TLS](#tls-specific-configuration) |
 |TLSKeyFile                   | zabbix_server_tlskeyfile                   |                                         | See [TLS](#tls-specific-configuration) |
+|TLSListen                    | zabbix_server_tlslisten                    |                                         | v7.4+ |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
 |DBTLSCertFile | zabbix_server_dbtlscertfile | |  |
@@ -434,7 +435,6 @@ The following table lists all variables that are exposed to modify the configura
 |TLSFrontendAccept | zabbix_server_tlsfrontendaccept | unencrypted | Version 7.4 or later |
 |TLSFrontendCertIssuer | zabbix_server_tlsfrontendcertissuer | | Optional. Version 7.4 or later |
 |TLSFrontendCertSubject | zabbix_server_tlsfrontendcertsubject | | Optional. Version 7.4 or later |
-|TLSListen | zabbix_server_tlslisten | | Version 7.4 or later |
 |Vault | zabbix_server_vault | | Version 6.2 or later  |
 |VaultDBPath | zabbix_server_vaultdbpath | |  |
 |VaultPrefix | zabbix_server_vaultdbprefix | | Version 7.0 or later |
