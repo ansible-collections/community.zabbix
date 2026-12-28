@@ -73,6 +73,7 @@ zabbix_server_startpreprocessors: 16
 zabbix_server_startconnectors: 0
 zabbix_server_startpollersunreachable: 1
 zabbix_server_starthistorypollers: 5
+zabbix_server_starttrappers: 5
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
@@ -112,7 +113,6 @@ zabbix_server_startproxypollers: 1
 zabbix_server_startreportwriters: 0
 zabbix_server_startsnmptrapper: 0
 zabbix_server_starttimers: 1
-zabbix_server_starttrappers: 5
 zabbix_server_startvmwarecollectors: 0
 zabbix_server_timeout: 3
 zabbix_server_tmpdir: /tmp

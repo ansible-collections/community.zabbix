@@ -336,6 +336,7 @@ The following table lists all variables that are exposed to modify the configura
 |StartConnectors              | zabbix_server_startconnectors              | 0                                       | v6.4+ |
 |StartPollersUnreachable      | zabbix_server_startpollersunreachable      | 1                                       |       |
 |StartHistoryPollers          | zabbix_server_starthistorypollers          | 5                                       |       |
+|StartTrappers                | zabbix_server_starttrappers                | 5                                       |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -389,7 +390,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartReportWriters | zabbix_server_startreportwriters | 0 |  |
 |StartSNMPTrapper | zabbix_server_startsnmptrapper | 0 |  |
 |StartTimers | zabbix_server_starttimers | 1 |  |
-|StartTrappers | zabbix_server_starttrappers | 5 |  |
 |StartVMwareCollectors | zabbix_server_startvmwarecollectors | 0 |  |
 |StasAllowedIP | zabbix_server_statsallowedip | |  |
 |Timeout | zabbix_server_timeout | 3 |  |
