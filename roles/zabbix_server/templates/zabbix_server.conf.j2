@@ -649,6 +649,16 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ zabbix_server_cachesize | ternary('', '# ') }}CacheSize={{ zabbix_server_cachesize }}
 
+### Option: CacheUpdateFrequency
+#	How often Zabbix will perform update of configuration cache, in seconds.
+#
+# Mandatory: no
+# Range: 1-3600
+# Default:
+# CacheUpdateFrequency=10
+
+{{ zabbix_server_cacheupdatefrequency | ternary('', '# ') }}CacheUpdateFrequency={{ zabbix_server_cacheupdatefrequency }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -658,7 +668,6 @@ DBHost={{ zabbix_server_dbhost }}
 {% if zabbix_server_version is version('7.0', '>=') %}
 {{ (zabbix_server_allowsoftwareupdatecheck is defined and zabbix_server_allowsoftwareupdatecheck is not none) | ternary('', '# ') }}AllowSoftwareUpdateCheck={{ zabbix_server_allowsoftwareupdatecheck | default (true) | ternary('1', '0') }}
 {% endif %}
-{{ (zabbix_server_cacheupdatefrequency is defined and zabbix_server_cacheupdatefrequency is not none) | ternary('', '# ') }}CacheUpdateFrequency={{ zabbix_server_cacheupdatefrequency | default('') }}
 {{ (zabbix_server_dbtlscafile is defined and zabbix_server_dbtlscafile is not none) | ternary('', '# ') }}DBTLSCAFile={{ zabbix_server_dbtlscafile | default('') }}
 {{ (zabbix_server_dbtlscertfile is defined and zabbix_server_dbtlscertfile is not none) | ternary('', '# ') }}DBTLSCertFile={{ zabbix_server_dbtlscertfile | default('') }}
 {{ (zabbix_server_dbtlscipher is defined and zabbix_server_dbtlscipher is not none) | ternary('', '# ') }}DBTLSCipher={{ zabbix_server_dbtlscipher | default('') }}

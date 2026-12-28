@@ -94,6 +94,7 @@ zabbix_server_startsnmptrapper: 0
 zabbix_server_housekeepingfrequency: 1
 zabbix_server_maxhousekeeperdelete: 5000
 zabbix_server_cachesize: 32M
+zabbix_server_cacheupdatefrequency: 10
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true

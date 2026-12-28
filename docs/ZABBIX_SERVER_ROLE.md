@@ -357,10 +357,10 @@ The following table lists all variables that are exposed to modify the configura
 |HousekeepingFrequency        | zabbix_server_housekeepingfrequency        | 1                                       |       |
 |MaxHousekeeperDelete         | zabbix_server_maxhousekeeperdelete         | 5000                                    |       |
 |CacheSize                    | zabbix_server_cachesize                    | 32M                                     |       |
+|CacheUpdateFrequency         | zabbix_server_cacheupdatefrequency         | 10                                      |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
-|CacheUpdateFrequency | zabbix_server_cacheupdatefrequency | varies by version |  |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
 |DBTLSCertFile | zabbix_server_dbtlscertfile | |  |
 |DBTLSCipher | zabbix_server_dbtlscipher | |  |
