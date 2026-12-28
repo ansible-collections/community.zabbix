@@ -54,6 +54,7 @@ zabbix_server_logfile: /var/log/zabbix/zabbix_server.log
 zabbix_server_logfilesize: 10
 zabbix_server_debuglevel: 3
 zabbix_server_pidfile: /var/run/zabbix/zabbix_server.pid
+zabbix_server_socketdir: /var/run/zabbix
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
@@ -82,7 +83,6 @@ zabbix_server_proxyconfigfrequency: 10
 zabbix_server_proxydatafrequency: 1
 zabbix_server_servicemanagersyncfrequency: 60
 zabbix_server_snmptrapperfile: /tmp/zabbix_traps.tmp
-zabbix_server_socketdir: /var/run/zabbix
 zabbix_server_sslcertlocation: ${datadir}/zabbix/ssl/certs
 zabbix_server_sslkeylocation: ${datadir}/zabbix/ssl/keys
 zabbix_server_startagentpollers: 1

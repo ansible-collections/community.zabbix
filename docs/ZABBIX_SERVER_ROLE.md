@@ -307,6 +307,7 @@ The following table lists all variables that are exposed to modify the configura
 |LogFileSize                  | zabbix_server_logfilesize                  | 10                                      |       |
 |DebugLevel                   | zabbix_server_debuglevel                   | 3                                       |       |
 |PidFile                      | zabbix_server_pidfile                      | /var/run/zabbix/zabbix_server.pid       |       |
+|SocketDir                    | zabbix_server_socketdir                    | /var/run/zabbix                         |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -357,7 +358,6 @@ The following table lists all variables that are exposed to modify the configura
 |ProxyDataFrequency | zabbix_server_proxydatafrequency | 1 |  |
 |ServiceManagerSyncFrequency | zabbix_server_servicemanagersyncfrequency | 60 |  |
 |SNMPTrapperFile | zabbix_server_snmptrapperfile | /tmp/zabbix_traps.tmp |  |
-|SocketDir | zabbix_server_socketdir | /var/run/zabbix |  |
 |SSHKeyLocation | zabbix_server_sshkeylocation | |  |
 |SSLCALocation | zabbix_server_sslcalocation | |  |
 |SSLCertLocation | zabbix_server_sslcertlocation | ${datadir}/zabbix/ssl/certs |  |
