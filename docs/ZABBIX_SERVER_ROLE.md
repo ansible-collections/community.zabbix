@@ -126,6 +126,7 @@ The following is an overview of all available configuration default for this rol
 * `zabbix_server_conf_dir`: Default: `/etc/zabbix`. The absolute path for general Zabbix configuration files.
 * `zabbix_server_conf_file`: Default: `/etc/zabbix/zabbix_server.conf`. The absolute path for the Zabbix server configuration file.
 * `zabbix_server_conf_mode`: Default: `0640`. The "mode" for the Zabbix server configuration file.
+* `zabbix_server_user`: Default: `zabbix`. The OS user the server runs as. This user, and the group with the same name, own the files the role writes.
 * `zabbix_server_include_mode`: Default: `0755`. The "mode" for the directory configured with `zabbix_server_include`.
 
 ### Database specific

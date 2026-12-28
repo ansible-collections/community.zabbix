@@ -1,0 +1,4 @@
+deprecated_features:
+  - zabbix_server role - ``zabbix_os_user`` is deprecated, use ``zabbix_server_user`` instead, which also sets the user the server runs as. ``zabbix_os_user`` will be removed in community.zabbix 5.0.0.
+minor_changes:
+  - zabbix_server role - the files the role writes are now owned by ``zabbix_server_user``, unless the deprecated ``zabbix_os_user`` is set.

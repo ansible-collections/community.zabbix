@@ -4,7 +4,6 @@
 zabbix_server_version_check: "{{ enable_version_check | default(true) }}"
 
 # zabbix_server_version:
-zabbix_os_user: zabbix
 zabbix_service_enabled: true
 zabbix_server_manage_service: true
 
