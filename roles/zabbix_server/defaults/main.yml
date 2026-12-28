@@ -57,6 +57,7 @@ zabbix_server_pidfile: /var/run/zabbix/zabbix_server.pid
 zabbix_server_socketdir: /var/run/zabbix
 zabbix_server_allowunsupporteddbversions: false
 zabbix_server_historystorageurl: ""
+zabbix_server_historystoragetypes: uint,dbl,str,log,text{% if zabbix_server_version is version('8.0', '>=') %},json{% endif %}
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
@@ -69,7 +70,6 @@ zabbix_server_fping6location: "{{ _zabbix_server_fping6location }}"
 zabbix_server_historycachesize: 16M
 zabbix_server_historyindexcachesize: 4M
 zabbix_server_historystoragedateindex: false
-zabbix_server_historystoragetypes: uint,dbl,str,log,text
 zabbix_server_housekeepingfrequency: 1
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"
 zabbix_server_include: "{{ zabbix_server_include_dir }}/*.conf"
