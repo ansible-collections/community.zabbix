@@ -122,6 +122,7 @@ zabbix_server_user: zabbix
 zabbix_server_sslcertlocation: /usr/share/zabbix/ssl/certs
 zabbix_server_sslkeylocation: /usr/share/zabbix/ssl/keys
 zabbix_server_sslcalocation: ""
+zabbix_server_statsallowedip: 127.0.0.1
 zabbix_server_allowsoftwareupdatecheck: true
 zabbix_server_enableglobalscripts: false
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"

@@ -385,6 +385,7 @@ The following table lists all variables that are exposed to modify the configura
 |SSLCertLocation              | zabbix_server_sslcertlocation              | /usr/share/zabbix/ssl/certs             |       |
 |SSLKeyLocation               | zabbix_server_sslkeylocation               | /usr/share/zabbix/ssl/keys              |       |
 |SSLCALocation                | zabbix_server_sslcalocation                |                                         |       |
+|StatsAllowedIP               | zabbix_server_statsallowedip               | 127.0.0.1                               |       |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
 |DBTLSCertFile | zabbix_server_dbtlscertfile | |  |
@@ -405,7 +406,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
 |StartODBCPollers | zabbix_server_startodbcpollers | 1 |  |
 |StartReportWriters | zabbix_server_startreportwriters | 0 |  |
-|StasAllowedIP | zabbix_server_statsallowedip | |  |
 |TLSCAFile | zabbix_server_tlscafile | |  |
 |TLSCertFile | zabbix_server_tlscertfile | |  |
 |TLSCipherAll | zabbix_server_tlscipherall | |  |

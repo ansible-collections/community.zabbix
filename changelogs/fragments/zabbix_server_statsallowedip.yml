@@ -1,0 +1,2 @@
+minor_changes:
+  - zabbix_server role - ``zabbix_server_statsallowedip`` now defaults to ``127.0.0.1``, the same as in the Zabbix packages and the zabbix_proxy role. It was unset before, so the server refused all stats requests. Set it to an empty string to keep that.
