@@ -71,6 +71,7 @@ zabbix_server_maxconcurrentchecksperpoller: 1000
 zabbix_server_startipmipollers: 0
 zabbix_server_startpreprocessors: 16
 zabbix_server_startconnectors: 0
+zabbix_server_startpollersunreachable: 1
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
@@ -107,7 +108,6 @@ zabbix_server_startjavapollers: 0
 zabbix_server_startlldprocessors: 2
 zabbix_server_startodbcpollers: 1
 zabbix_server_startpingers: 1
-zabbix_server_startpollersunreachable: 1
 zabbix_server_startproxypollers: 1
 zabbix_server_startreportwriters: 0
 zabbix_server_startsnmptrapper: 0

@@ -334,6 +334,7 @@ The following table lists all variables that are exposed to modify the configura
 |StartIPMIPollers             | zabbix_server_startipmipollers             | 0                                       |       |
 |StartPreprocessors           | zabbix_server_startpreprocessors           | 16                                      |       |
 |StartConnectors              | zabbix_server_startconnectors              | 0                                       | v6.4+ |
+|StartPollersUnreachable      | zabbix_server_startpollersunreachable      | 1                                       |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -384,7 +385,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartLLDProcessors | zabbix_server_startlldprocessors | 2 |  |
 |StartODBCPollers | zabbix_server_startodbcpollers | 1 |  |
 |StartPingers | zabbix_server_startpingers | 1 |  |
-|StartPollersUnreachable | zabbix_server_startpollersunreachable | 1 |  |
 |StartProxyPollers | zabbix_server_startproxypollers | 1 |  |
 |StartReportWriters | zabbix_server_startreportwriters | 0 |  |
 |StartSNMPTrapper | zabbix_server_startsnmptrapper | 0 |  |
