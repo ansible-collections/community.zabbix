@@ -381,6 +381,7 @@ The following table lists all variables that are exposed to modify the configura
 |ProxyDataFrequency           | zabbix_server_proxydatafrequency           | 1                                       |       |
 |StartLLDProcessors           | zabbix_server_startlldprocessors           | 2                                       |       |
 |AllowRoot                    | zabbix_server_allowroot                    | `false`                                 | bool  |
+|User                         | zabbix_server_user                         | zabbix                                  |       |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
 |DBTLSCertFile | zabbix_server_dbtlscertfile | |  |
@@ -419,7 +420,6 @@ The following table lists all variables that are exposed to modify the configura
 |TLSFrontendCertSubject | zabbix_server_tlsfrontendcertsubject | | Optional. Version 7.4 or later |
 |TLSKeyFile | zabbix_server_tlskeyfile | |  |
 |TLSListen | zabbix_server_tlslisten | | Version 7.4 or later |
-|User | zabbix_server_user | zabbix |  |
 |Vault | zabbix_server_vault | | Version 6.2 or later  |
 |VaultDBPath | zabbix_server_vaultdbpath | |  |
 |VaultPrefix | zabbix_server_vaultdbprefix | | Version 7.0 or later |

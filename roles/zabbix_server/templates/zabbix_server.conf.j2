@@ -906,6 +906,16 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ zabbix_server_allowroot | ternary('', '# ') }}AllowRoot={{ zabbix_server_allowroot | ternary('1', '0') }}
 
+### Option: User
+#	Drop privileges to a specific, existing user on the system.
+#	Only has effect if run as 'root' and AllowRoot is disabled.
+#
+# Mandatory: no
+# Default:
+# User=zabbix
+
+{{ zabbix_server_user | ternary('', '# ') }}User={{ zabbix_server_user }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -958,7 +968,6 @@ DBHost={{ zabbix_server_dbhost }}
 {% if zabbix_server_version is version('7.4', '>=') %}
 {{ (zabbix_server_tlslisten is defined and zabbix_server_tlslisten is not none) | ternary('', '# ') }}TLSListen={{ zabbix_server_tlslisten | default('') }}
 {% endif %}
-{{ (zabbix_server_user is defined and zabbix_server_user is not none) | ternary('', '# ') }}User={{ zabbix_server_user | default('') }}
 {% if zabbix_server_version is version('6.4', '>=') %}
 {{ (zabbix_server_vault is defined and zabbix_server_vault is not none) | ternary('', '# ') }}Vault={{ zabbix_server_vault | default('') }}
 {% endif %}
