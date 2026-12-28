@@ -91,6 +91,7 @@ zabbix_server_vmwarecachesize: 8M
 zabbix_server_vmwaretimeout: 10
 zabbix_server_snmptrapperfile: /tmp/zabbix_traps.tmp # /var/log/snmptrap/snmptrap.log
 zabbix_server_startsnmptrapper: 0
+zabbix_server_housekeepingfrequency: 1
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
@@ -101,7 +102,6 @@ zabbix_server_fpinglocation: "{{ _zabbix_server_fpinglocation }}"
 zabbix_server_fping6location: "{{ _zabbix_server_fping6location }}"
 zabbix_server_historycachesize: 16M
 zabbix_server_historyindexcachesize: 4M
-zabbix_server_housekeepingfrequency: 1
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"
 zabbix_server_include: "{{ zabbix_server_include_dir }}/*.conf"
 zabbix_server_include_mode: "0755"

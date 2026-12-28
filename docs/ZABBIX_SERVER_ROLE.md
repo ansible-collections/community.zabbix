@@ -354,6 +354,7 @@ The following table lists all variables that are exposed to modify the configura
 |VMwareTimeout                | zabbix_server_vmwaretimeout                | 10                                      |       |
 |SNMPTrapperFile              | zabbix_server_snmptrapperfile              | /tmp/zabbix_traps.tmp                   | Must match the file your trap receiver writes to |
 |StartSNMPTrapper             | zabbix_server_startsnmptrapper             | 0                                       |       |
+|HousekeepingFrequency        | zabbix_server_housekeepingfrequency        | 1                                       |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -373,7 +374,6 @@ The following table lists all variables that are exposed to modify the configura
 |HANodeName | zabbix_server_hanodename | |  |
 |HistoryCacheSize | zabbix_server_historycachesize | 16M |  |
 |HistoryIndexCacheSize | zabbix_server_historyindexcachesize | 4M |  |
-|HousekeepingFrequency | zabbix_server_housekeepingfrequency | 1 |  |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
 |ListenBacklog | zabbix_server_listenbacklog | |  |
 |LoadModule | zabbix_server_loadmodule | |  |
