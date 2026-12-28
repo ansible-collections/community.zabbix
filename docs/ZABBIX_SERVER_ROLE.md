@@ -324,6 +324,7 @@ The following table lists all variables that are exposed to modify the configura
 |ExportDir                    | zabbix_server_exportdir                    |                                         |       |
 |ExportFileSize               | zabbix_server_exportfilesize               | 1G                                      |       |
 |ExportType                   | zabbix_server_exporttype                   |                                         |       |
+|StartPollers                 | zabbix_server_startpollers                 | 5                                       |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -379,7 +380,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartLLDProcessors | zabbix_server_startlldprocessors | 2 |  |
 |StartODBCPollers | zabbix_server_startodbcpollers | 1 |  |
 |StartPingers | zabbix_server_startpingers | 1 |  |
-|StartPollers | zabbix_server_startpollers | 5 |  |
 |StartPollersUnreachable | zabbix_server_startpollersunreachable | 1 |  |
 |StartPreprocessors | zabbix_server_startpreprocessors | 3 |  |
 |StartProxyPollers | zabbix_server_startproxypollers | 1 |  |
