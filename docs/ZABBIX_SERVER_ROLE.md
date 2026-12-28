@@ -340,6 +340,7 @@ The following table lists all variables that are exposed to modify the configura
 |StartPingers                 | zabbix_server_startpingers                 | 1                                       |       |
 |StartDiscoverers             | zabbix_server_startdiscoverers             | 5                                       |       |
 |StartHTTPPollers             | zabbix_server_starthttppollers             | 1                                       |       |
+|StartTimers                  | zabbix_server_starttimers                  | 1                                       |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -389,7 +390,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartProxyPollers | zabbix_server_startproxypollers | 1 |  |
 |StartReportWriters | zabbix_server_startreportwriters | 0 |  |
 |StartSNMPTrapper | zabbix_server_startsnmptrapper | 0 |  |
-|StartTimers | zabbix_server_starttimers | 1 |  |
 |StartVMwareCollectors | zabbix_server_startvmwarecollectors | 0 |  |
 |StasAllowedIP | zabbix_server_statsallowedip | |  |
 |Timeout | zabbix_server_timeout | 3 |  |
