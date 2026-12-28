@@ -378,6 +378,7 @@ The following table lists all variables that are exposed to modify the configura
 |TmpDir                       | zabbix_server_tmpdir                       | /tmp                                    |       |
 |StartProxyPollers            | zabbix_server_startproxypollers            | 1                                       |       |
 |ProxyConfigFrequency         | zabbix_server_proxyconfigfrequency         | 10                                      |       |
+|ProxyDataFrequency           | zabbix_server_proxydatafrequency           | 1                                       |       |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
@@ -395,7 +396,6 @@ The following table lists all variables that are exposed to modify the configura
 |LoadModulePath | zabbix_server_loadmodulepath | ${libdir}/modules |  |
 |NodeAddress | zabbix_server_nodeaddress | |  |
 |ProblemHousekeepingFrequency | zabbix_server_problemhousekeepingfrequency |  |  |
-|ProxyDataFrequency | zabbix_server_proxydatafrequency | 1 |  |
 |ServiceManagerSyncFrequency | zabbix_server_servicemanagersyncfrequency | 60 |  |
 |SSLCALocation | zabbix_server_sslcalocation | |  |
 |SSLCertLocation | zabbix_server_sslcertlocation | ${datadir}/zabbix/ssl/certs |  |
