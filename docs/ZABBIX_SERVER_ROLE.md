@@ -375,6 +375,7 @@ The following table lists all variables that are exposed to modify the configura
 |Fping6Location               | zabbix_server_fping6location               | OS Specific Value                       |       |
 |SSHKeyLocation               | zabbix_server_sshkeylocation               |                                         |       |
 |LogSlowQueries               | zabbix_server_logslowqueries               | 0                                       | Milliseconds, 0 is off. Needs `zabbix_server_debuglevel` 3 or higher |
+|TmpDir                       | zabbix_server_tmpdir                       | /tmp                                    |       |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
@@ -418,7 +419,6 @@ The following table lists all variables that are exposed to modify the configura
 |TLSFrontendCertSubject | zabbix_server_tlsfrontendcertsubject | | Optional. Version 7.4 or later |
 |TLSKeyFile | zabbix_server_tlskeyfile | |  |
 |TLSListen | zabbix_server_tlslisten | | Version 7.4 or later |
-|TmpDir | zabbix_server_tmpdir | /tmp |  |
 |User | zabbix_server_user | zabbix |  |
 |Vault | zabbix_server_vault | | Version 6.2 or later  |
 |VaultDBPath | zabbix_server_vaultdbpath | |  |
