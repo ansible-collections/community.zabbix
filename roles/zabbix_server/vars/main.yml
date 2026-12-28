@@ -23,6 +23,8 @@ _zabbix_server_database_schemas:
   pgsql:
     - "{{ _zabbix_server_database_scripts_dir }}/postgresql/server.sql.gz"
 
+_zabbix_server_enc_dir: /var/lib/zabbix/enc
+
 _zabbix_server_os_key: "{{ (ansible_facts.os_family in ['RedHat', 'Suse']) | ternary(ansible_facts.os_family, ansible_facts.distribution) }}-{{ ansible_facts.distribution_major_version }}"
 _zabbix_server_valid_versions:
   Debian-13:

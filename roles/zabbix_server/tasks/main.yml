@@ -79,6 +79,46 @@
     - install
     - config
 
+- name: Create the directory for TLS files
+  file:
+    path: "{{ _zabbix_server_enc_dir }}"
+    owner: "{{ _zabbix_server_os_user }}"
+    group: "{{ _zabbix_server_os_user }}"
+    state: directory
+    mode: "0755"
+  become: true
+  when: >-
+    (zabbix_server_tlsca | default('', true) ~
+    zabbix_server_tlscert | default('', true) ~
+    zabbix_server_tlscrl | default('', true) ~
+    zabbix_server_tlskey | default('', true)) | length > 0
+  tags:
+    - config
+
+- name: Deploy TLS files
+  copy:
+    content: "{{ item.content }}"
+    dest: "{{ item.dest }}"
+    owner: "{{ _zabbix_server_os_user }}"
+    group: "{{ _zabbix_server_os_user }}"
+    mode: "0400"
+  loop:
+    - content: "{{ zabbix_server_tlsca | default('', true) }}"
+      dest: "{{ zabbix_server_tlscafile }}"
+    - content: "{{ zabbix_server_tlscert | default('', true) }}"
+      dest: "{{ zabbix_server_tlscertfile }}"
+    - content: "{{ zabbix_server_tlscrl | default('', true) }}"
+      dest: "{{ zabbix_server_tlscrlfile }}"
+    - content: "{{ zabbix_server_tlskey | default('', true) }}"
+      dest: "{{ zabbix_server_tlskeyfile }}"
+  when: item.content | length > 0
+  no_log: true
+  become: true
+  notify:
+    - zabbix-server restarted
+  tags:
+    - config
+
 - name: "Add zabbix-server scripts"
   ansible.builtin.include_tasks: "scripts.yml"
   when: ( zabbix_server_alertscripts is defined ) or

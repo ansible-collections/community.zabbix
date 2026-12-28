@@ -1000,6 +1000,45 @@ DBHost={{ zabbix_server_dbhost }}
 LoadModule={{ _loadmodule }}
 {% endfor %}
 
+####### TLS-RELATED PARAMETERS #######
+
+### Option: TLSCAFile
+#	Full pathname of a file containing the top-level CA(s) certificates for
+#	peer certificate verification.
+#
+# Mandatory: no
+# Default:
+# TLSCAFile=
+
+{{ zabbix_server_tlscafile | ternary('', '# ') }}TLSCAFile={{ zabbix_server_tlscafile }}
+
+### Option: TLSCRLFile
+#	Full pathname of a file containing revoked certificates.
+#
+# Mandatory: no
+# Default:
+# TLSCRLFile=
+
+{{ zabbix_server_tlscrlfile | ternary('', '# ') }}TLSCRLFile={{ zabbix_server_tlscrlfile }}
+
+### Option: TLSCertFile
+#	Full pathname of a file containing the server certificate or certificate chain.
+#
+# Mandatory: no
+# Default:
+# TLSCertFile=
+
+{{ zabbix_server_tlscertfile | ternary('', '# ') }}TLSCertFile={{ zabbix_server_tlscertfile }}
+
+### Option: TLSKeyFile
+#	Full pathname of a file containing the server private key.
+#
+# Mandatory: no
+# Default:
+# TLSKeyFile=
+
+{{ zabbix_server_tlskeyfile | ternary('', '# ') }}TLSKeyFile={{ zabbix_server_tlskeyfile }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -1027,22 +1066,18 @@ LoadModule={{ _loadmodule }}
 {% endif %}
 {{ (zabbix_server_startodbcpollers is defined and zabbix_server_startodbcpollers is not none) | ternary('', '# ', '# ') }}StartODBCPollers={{ zabbix_server_startodbcpollers | default('') }}
 {{ (zabbix_server_startreportwriters is defined and zabbix_server_startreportwriters is not none) | ternary('', '# ') }}StartReportWriters={{ zabbix_server_startreportwriters | default('') }}
-{{ (zabbix_server_tlscafile is defined and zabbix_server_tlscafile is not none) | ternary('', '# ') }}TLSCAFile={{ zabbix_server_tlscafile | default('') }}
-{{ (zabbix_server_tlscertfile is defined and zabbix_server_tlscertfile is not none) | ternary('', '# ') }}TLSCertFile={{ zabbix_server_tlscertfile | default('') }}
 {{ (zabbix_server_tlscipherall is defined and zabbix_server_tlscipherall is not none) | ternary('', '# ') }}TLSCipherAll={{ zabbix_server_tlscipherall | default('') }}
 {{ (zabbix_server_tlscipherall13 is defined and zabbix_server_tlscipherall13 is not none) | ternary('', '# ') }}TLSCipherAll13={{ zabbix_server_tlscipherall13 | default('') }}
 {{ (zabbix_server_tlsciphercert is defined and zabbix_server_tlsciphercert is not none) | ternary('', '# ') }}TLSCipherCert={{ zabbix_server_tlsciphercert | default('') }}
 {{ (zabbix_server_tlsciphercert13 is defined and zabbix_server_tlsciphercert13 is not none) | ternary('', '# ') }}TLSCipherCert13={{ zabbix_server_tlsciphercert13 | default('') }}
 {{ (zabbix_server_tlscipherpsk is defined and zabbix_server_tlscipherpsk is not none) | ternary('', '# ') }}TLSCipherPSK={{ zabbix_server_tlscipherpsk | default('') }}
 {{ (zabbix_server_tlscipherpsk13 is defined and zabbix_server_tlscipherpsk13 is not none) | ternary('', '# ') }}TLSCipherPSK13={{ zabbix_server_tlscipherpsk13 | default('') }}
-{{ (zabbix_server_tlscrlfile is defined and zabbix_server_tlscrlfile is not none) | ternary('', '# ') }}TLSCRLFile={{ zabbix_server_tlscrlfile | default('') }}
 {% if zabbix_server_version is version('7.4', '>=') %}
 {{ (zabbix_server_tlsfrontendaccept is defined and zabbix_server_tlsfrontendaccept is not none) | ternary('', '# ') }}TLSFrontendAccept={{ zabbix_server_tlsfrontendaccept | default('') }}
 {{ (zabbix_server_tlsfrontendcertissuer is defined and zabbix_server_tlsfrontendcertissuer is not none) | ternary('', '# ') }}TLSFrontendCertIssuer={{ zabbix_server_tlsfrontendcertissuer | default('') }}
 {{ (zabbix_server_tlsfrontendcertsubject is defined and zabbix_server_tlsfrontendcertsubject is not none) | ternary('', '# ') }}TLSFrontendCertSubject={{ zabbix_server_tlsfrontendcertsubject | default('') }}
 {{ (zabbix_server_frontendallowedip is defined and zabbix_server_frontendallowedip is not none) | ternary('', '# ') }}FrontendAllowedIP={{ zabbix_server_frontendallowedip | default('') }}
 {% endif %}
-{{ (zabbix_server_tlskeyfile is defined and zabbix_server_tlskeyfile is not none) | ternary('', '# ') }}TLSKeyFile={{ zabbix_server_tlskeyfile | default('') }}
 {% if zabbix_server_version is version('7.4', '>=') %}
 {{ (zabbix_server_tlslisten is defined and zabbix_server_tlslisten is not none) | ternary('', '# ') }}TLSListen={{ zabbix_server_tlslisten | default('') }}
 {% endif %}

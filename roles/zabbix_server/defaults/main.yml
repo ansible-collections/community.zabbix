@@ -125,6 +125,18 @@ zabbix_server_sslcalocation: ""
 zabbix_server_statsallowedip: 127.0.0.1
 zabbix_server_loadmodulepath: "{{ _zabbix_server_loadmodulepath | default('${libdir}/modules') }}"
 zabbix_server_loadmodules: "{{ zabbix_server_loadmodule is defined | ternary([zabbix_server_loadmodule], []) }}"
+
+# TLS files. Set the contents to have the role write the files, or only the
+# *file variables to use files that are already on the host.
+# zabbix_server_tlsca: "{{ lookup('file', 'ca.crt') }}"
+# zabbix_server_tlscrl: "{{ lookup('file', 'ca.crl') }}"
+# zabbix_server_tlscert: "{{ lookup('file', 'server.crt') }}"
+# zabbix_server_tlskey: "{{ lookup('file', 'server.key') }}"
+zabbix_server_tlscafile: "{{ zabbix_server_tlsca | default('') | ternary(_zabbix_server_enc_dir ~ '/zabbix_server.ca', '') }}"
+zabbix_server_tlscrlfile: "{{ zabbix_server_tlscrl | default('') | ternary(_zabbix_server_enc_dir ~ '/zabbix_server.crl', '') }}"
+zabbix_server_tlscertfile: "{{ zabbix_server_tlscert | default('') | ternary(_zabbix_server_enc_dir ~ '/zabbix_server.crt', '') }}"
+zabbix_server_tlskeyfile: "{{ zabbix_server_tlskey | default('') | ternary(_zabbix_server_enc_dir ~ '/zabbix_server.key', '') }}"
+
 zabbix_server_allowsoftwareupdatecheck: true
 zabbix_server_enableglobalscripts: false
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"

@@ -19,6 +19,7 @@ platforms:
     groups:
       - ${MY_MOLECULE_DATABASE:-mysql}
       - ${MY_MOLECULE_VERSION:-v80}
+      - tls
 
 #  # Developer example
 #  - name: zabbix-server-mysql-v80-debian13
@@ -75,6 +76,7 @@ provisioner:
     group_vars:
       all:
         ansible_connection: community.docker.docker
+        _pki_dir: "{{ lookup('env', 'MOLECULE_EPHEMERAL_DIRECTORY') }}/pki"
       v80:
         zabbix_server_version: "8.0"
       v74:
@@ -105,6 +107,11 @@ provisioner:
         zabbix_server_database_timescaledb: true
         zabbix_server_database_timescaledb_force_schema: true
         zabbix_server_dbschema: zabbix
+      # Certificates from prepare.yml
+      tls:
+        zabbix_server_tlskey: "{{ lookup('file', _pki_dir ~ '/' ~ inventory_hostname ~ '.key') }}"
+        zabbix_server_tlscert: "{{ lookup('file', _pki_dir ~ '/' ~ inventory_hostname ~ '.crt') }}"
+        zabbix_server_tlsca: "{{ lookup('file', _pki_dir ~ '/ca.crt') }}"
 
 verifier:
   name: ansible
