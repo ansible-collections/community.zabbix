@@ -364,6 +364,7 @@ The following table lists all variables that are exposed to modify the configura
 |TrendCacheSize               | zabbix_server_trendcachesize               | 4M                                      |       |
 |TrendFunctionCacheSize       | zabbix_server_trendfunctioncachesize       | 4M                                      |       |
 |ValueCacheSize               | zabbix_server_valuecachesize               | 8M                                      |       |
+|Timeout                      | zabbix_server_timeout                      | 3                                       |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -399,7 +400,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartProxyPollers | zabbix_server_startproxypollers | 1 |  |
 |StartReportWriters | zabbix_server_startreportwriters | 0 |  |
 |StasAllowedIP | zabbix_server_statsallowedip | |  |
-|Timeout | zabbix_server_timeout | 3 |  |
 |TLSCAFile | zabbix_server_tlscafile | |  |
 |TLSCertFile | zabbix_server_tlscertfile | |  |
 |TLSCipherAll | zabbix_server_tlscipherall | |  |
