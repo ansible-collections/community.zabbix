@@ -735,6 +735,19 @@ DBHost={{ zabbix_server_dbhost }}
 
 {{ zabbix_server_timeout | ternary('', '# ') }}Timeout={{ zabbix_server_timeout }}
 
+### Option: TrapperTimeout
+#	Specifies timeout in seconds for:
+#		retrieval of historical data from Zabbix proxy
+#		sending configuration data to Zabbix proxy
+#		Global script / remote command execution on Zabbix proxy / server
+#
+# Mandatory: no
+# Range: 1-300
+# Default:
+# TrapperTimeout=300
+
+{{ zabbix_server_trappertimeout | ternary('', '# ') }}TrapperTimeout={{ zabbix_server_trappertimeout }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -799,7 +812,6 @@ DBHost={{ zabbix_server_dbhost }}
 {{ (zabbix_server_tlslisten is defined and zabbix_server_tlslisten is not none) | ternary('', '# ') }}TLSListen={{ zabbix_server_tlslisten | default('') }}
 {% endif %}
 {{ (zabbix_server_tmpdir is defined and zabbix_server_tmpdir is not none) | ternary('', '# ') }}TmpDir={{ zabbix_server_tmpdir | default('') }}
-{{ (zabbix_server_trappertimeout is defined and zabbix_server_trappertimeout is not none) | ternary('', '# ') }}TrapperTimeout={{ zabbix_server_trappertimeout | default('') }}
 {{ (zabbix_server_unavailabledelay is defined and zabbix_server_unavailabledelay is not none) | ternary('', '# ') }}UnavailableDelay={{ zabbix_server_unavailabledelay | default('') }}
 {{ (zabbix_server_unreachabledelay is defined and zabbix_server_unreachabledelay is not none) | ternary('', '# ') }}UnreachableDelay={{ zabbix_server_unreachabledelay | default('') }}
 {{ (zabbix_server_unreachableperiod is defined and zabbix_server_unreachableperiod is not none) | ternary('', '# ') }}UnreachablePeriod={{ zabbix_server_unreachableperiod | default('') }}

@@ -365,6 +365,7 @@ The following table lists all variables that are exposed to modify the configura
 |TrendFunctionCacheSize       | zabbix_server_trendfunctioncachesize       | 4M                                      |       |
 |ValueCacheSize               | zabbix_server_valuecachesize               | 8M                                      |       |
 |Timeout                      | zabbix_server_timeout                      | 3                                       |       |
+|TrapperTimeout               | zabbix_server_trappertimeout               | 300                                     |       |
 |AlertScriptsPath | zabbix_server_alertscriptspath | /usr/lib/zabbix/alertscripts |  |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
@@ -415,7 +416,6 @@ The following table lists all variables that are exposed to modify the configura
 |TLSKeyFile | zabbix_server_tlskeyfile | |  |
 |TLSListen | zabbix_server_tlslisten | | Version 7.4 or later |
 |TmpDir | zabbix_server_tmpdir | /tmp |  |
-|TrapperTimeout | zabbix_server_trappertimeout | 300 |  |
 |UnavailableDelay | zabbix_server_unavailabledelay | 60 |  |
 |UnreachableDelay | zabbix_server_unreachabledelay | 15 |  |
 |UnreachablePeriod | zabbix_server_unreachableperiod | 45 |  |
