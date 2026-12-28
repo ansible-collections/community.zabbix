@@ -93,10 +93,10 @@ zabbix_server_snmptrapperfile: /tmp/zabbix_traps.tmp # /var/log/snmptrap/snmptra
 zabbix_server_startsnmptrapper: 0
 zabbix_server_housekeepingfrequency: 1
 zabbix_server_maxhousekeeperdelete: 5000
+zabbix_server_cachesize: 32M
 zabbix_server_alertscriptspath: /usr/lib/zabbix/alertscripts
 zabbix_server_allowroot: false
 zabbix_server_allowsoftwareupdatecheck: true
-zabbix_server_cachesize: 32M
 zabbix_server_enableglobalscripts: false
 zabbix_server_externalscriptspath: /usr/lib/zabbix/externalscripts
 zabbix_server_fpinglocation: "{{ _zabbix_server_fpinglocation }}"
