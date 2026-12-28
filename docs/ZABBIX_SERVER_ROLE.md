@@ -377,6 +377,7 @@ The following table lists all variables that are exposed to modify the configura
 |LogSlowQueries               | zabbix_server_logslowqueries               | 0                                       | Milliseconds, 0 is off. Needs `zabbix_server_debuglevel` 3 or higher |
 |TmpDir                       | zabbix_server_tmpdir                       | /tmp                                    |       |
 |StartProxyPollers            | zabbix_server_startproxypollers            | 1                                       |       |
+|ProxyConfigFrequency         | zabbix_server_proxyconfigfrequency         | 10                                      |       |
 |AllowRoot | zabbix_server_allowroot | `False` | `True`/`False` |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |DBTLSCAFile | zabbix_server_dbtlscafile | |  |
@@ -394,7 +395,6 @@ The following table lists all variables that are exposed to modify the configura
 |LoadModulePath | zabbix_server_loadmodulepath | ${libdir}/modules |  |
 |NodeAddress | zabbix_server_nodeaddress | |  |
 |ProblemHousekeepingFrequency | zabbix_server_problemhousekeepingfrequency |  |  |
-|ProxyConfigFrequency | zabbix_server_proxyconfigfrequency | 10 |  |
 |ProxyDataFrequency | zabbix_server_proxydatafrequency | 1 |  |
 |ServiceManagerSyncFrequency | zabbix_server_servicemanagersyncfrequency | 60 |  |
 |SSLCALocation | zabbix_server_sslcalocation | |  |
