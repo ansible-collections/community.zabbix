@@ -167,10 +167,10 @@ zabbix_server_startreportwriters: 0
 zabbix_server_webserviceurl: ""
 zabbix_server_servicemanagersyncfrequency: "{{ zabbix_server_servicemanagersyncfreqnecy | default(60) }}"
 zabbix_server_problemhousekeepingfrequency: "{{ zabbix_server_problemhousekeepingfreqnecy | default(60) }}"
+zabbix_server_startodbcpollers: 1
 zabbix_server_allowsoftwareupdatecheck: true
 zabbix_server_enableglobalscripts: false
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"
 zabbix_server_include: "{{ zabbix_server_include_dir }}/*.conf"
 zabbix_server_include_mode: "0755"
 zabbix_server_startbrowserpollers: 1
-zabbix_server_startodbcpollers: 1

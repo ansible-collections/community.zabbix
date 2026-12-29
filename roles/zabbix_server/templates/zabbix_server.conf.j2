@@ -1399,6 +1399,16 @@ LoadModule={{ _loadmodule }}
 
 {{ zabbix_server_problemhousekeepingfrequency | ternary('', '# ') }}ProblemHousekeepingFrequency={{ zabbix_server_problemhousekeepingfrequency }}
 
+## Option: StartODBCPollers
+#	Number of pre-forked ODBC poller instances.
+#
+# Mandatory: no
+# Range: 0-1000
+# Default:
+# StartODBCPollers=1
+
+{{ (zabbix_server_startodbcpollers | string | length > 0) | ternary('', '# ') }}StartODBCPollers={{ zabbix_server_startodbcpollers }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -1416,7 +1426,6 @@ LoadModule={{ _loadmodule }}
 {% if zabbix_server_version is version('7.0', '>=') %}
 {{ (zabbix_server_startbrowserpollers is defined and zabbix_server_startbrowserpollers is not none) | ternary('', '# ') }}StartBrowserPollers={{ zabbix_server_startbrowserpollers | default('') }}
 {% endif %}
-{{ (zabbix_server_startodbcpollers is defined and zabbix_server_startodbcpollers is not none) | ternary('', '# ', '# ') }}StartODBCPollers={{ zabbix_server_startodbcpollers | default('') }}
 {% if zabbix_server_version is version('7.0', '>=') %}
 {{ (zabbix_server_webdriverurl is defined and zabbix_server_webdriverurl is not none) | ternary('', '# ') }}WebDriverURL={{ zabbix_server_webdriverurl | default('') }}
 {% endif %}
