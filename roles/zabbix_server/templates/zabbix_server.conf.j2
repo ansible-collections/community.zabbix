@@ -1369,6 +1369,16 @@ LoadModule={{ _loadmodule }}
 
 {{ zabbix_server_startreportwriters | ternary('', '# ') }}StartReportWriters={{ zabbix_server_startreportwriters }}
 
+### Option: WebServiceURL
+#	URL to Zabbix web service, used to perform web related tasks.
+#	Example: http://localhost:10053/report
+#
+# Mandatory: no
+# Default:
+# WebServiceURL=
+
+{{ zabbix_server_webserviceurl | ternary('', '# ') }}WebServiceURL={{ zabbix_server_webserviceurl }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -1392,4 +1402,3 @@ LoadModule={{ _loadmodule }}
 {% if zabbix_server_version is version('7.0', '>=') %}
 {{ (zabbix_server_webdriverurl is defined and zabbix_server_webdriverurl is not none) | ternary('', '# ') }}WebDriverURL={{ zabbix_server_webdriverurl | default('') }}
 {% endif %}
-{{ (zabbix_server_webserviceurl is defined and zabbix_server_webserviceurl is not none) | ternary('', '# ') }}WebServiceURL={{ zabbix_server_webserviceurl | default('') }}

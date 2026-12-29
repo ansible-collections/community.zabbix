@@ -164,6 +164,7 @@ zabbix_server_vaultdbpath: ""
 zabbix_server_vaulttlscertfile: ""
 zabbix_server_vaulttlskeyfile: ""
 zabbix_server_startreportwriters: 0
+zabbix_server_webserviceurl: ""
 zabbix_server_allowsoftwareupdatecheck: true
 zabbix_server_enableglobalscripts: false
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"
