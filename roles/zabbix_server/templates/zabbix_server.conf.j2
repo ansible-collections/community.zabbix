@@ -1431,6 +1431,17 @@ LoadModule={{ _loadmodule }}
 # AllowSoftwareUpdateCheck=1
 
 {{ (zabbix_server_allowsoftwareupdatecheck | string | length > 0) | ternary('', '# ') }}AllowSoftwareUpdateCheck={{ zabbix_server_allowsoftwareupdatecheck | ternary('1', '0') }}
+
+### Option: SMSDevices
+#	List of comma delimited modem files allowed to use Zabbix server
+#       SMS sending not possible if this parameter is not set
+#	Example: SMSDevices=/dev/ttyUSB0,/dev/ttyUSB1
+#
+# Mandatory: no
+# Default:
+# SMSDevices=
+
+{{ zabbix_server_smsdevices | ternary('', '# ') }}SMSDevices={{ zabbix_server_smsdevices }}
 {% endif %}
 
 # This configuration file is "minimalized", which means all the original comments 
