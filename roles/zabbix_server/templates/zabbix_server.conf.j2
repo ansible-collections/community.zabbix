@@ -1531,8 +1531,20 @@ LoadModule={{ _loadmodule }}
 {{ zabbix_server_bridgeadapterurl | ternary('', '# ') }}BridgeAdapterURL={{ zabbix_server_bridgeadapterurl }}
 {% endif %}
 
-# This configuration file is "minimalized", which means all the original comments 
-# are removed. The full documentation for your Zabbix Server can be found here:
-# https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
+####### Additional configuration files  #######
 
-{{ (zabbix_server_include is defined and zabbix_server_include is not none) | ternary('', '# ') }}Include={{ zabbix_server_include | default('') }}
+### Option: Include
+#	You may include individual files or all files in a directory in the configuration file.
+#	Installing Zabbix will create include directory in /usr/local/etc, unless modified during the compile time.
+#
+# Mandatory: no
+# Default:
+# Include=
+
+{% for _include in zabbix_server_includes %}
+Include={{ _include }}
+{% endfor %}
+
+# Include=/usr/local/etc/zabbix_server.general.conf
+# Include=/usr/local/etc/zabbix_server.conf.d/
+# Include=/usr/local/etc/zabbix_server.conf.d/*.conf

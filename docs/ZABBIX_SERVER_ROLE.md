@@ -127,7 +127,7 @@ The following is an overview of all available configuration default for this rol
 * `zabbix_server_conf_file`: Default: `/etc/zabbix/zabbix_server.conf`. The absolute path for the Zabbix server configuration file.
 * `zabbix_server_conf_mode`: Default: `0640`. The "mode" for the Zabbix server configuration file.
 * `zabbix_server_user`: Default: `zabbix`. The OS user the server runs as. This user, and the group with the same name, own the files the role writes.
-* `zabbix_server_include_mode`: Default: `0755`. The "mode" for the directory configured with `zabbix_server_include`.
+* `zabbix_server_include_mode`: Default: `0755`. The "mode" for the directory configured with `zabbix_server_include_dir`.
 
 ### Database specific
 
@@ -448,7 +448,7 @@ The following table lists all variables that are exposed to modify the configura
 |StartBrowserPollers          | zabbix_server_startbrowserpollers          | 1                                       | v7.0+ |
 |EnableMobileDevices          | zabbix_server_enablemobiledevices          | `true`                                  | v8.0+ |
 |BridgeAdapterURL             | zabbix_server_bridgeadapterurl             |                                         | v8.0+ |
-|Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
+|Include                      | zabbix_server_includes                     | [`/etc/zabbix/zabbix_server.d/*.conf`]  | list  |
 
 ## Tags
 
