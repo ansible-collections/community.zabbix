@@ -443,8 +443,8 @@ The following table lists all variables that are exposed to modify the configura
 |SMSDevices                   | zabbix_server_smsdevices                   |                                         | v7.0+ |
 |ListenBacklog                | zabbix_server_listenbacklog                |                                         |       |
 |HANodeName                   | zabbix_server_hanodename                   |                                         |       |
+|NodeAddress                  | zabbix_server_nodeaddress                  |                                         |       |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
-|NodeAddress | zabbix_server_nodeaddress | |  |
 |StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
 |WebDriverURL | zabbix_server_webdriverurl | | Version 7.0 or later |
 
