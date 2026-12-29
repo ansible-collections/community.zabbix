@@ -192,7 +192,7 @@ Set credentials and TLS files in the provider dictionary. Source IP, CA location
 
 Use a ClickHouse version that meets the [Zabbix requirements for a telemetry data source](https://www.zabbix.com/documentation/8.0/en/manual/installation/requirements).
 
-* `zabbix_server_telemetryprovider`: List containing zero or one provider dictionary configuring `TelemetryProvider`. Default: `[]`, which leaves Zabbix using the global data source configured in **Administration > Data source**. Set `provider: clickhouse` and define `url`, connection, TLS or Vault options using their names in the [server documentation](https://www.zabbix.com/documentation/8.0/en/manual/concepts/server/server_params#telemetryprovider). Every key except `provider` is rendered as an option in alphabetical order, exactly as given: write values the way Zabbix expects them (for example `ssl_verify_peer: 0`). Numbers are rendered unquoted, and strings are quoted with `"` and `\` escaped.
+* `zabbix_server_telemetryprovider`: Provider dictionary configuring `TelemetryProvider`. Default: `{}`, which leaves Zabbix using the global data source configured in **Administration > Data source**. Set `provider: clickhouse` and define `url`, connection, TLS or Vault options using their names in the [server documentation](https://www.zabbix.com/documentation/8.0/en/manual/concepts/server/server_params#telemetryprovider). Every key except `provider` is rendered as an option in alphabetical order, exactly as given: write values the way Zabbix expects them (for example `ssl_verify_peer: 0`). Numbers are rendered unquoted, and strings are quoted with `"` and `\` escaped.
 * `zabbix_server_starttelemetryquerypollers`: Number of telemetry query pollers. Default: `1`. Set to `0` to disable these pollers.
 
 ```yaml
@@ -201,11 +201,11 @@ Use a ClickHouse version that meets the [Zabbix requirements for a telemetry dat
     - role: community.zabbix.zabbix_server
       zabbix_server_version: "8.0"
       zabbix_server_telemetryprovider:
-        - provider: clickhouse
-          url: https://clickhouse.example.com:8443
-          db: zabbixapm
-          username: zabbix
-          password: "{{ clickhouse_password }}"
+        provider: clickhouse
+        url: https://clickhouse.example.com:8443
+        db: zabbixapm
+        username: zabbix
+        password: "{{ clickhouse_password }}"
       zabbix_server_starttelemetryquerypollers: 2
 ```
 
@@ -396,7 +396,7 @@ The following table lists all variables that are exposed to modify the configura
 |HistoryStorageTypes          | zabbix_server_historystoragetypes          | uint,dbl,str,log,text                   | v8.0+ adds `,json` |
 |HistoryStorageDateIndex      | zabbix_server_historystoragedateindex      | `false`                                 | bool  |
 |HistoryProvider              | zabbix_server_historyproviders             | `[]`                                    | list, v8.0+ |
-|TelemetryProvider            | zabbix_server_telemetryprovider            | `[]`                                    | list, v8.0+ |
+|TelemetryProvider            | zabbix_server_telemetryprovider            | `{}`                                    | dict, v8.0+ |
 |ExportDir                    | zabbix_server_exportdir                    |                                         |       |
 |ExportFileSize               | zabbix_server_exportfilesize               | 1G                                      |       |
 |ExportType                   | zabbix_server_exporttype                   |                                         |       |

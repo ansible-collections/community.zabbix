@@ -12,13 +12,11 @@
   tags:
     - database
 
-- name: Initialize telemetry providers
-  ansible.builtin.include_tasks: "initialize-providers-{{ _backend.provider }}.yml"
-  loop: "{{ zabbix_server_telemetryprovider | selectattr('provider', 'in', _zabbix_server_providers_with_tasks_file) }}"
-  loop_control:
-    loop_var: _backend
-    label: "{{ _backend.provider }}: {{ _backend.url | default('') }}"
+- name: Initialize telemetry provider
+  when: _backend.provider | default('') in _zabbix_server_providers_with_tasks_file
+  include_tasks: "initialize-providers-{{ _backend.provider }}.yml"
   vars:
+    _backend: "{{ zabbix_server_telemetryprovider }}"
     _provider_kind: telemetry
   tags:
     - database

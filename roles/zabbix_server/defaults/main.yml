@@ -62,7 +62,7 @@ zabbix_server_historystorageurl: ""
 zabbix_server_historystoragetypes: uint,dbl,str,log,text{% if zabbix_server_version is version('8.0', '>=') %},json{% endif %}
 zabbix_server_historystoragedateindex: false
 zabbix_server_historyproviders: []
-zabbix_server_telemetryprovider: []
+zabbix_server_telemetryprovider: {}
 zabbix_server_exportdir: ""
 zabbix_server_exportfilesize: 1G
 zabbix_server_exporttype: ""

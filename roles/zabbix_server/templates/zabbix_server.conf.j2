@@ -266,9 +266,12 @@ HistoryProvider={{ provider.provider }};value_types={{ provider.value_types | jo
 # Default:
 # TelemetryProvider=
 
-{% for provider in zabbix_server_telemetryprovider %}
-TelemetryProvider={{ provider.provider }}{% for name, value in provider | dictsort if name != 'provider' %}{{ loop.first | ternary(';', ',') }}{{ name }}={{ value | to_json(ensure_ascii=false) }}{% endfor +%}
-{% endfor %}
+{% if zabbix_server_telemetryprovider %}
+TelemetryProvider={{ zabbix_server_telemetryprovider.provider }};
+{%- for (name, value) in (zabbix_server_telemetryprovider | dictsort) if (name != 'provider') %}
+{{ name }}={{ value | to_json(ensure_ascii=false) }}{{ ',' if not loop.last }}
+{%- endfor +%}
+{% endif %}
 {% endif %}
 
 ### Option: ExportDir
