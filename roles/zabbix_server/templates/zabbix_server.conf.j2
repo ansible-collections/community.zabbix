@@ -1409,15 +1409,25 @@ LoadModule={{ _loadmodule }}
 
 {{ (zabbix_server_startodbcpollers | string | length > 0) | ternary('', '# ') }}StartODBCPollers={{ zabbix_server_startodbcpollers }}
 
+{% if zabbix_server_version is version('7.0', '>=') %}
+### Option: EnableGlobalScripts
+#    Enable global scripts on Zabbix server.
+#       0 - disable
+#       1 - enable
+#
+# Mandatory: no
+# Default:
+# EnableGlobalScripts=1
+
+{{ (zabbix_server_enableglobalscripts | string | length > 0) | ternary('', '# ') }}EnableGlobalScripts={{ zabbix_server_enableglobalscripts | ternary('1', '0') }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
 
 {% if zabbix_server_version is version('7.0', '>=') %}
 {{ (zabbix_server_allowsoftwareupdatecheck is defined and zabbix_server_allowsoftwareupdatecheck is not none) | ternary('', '# ') }}AllowSoftwareUpdateCheck={{ zabbix_server_allowsoftwareupdatecheck | default (true) | ternary('1', '0') }}
-{% endif %}
-{% if zabbix_server_version is version('7.0', '>=') %}
-{{ (zabbix_server_enableglobalscripts is defined and zabbix_server_enableglobalscripts is not none) | ternary('', '# ') }}EnableGlobalScripts={{ zabbix_server_enableglobalscripts | default (false) | ternary('1', '0') }}
 {% endif %}
 {{ (zabbix_server_hanodename is defined and zabbix_server_hanodename is not none) | ternary('', '# ') }}HANodeName={{ zabbix_server_hanodename | default('') }}
 {{ (zabbix_server_include is defined and zabbix_server_include is not none) | ternary('', '# ') }}Include={{ zabbix_server_include | default('') }}
