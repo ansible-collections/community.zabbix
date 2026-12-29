@@ -433,6 +433,7 @@ The following table lists all variables that are exposed to modify the configura
 |VaultDBPath                  | zabbix_server_vaultdbpath                  |                                         |       |
 |VaultTLSCertFile             | zabbix_server_vaulttlscertfile             |                                         | v6.2+ |
 |VaultTLSKeyFile              | zabbix_server_vaulttlskeyfile              |                                         | v6.2+ |
+|StartReportWriters           | zabbix_server_startreportwriters           | 0                                       |       |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |EnableGlobalScripts | zabbix_server_enableglobalscripts | `False` | `True`/`False` Version 7.0 or later |
 |HANodeName | zabbix_server_hanodename | |  |
@@ -443,7 +444,6 @@ The following table lists all variables that are exposed to modify the configura
 |ServiceManagerSyncFrequency | zabbix_server_servicemanagersyncfrequency | 60 |  |
 |StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
 |StartODBCPollers | zabbix_server_startodbcpollers | 1 |  |
-|StartReportWriters | zabbix_server_startreportwriters | 0 |  |
 |WebDriverURL | zabbix_server_webdriverurl | | Version 7.0 or later |
 |WebServiceURL | zabbix_server_webserviceurl | |  |
 
