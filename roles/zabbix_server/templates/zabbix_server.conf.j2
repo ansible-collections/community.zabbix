@@ -1379,6 +1379,16 @@ LoadModule={{ _loadmodule }}
 
 {{ zabbix_server_webserviceurl | ternary('', '# ') }}WebServiceURL={{ zabbix_server_webserviceurl }}
 
+### Option: ServiceManagerSyncFrequency
+#	How often Zabbix will synchronize configuration of a service manager (in seconds).
+#
+# Mandatory: no
+# Range: 1-3600
+# Default:
+# ServiceManagerSyncFrequency=60
+
+{{ zabbix_server_servicemanagersyncfrequency | ternary('', '# ') }}ServiceManagerSyncFrequency={{ zabbix_server_servicemanagersyncfrequency }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -1394,7 +1404,6 @@ LoadModule={{ _loadmodule }}
 {{ (zabbix_server_listenbacklog is defined and zabbix_server_listenbacklog is not none) | ternary('', '# ') }}ListenBacklog={{ zabbix_server_listenbacklog | default('') }}
 {{ (zabbix_server_nodeaddress is defined and zabbix_server_nodeaddress is not none) | ternary('', '# ') }}NodeAddress={{ zabbix_server_nodeaddress | default('') }}
 {{ (zabbix_server_problemhousekeepingfreqnecy is defined and zabbix_server_problemhousekeepingfreqnecy is not none) | ternary('', '# ') }}ProblemHousekeepingFrequency={{ zabbix_server_problemhousekeepingfreqnecy | default('') }}
-{{ (zabbix_server_servicemanagersyncfreqnecy is defined and zabbix_server_servicemanagersyncfreqnecy is not none) | ternary('', '# ') }}ServiceManagerSyncFrequency={{ zabbix_server_servicemanagersyncfreqnecy | default('') }}
 {% if zabbix_server_version is version('7.0', '>=') %}
 {{ (zabbix_server_startbrowserpollers is defined and zabbix_server_startbrowserpollers is not none) | ternary('', '# ') }}StartBrowserPollers={{ zabbix_server_startbrowserpollers | default('') }}
 {% endif %}
