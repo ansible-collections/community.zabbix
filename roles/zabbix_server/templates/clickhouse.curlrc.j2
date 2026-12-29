@@ -5,9 +5,9 @@ max-time = 60
 {% if _backend.username is defined %}
 user = {{ (_backend.username ~ ':' ~ _backend.password | default('')) | to_json(ensure_ascii=false) }}
 {% endif %}
-{% if not (_backend.ssl_verify_peer | default(1) | int or _backend.ssl_verify_host | default(1) | int) %}
+{% if not _clickhouse_validate_certs %}
 insecure
 {% endif %}
-{% if _backend.ssl_ca_location | default(zabbix_server_sslcalocation) %}
-capath = {{ _backend.ssl_ca_location | default(zabbix_server_sslcalocation) | to_json }}
+{% if _clickhouse_ca_location %}
+capath = {{ _clickhouse_ca_location | to_json }}
 {% endif %}
