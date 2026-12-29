@@ -442,7 +442,7 @@ The following table lists all variables that are exposed to modify the configura
 |AllowSoftwareUpdateCheck     | zabbix_server_allowsoftwareupdatecheck     | `true`                                  | v7.0+ |
 |SMSDevices                   | zabbix_server_smsdevices                   |                                         | v7.0+ |
 |ListenBacklog                | zabbix_server_listenbacklog                |                                         |       |
-|HANodeName | zabbix_server_hanodename | |  |
+|HANodeName                   | zabbix_server_hanodename                   |                                         |       |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
 |NodeAddress | zabbix_server_nodeaddress | |  |
 |StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
