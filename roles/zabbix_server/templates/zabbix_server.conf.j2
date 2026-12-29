@@ -1483,14 +1483,31 @@ LoadModule={{ _loadmodule }}
 
 {{ zabbix_server_nodeaddress | ternary('', '# ') }}NodeAddress={{ zabbix_server_nodeaddress }}
 
+{% if zabbix_server_version is version('7.0', '>=') %}
+####### Browser monitoring #######
+
+### Option: WebDriverURL
+#	WebDriver interface HTTP[S] URL. For example http://localhost:4444 used with Selenium WebDriver standalone server.
+#
+# Mandatory: no
+# Default:
+# WebDriverURL=
+
+{{ zabbix_server_webdriverurl | ternary('', '# ') }}WebDriverURL={{ zabbix_server_webdriverurl }}
+
+### Option: StartBrowserPollers
+#	Number of pre-forked instances of browser item pollers.
+#
+# Mandatory: no
+# Range: 0-1000
+# Default:
+# StartBrowserPollers=1
+
+{{ (zabbix_server_startbrowserpollers | string | length > 0) | ternary('', '# ') }}StartBrowserPollers={{ zabbix_server_startbrowserpollers }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
 
 {{ (zabbix_server_include is defined and zabbix_server_include is not none) | ternary('', '# ') }}Include={{ zabbix_server_include | default('') }}
-{% if zabbix_server_version is version('7.0', '>=') %}
-{{ (zabbix_server_startbrowserpollers is defined and zabbix_server_startbrowserpollers is not none) | ternary('', '# ') }}StartBrowserPollers={{ zabbix_server_startbrowserpollers | default('') }}
-{% endif %}
-{% if zabbix_server_version is version('7.0', '>=') %}
-{{ (zabbix_server_webdriverurl is defined and zabbix_server_webdriverurl is not none) | ternary('', '# ') }}WebDriverURL={{ zabbix_server_webdriverurl | default('') }}
-{% endif %}

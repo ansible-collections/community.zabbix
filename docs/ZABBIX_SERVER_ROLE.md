@@ -444,9 +444,9 @@ The following table lists all variables that are exposed to modify the configura
 |ListenBacklog                | zabbix_server_listenbacklog                |                                         |       |
 |HANodeName                   | zabbix_server_hanodename                   |                                         |       |
 |NodeAddress                  | zabbix_server_nodeaddress                  |                                         |       |
+|WebDriverURL                 | zabbix_server_webdriverurl                 |                                         | v7.0+ |
+|StartBrowserPollers          | zabbix_server_startbrowserpollers          | 1                                       | v7.0+ |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
-|StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
-|WebDriverURL | zabbix_server_webdriverurl | | Version 7.0 or later |
 
 ## Tags
 
