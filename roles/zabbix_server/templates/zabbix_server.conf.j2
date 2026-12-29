@@ -1420,15 +1420,23 @@ LoadModule={{ _loadmodule }}
 # EnableGlobalScripts=1
 
 {{ (zabbix_server_enableglobalscripts | string | length > 0) | ternary('', '# ') }}EnableGlobalScripts={{ zabbix_server_enableglobalscripts | ternary('1', '0') }}
+
+# Option: AllowSoftwareUpdateCheck
+#       Allow Zabbix UI to receive information about software updates from zabbix.com
+#       0 - disable software update checks
+#       1 - enable software update checks
+#
+# Mandatory: no
+# Default:
+# AllowSoftwareUpdateCheck=1
+
+{{ (zabbix_server_allowsoftwareupdatecheck | string | length > 0) | ternary('', '# ') }}AllowSoftwareUpdateCheck={{ zabbix_server_allowsoftwareupdatecheck | ternary('1', '0') }}
 {% endif %}
 
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
 
-{% if zabbix_server_version is version('7.0', '>=') %}
-{{ (zabbix_server_allowsoftwareupdatecheck is defined and zabbix_server_allowsoftwareupdatecheck is not none) | ternary('', '# ') }}AllowSoftwareUpdateCheck={{ zabbix_server_allowsoftwareupdatecheck | default (true) | ternary('1', '0') }}
-{% endif %}
 {{ (zabbix_server_hanodename is defined and zabbix_server_hanodename is not none) | ternary('', '# ') }}HANodeName={{ zabbix_server_hanodename | default('') }}
 {{ (zabbix_server_include is defined and zabbix_server_include is not none) | ternary('', '# ') }}Include={{ zabbix_server_include | default('') }}
 {{ (zabbix_server_listenbacklog is defined and zabbix_server_listenbacklog is not none) | ternary('', '# ') }}ListenBacklog={{ zabbix_server_listenbacklog | default('') }}

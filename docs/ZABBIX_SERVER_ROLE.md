@@ -439,7 +439,7 @@ The following table lists all variables that are exposed to modify the configura
 |ProblemHousekeepingFrequency | zabbix_server_problemhousekeepingfrequency | 60                                      |       |
 |StartODBCPollers             | zabbix_server_startodbcpollers             | 1                                       |       |
 |EnableGlobalScripts          | zabbix_server_enableglobalscripts          | `false`                                 | v7.0+ |
-|AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
+|AllowSoftwareUpdateCheck     | zabbix_server_allowsoftwareupdatecheck     | `true`                                  | v7.0+ |
 |HANodeName | zabbix_server_hanodename | |  |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
 |ListenBacklog | zabbix_server_listenbacklog | |  |
