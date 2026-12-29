@@ -103,7 +103,7 @@
           changed_when: false
 
         - name: Assert configured history and telemetry tables exist
-          ansible.builtin.assert:
+          assert:
             that:
               - (_expected_history_tables + _expected_otel_tables) is subset(_clickhouse_tables.stdout_lines)
               - _sql_history_tables | intersect(_clickhouse_tables.stdout_lines) | length == 0

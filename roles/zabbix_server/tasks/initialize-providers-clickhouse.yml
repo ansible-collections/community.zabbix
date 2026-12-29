@@ -7,12 +7,12 @@
     _clickhouse_all_schemas: "{{ _zabbix_server_clickhouse_schemas[_provider_kind] }}"
     _clickhouse_desired_types: "{{ _backend.value_types | default(_clickhouse_all_schemas | map(attribute='type') | list) }}"
     _clickhouse_desired_schemas: "{{ _clickhouse_all_schemas | selectattr('type', 'in', _clickhouse_desired_types) | list }}"
+    _clickhouse_missing_schemas: "{{ _clickhouse_desired_schemas | rejectattr('tables', 'subset', _zabbix_server_clickhouse_tables.stdout_lines) | list }}"
   block:
     # The packaged Zabbix schema scripts are Bash programs that invoke curl.
     - name: ClickHouse | Install schema script dependencies
-      ansible.builtin.package:
+      package:
         name: "{{ _zabbix_server_clickhouse_dependencies }}"
-        state: present
       environment:
         http_proxy: "{{ zabbix_http_proxy | default('') }}"
         https_proxy: "{{ zabbix_https_proxy | default('') }}"
@@ -24,7 +24,7 @@
 
     # Table checks and schema scripts read connection options from $CURL_HOME/.curlrc.
     - name: ClickHouse | Create temporary curl home
-      ansible.builtin.tempfile:
+      tempfile:
         state: directory
         prefix: zabbix-clickhouse-
       register: _zabbix_server_clickhouse_home
@@ -32,7 +32,7 @@
       changed_when: false
 
     - name: ClickHouse | Write curl configuration
-      ansible.builtin.template:
+      template:
         src: clickhouse.curlrc.j2
         dest: "{{ _zabbix_server_clickhouse_home.path }}/.curlrc"
         mode: '0600'
@@ -42,25 +42,18 @@
 
     # Use the same curl configuration for table checks and the packaged scripts.
     - name: ClickHouse | Get existing tables  # noqa: command-instead-of-module
-      ansible.builtin.command:
-        argv:
-          - curl
-          - "{{ _backend.url }}"
-          - --data-binary
-          - "SELECT name FROM system.tables WHERE database = '{{ _backend.db }}' FORMAT TSV"
+      command:
+        cmd: >-
+          curl {{ _backend.url }}
+          --data-binary "SELECT name FROM system.tables WHERE database = '{{ _backend.db }}' FORMAT TSV"
       environment:
         CURL_HOME: "{{ _zabbix_server_clickhouse_home.path }}"
       register: _zabbix_server_clickhouse_tables
       check_mode: false
       changed_when: false
 
-    - name: ClickHouse | Determine missing schemas
-      ansible.builtin.set_fact:
-        _clickhouse_missing_schemas: >-
-          {{ _clickhouse_desired_schemas | rejectattr('tables', 'subset', _zabbix_server_clickhouse_tables.stdout_lines) | list }}
-
     - name: ClickHouse | Report missing schemas in check mode
-      ansible.builtin.debug:
+      debug:
         msg: "Would import ClickHouse schema: {{ item.script }}"
       loop: "{{ _clickhouse_missing_schemas }}"
       loop_control:
@@ -69,14 +62,11 @@
       when: ansible_check_mode
 
     - name: ClickHouse | Import missing schemas
-      ansible.builtin.command:
-        argv:
-          - bash
-          - "{{ _zabbix_server_database_scripts_dir }}/clickhouse/{{ item.script }}"
-          - --server
-          - "{{ _backend.url }}"
-          - --db
-          - "{{ _backend.db }}"
+      command:
+        cmd: >-
+          {{ _zabbix_server_database_scripts_dir }}/clickhouse/{{ item.script }}
+          --server {{ _backend.url }}
+          --db {{ _backend.db }}
       environment:
         CURL_HOME: "{{ _zabbix_server_clickhouse_home.path }}"
       loop: "{{ _clickhouse_missing_schemas }}"
@@ -90,7 +80,7 @@
 
   always:
     - name: ClickHouse | Remove temporary curl home
-      ansible.builtin.file:
+      file:
         path: "{{ _zabbix_server_clickhouse_home.path }}"
         state: absent
       when: _zabbix_server_clickhouse_home.path is defined
