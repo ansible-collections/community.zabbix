@@ -154,6 +154,15 @@ zabbix_server_dbtlscertfile: ""
 zabbix_server_dbtlskeyfile: ""
 zabbix_server_dbtlscipher: ""
 zabbix_server_dbtlscipher13: ""
+zabbix_server_vault: ""
+zabbix_server_vaultapproleid: ""
+zabbix_server_vaultappsecretid: ""
+zabbix_server_vaulttoken: ""
+zabbix_server_vaulturl: https://127.0.0.1:8200
+zabbix_server_vaultprefix: ""
+zabbix_server_vaultdbpath: ""
+zabbix_server_vaulttlscertfile: ""
+zabbix_server_vaulttlskeyfile: ""
 zabbix_server_allowsoftwareupdatecheck: true
 zabbix_server_enableglobalscripts: false
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"
@@ -163,4 +172,3 @@ zabbix_server_servicemanagersyncfrequency: 60
 zabbix_server_startbrowserpollers: 1
 zabbix_server_startodbcpollers: 1
 zabbix_server_startreportwriters: 0
-zabbix_server_vaulturl: https://127.0.0.1:8200

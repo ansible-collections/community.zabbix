@@ -424,6 +424,15 @@ The following table lists all variables that are exposed to modify the configura
 |DBTLSKeyFile                 | zabbix_server_dbtlskeyfile                 |                                         |       |
 |DBTLSCipher                  | zabbix_server_dbtlscipher                  |                                         |       |
 |DBTLSCipher13                | zabbix_server_dbtlscipher13                |                                         |       |
+|Vault                        | zabbix_server_vault                        |                                         | v6.2+ |
+|VaultAppRoleID               | zabbix_server_vaultapproleid               |                                         | v8.0+, cannot be combined with `zabbix_server_vaulttoken` |
+|VaultAppSecretID             | zabbix_server_vaultappsecretid             |                                         | v8.0+ |
+|VaultToken                   | zabbix_server_vaulttoken                   |                                         |       |
+|VaultURL                     | zabbix_server_vaulturl                     | https://127.0.0.1:8200                  |       |
+|VaultPrefix                  | zabbix_server_vaultprefix                  |                                         | v7.0+ |
+|VaultDBPath                  | zabbix_server_vaultdbpath                  |                                         |       |
+|VaultTLSCertFile             | zabbix_server_vaulttlscertfile             |                                         | v6.2+ |
+|VaultTLSKeyFile              | zabbix_server_vaulttlskeyfile              |                                         | v6.2+ |
 |AllowSoftwareUpdateCheck | zabbix_server_allowsoftwareupdatecheck | `True` | `True`/`False` Version 7.0 or later |
 |EnableGlobalScripts | zabbix_server_enableglobalscripts | `False` | `True`/`False` Version 7.0 or later |
 |HANodeName | zabbix_server_hanodename | |  |
@@ -435,13 +444,6 @@ The following table lists all variables that are exposed to modify the configura
 |StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
 |StartODBCPollers | zabbix_server_startodbcpollers | 1 |  |
 |StartReportWriters | zabbix_server_startreportwriters | 0 |  |
-|Vault | zabbix_server_vault | | Version 6.2 or later  |
-|VaultDBPath | zabbix_server_vaultdbpath | |  |
-|VaultPrefix | zabbix_server_vaultdbprefix | | Version 7.0 or later |
-|VaultTLSCertFile | zabbix_server_vaulttlscertfile | | Version 6.4 or later |
-|VaultTLSKeyFile | zabbix_server_vaulttlskeyfile | | Version 6.4 or later |
-|VaultToken | zabbix_server_vaulttoken | |  |
-|VaultURL | zabbix_server_vaulturl | https://127.0.0.1:8200 |  |
 |WebDriverURL | zabbix_server_webdriverurl | | Version 7.0 or later |
 |WebServiceURL | zabbix_server_webserviceurl | |  |
 

@@ -1243,6 +1243,122 @@ LoadModule={{ _loadmodule }}
 
 {{ zabbix_server_dbtlscipher13 | ternary('', '# ') }}DBTLSCipher13={{ zabbix_server_dbtlscipher13 }}
 
+{% if zabbix_server_version is version('6.2', '>=') %}
+### Option: Vault
+#	Specifies vault:
+#		HashiCorp - HashiCorp KV Secrets Engine - Version 2
+#		CyberArk  - CyberArk Central Credential Provider
+#
+# Mandatory: no
+# Default:
+# Vault=HashiCorp
+
+{{ zabbix_server_vault | ternary('', '# ') }}Vault={{ zabbix_server_vault }}
+{% endif %}
+
+{% if zabbix_server_version is version('8.0', '>=') %}
+### Option: VaultAppRoleID
+#	Vault AppRole ID
+#	If set, enables AppRole authentication. Cannot be used with VaultToken.
+#	Supported only for HashiCorp vault.
+#
+# Mandatory: no
+# Default:
+# VaultAppRoleID=
+
+{{ zabbix_server_vaultapproleid | ternary('', '# ') }}VaultAppRoleID={{ zabbix_server_vaultapproleid }}
+
+### Option: VaultAppSecretID
+#	Vault AppRole secret ID.
+#	Supported only for HashiCorp vault.
+#
+# Mandatory: no
+# Default:
+# VaultAppSecretID=
+
+{{ zabbix_server_vaultappsecretid | ternary('', '# ') }}VaultAppSecretID={{ zabbix_server_vaultappsecretid }}
+{% endif %}
+
+### Option: VaultToken
+#	Vault authentication token that should have been generated exclusively for Zabbix server with read only permission
+#	to paths specified in Vault macros and read only permission to path specified in optional VaultDBPath
+#	configuration parameter.
+#	It is an error if VaultToken and VAULT_TOKEN environment variable are defined at the same time.
+#	Cannot be used with VaultAppRoleID.
+#	Supported only for HashiCorp vault.
+#
+# Mandatory: no
+# Default:
+# VaultToken=
+
+{{ zabbix_server_vaulttoken | ternary('', '# ') }}VaultToken={{ zabbix_server_vaulttoken }}
+
+### Option: VaultURL
+#	Vault server HTTP[S] URL. System-wide CA certificates directory will be used if SSLCALocation is not specified.
+#
+# Mandatory: no
+# Default:
+# VaultURL=https://127.0.0.1:8200
+
+{{ zabbix_server_vaulturl | ternary('', '# ') }}VaultURL={{ zabbix_server_vaulturl }}
+
+{% if zabbix_server_version is version('7.0', '>=') %}
+### Option: VaultPrefix
+#	Custom prefix for Vault path or query depending on the Vault.
+#	Most suitable defaults will be used if not specified.
+#	Note that 'data' is automatically appended after mountpoint for HashiCorp if VaultPrefix is not specified.
+#	Example prefix for HashiCorp:
+#		/v1/secret/data/zabbix/
+#	Example prefix for CyberArk:
+#		/AIMWebService/api/Accounts?
+# Mandatory: no
+# Default:
+# VaultPrefix=
+
+{{ zabbix_server_vaultprefix | ternary('', '# ') }}VaultPrefix={{ zabbix_server_vaultprefix }}
+{% endif %}
+
+### Option: VaultDBPath
+#	Vault path or query depending on the Vault from where credentials for database will be retrieved by keys.
+#	Keys used for HashiCorp are 'password' and 'username'.
+#		Example path with VaultPrefix=/v1/secret/data/zabbix/:
+#		database
+#		Example path without VaultPrefix:
+#			secret/zabbix/database
+#	Keys used for CyberArk are 'Content' and 'UserName'.
+#	Example query:
+#			AppID=zabbix_server&Query=Safe=passwordSafe;Object=zabbix_server_database
+#	This option can only be used if DBUser and DBPassword are not specified.
+#
+# Mandatory: no
+# Default:
+# VaultDBPath=
+
+{{ zabbix_server_vaultdbpath | ternary('', '# ') }}VaultDBPath={{ zabbix_server_vaultdbpath }}
+
+{% if zabbix_server_version is version('6.2', '>=') %}
+### Option: VaultTLSCertFile
+#	Name of the SSL certificate file used for client authentication. The certificate file must be in PEM1 format.
+#	If the certificate file contains also the private key, leave the SSL key file field empty. The directory
+#	containing this file is specified by configuration parameter SSLCertLocation.
+#
+# Mandatory: no
+# Default:
+# VaultTLSCertFile=
+
+{{ zabbix_server_vaulttlscertfile | ternary('', '# ') }}VaultTLSCertFile={{ zabbix_server_vaulttlscertfile }}
+
+### Option: VaultTLSKeyFile
+#	Name of the SSL private key file used for client authentication. The private key file must be in PEM1 format.
+#	The directory containing this file is specified by configuration parameter SSLKeyLocation.
+#
+# Mandatory: no
+# Default:
+# VaultTLSKeyFile=
+
+{{ zabbix_server_vaulttlskeyfile | ternary('', '# ') }}VaultTLSKeyFile={{ zabbix_server_vaulttlskeyfile }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
@@ -1264,19 +1380,6 @@ LoadModule={{ _loadmodule }}
 {% endif %}
 {{ (zabbix_server_startodbcpollers is defined and zabbix_server_startodbcpollers is not none) | ternary('', '# ', '# ') }}StartODBCPollers={{ zabbix_server_startodbcpollers | default('') }}
 {{ (zabbix_server_startreportwriters is defined and zabbix_server_startreportwriters is not none) | ternary('', '# ') }}StartReportWriters={{ zabbix_server_startreportwriters | default('') }}
-{% if zabbix_server_version is version('6.4', '>=') %}
-{{ (zabbix_server_vault is defined and zabbix_server_vault is not none) | ternary('', '# ') }}Vault={{ zabbix_server_vault | default('') }}
-{% endif %}
-{{ (zabbix_server_vaultdbpath is defined and zabbix_server_vaultdbpath is not none) | ternary('', '# ') }}VaultDBPath={{ zabbix_server_vaultdbpath | default('') }}
-{% if zabbix_server_version is version('7.0', '>=') %}
-{{ (zabbix_server_vaultprefix is defined and zabbix_server_vaultprefix is not none) | ternary('', '# ') }}VaultPrefix={{ zabbix_server_vaultprefix | default('') }}
-{% endif %}
-{% if zabbix_server_version is version('6.4', '>=') %}
-{{ (zabbix_server_vaulttlscertfile is defined and zabbix_server_vaulttlscertfile is not none) | ternary('', '# ') }}VaultTLSCertFile={{ zabbix_server_vaulttlscertfile | default('') }}
-{{ (zabbix_server_vaulttlskeyfile is defined and zabbix_server_vaulttlskeyfile is not none) | ternary('', '# ') }}VaultTLSKeyFile={{ zabbix_server_vaulttlskeyfile | default('') }}
-{% endif %}
-{{ (zabbix_server_vaulttoken is defined and zabbix_server_vaulttoken is not none) | ternary('', '# ') }}VaultToken={{ zabbix_server_vaulttoken | default('') }}
-{{ (zabbix_server_vaulturl is defined and zabbix_server_vaulturl is not none) | ternary('', '# ') }}VaultURL={{ zabbix_server_vaulturl | default('') }}
 {% if zabbix_server_version is version('7.0', '>=') %}
 {{ (zabbix_server_webdriverurl is defined and zabbix_server_webdriverurl is not none) | ternary('', '# ') }}WebDriverURL={{ zabbix_server_webdriverurl | default('') }}
 {% endif %}
