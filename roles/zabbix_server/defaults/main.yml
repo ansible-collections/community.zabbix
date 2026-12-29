@@ -171,6 +171,7 @@ zabbix_server_startodbcpollers: 1
 zabbix_server_enableglobalscripts: false
 zabbix_server_allowsoftwareupdatecheck: true
 zabbix_server_smsdevices: ""
+zabbix_server_listenbacklog: ""
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"
 zabbix_server_include: "{{ zabbix_server_include_dir }}/*.conf"
 zabbix_server_include_mode: "0755"

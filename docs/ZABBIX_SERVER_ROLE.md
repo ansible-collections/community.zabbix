@@ -441,9 +441,9 @@ The following table lists all variables that are exposed to modify the configura
 |EnableGlobalScripts          | zabbix_server_enableglobalscripts          | `false`                                 | v7.0+ |
 |AllowSoftwareUpdateCheck     | zabbix_server_allowsoftwareupdatecheck     | `true`                                  | v7.0+ |
 |SMSDevices                   | zabbix_server_smsdevices                   |                                         | v7.0+ |
+|ListenBacklog                | zabbix_server_listenbacklog                |                                         |       |
 |HANodeName | zabbix_server_hanodename | |  |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
-|ListenBacklog | zabbix_server_listenbacklog | |  |
 |NodeAddress | zabbix_server_nodeaddress | |  |
 |StartBrowserPollers | zabbix_server_startbrowserpollers | 1 | Version 7.0 or later |
 |WebDriverURL | zabbix_server_webdriverurl | | Version 7.0 or later |
