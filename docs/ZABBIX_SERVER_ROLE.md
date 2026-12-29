@@ -446,6 +446,8 @@ The following table lists all variables that are exposed to modify the configura
 |NodeAddress                  | zabbix_server_nodeaddress                  |                                         |       |
 |WebDriverURL                 | zabbix_server_webdriverurl                 |                                         | v7.0+ |
 |StartBrowserPollers          | zabbix_server_startbrowserpollers          | 1                                       | v7.0+ |
+|EnableMobileDevices          | zabbix_server_enablemobiledevices          | `true`                                  | v8.0+ |
+|BridgeAdapterURL             | zabbix_server_bridgeadapterurl             |                                         | v8.0+ |
 |Include | zabbix_server_include | /etc/zabbix/zabbix_server.conf.d/*.conf |  |
 
 ## Tags

@@ -176,6 +176,8 @@ zabbix_server_hanodename: ""
 zabbix_server_nodeaddress: ""
 zabbix_server_webdriverurl: ""
 zabbix_server_startbrowserpollers: 1
+zabbix_server_enablemobiledevices: true
+zabbix_server_bridgeadapterurl: ""
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"
 zabbix_server_include: "{{ zabbix_server_include_dir }}/*.conf"
 zabbix_server_include_mode: "0755"

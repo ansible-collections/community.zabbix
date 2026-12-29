@@ -1,0 +1,2 @@
+minor_changes:
+  - zabbix_server role - added ``zabbix_server_enablemobiledevices`` and ``zabbix_server_bridgeadapterurl`` for Zabbix 8.0 and later.

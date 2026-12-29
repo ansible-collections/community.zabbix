@@ -1506,6 +1506,31 @@ LoadModule={{ _loadmodule }}
 {{ (zabbix_server_startbrowserpollers | string | length > 0) | ternary('', '# ') }}StartBrowserPollers={{ zabbix_server_startbrowserpollers }}
 {% endif %}
 
+{% if zabbix_server_version is version('8.0', '>=') %}
+####### Bridge-adapter #######
+#
+### Option: EnableMobileDevices
+#	Enable mobile device support on Zabbix server.
+#		0 - disable
+#		1 - enable
+#
+# Mandatory: no
+# Default:
+# EnableMobileDevices=1
+
+{{ (zabbix_server_enablemobiledevices | string | length > 0) | ternary('', '# ') }}EnableMobileDevices={{ zabbix_server_enablemobiledevices | ternary('1', '0') }}
+
+### Option: BridgeAdapterURL
+#	Bridge Adapter HTTP[S] URL.
+#	Example: https://bridge-adapter.example.com:10054/rpc
+#
+# Mandatory: no
+# Default:
+# BridgeAdapterURL=
+
+{{ zabbix_server_bridgeadapterurl | ternary('', '# ') }}BridgeAdapterURL={{ zabbix_server_bridgeadapterurl }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Server can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_server_version }}/en/manual/appendix/config/zabbix_server
