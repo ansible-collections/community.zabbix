@@ -186,9 +186,11 @@ ClickHouse, its databases and its users must already exist. The role uses each p
 
 Provide the ClickHouse endpoint as a full `url`, for example `https://clickhouse.example.com:8443` or `http://clickhouse.example.com:8123`. Include an explicit port so table checks and the official import scripts use the same endpoint. The URL is passed through unchanged, including paths and query strings. Schema initialization uses the provider's `url` and `db`, so both are required when `zabbix_server_database_providers_sqlload` is `true`.
 
-Table checks and the official packaged schema scripts use the same temporary curl configuration, so credentials, TLS options and source-IP settings apply consistently to both. The scripts require Bash and curl. Temporary credential files are private and removed after each provider is initialized.
+Table checks and the official packaged schema scripts use the same temporary curl configuration, so the login, CA location and certificate checks are the same for both. The scripts require Bash and curl. Temporary credential files are private and removed after each provider is initialized.
 
-Set credentials and TLS files in the provider dictionary. Source IP, CA location and client certificate/key directories inherit the existing server settings when omitted.
+Set credentials and TLS files in the provider dictionary. A telemetry provider can also set `source_ip`, `ssl_ca_location`, `ssl_cert_location` and `ssl_key_location`, and inherits the server settings when they're omitted. History providers always use the server settings, and Zabbix won't start if one of them sets these. `ssl_ca_location` is a directory of CA certificates.
+
+The role doesn't use client certificates or `source_ip` when it creates the tables. If your ClickHouse requires them, create the tables yourself and set `zabbix_server_database_providers_sqlload: false`.
 
 Use a ClickHouse version that meets the [Zabbix requirements for a telemetry data source](https://www.zabbix.com/documentation/8.0/en/manual/installation/requirements).
 
