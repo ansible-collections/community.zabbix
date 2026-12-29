@@ -166,6 +166,7 @@ zabbix_server_vaulttlskeyfile: ""
 zabbix_server_startreportwriters: 0
 zabbix_server_webserviceurl: ""
 zabbix_server_servicemanagersyncfrequency: "{{ zabbix_server_servicemanagersyncfreqnecy | default(60) }}"
+zabbix_server_problemhousekeepingfrequency: "{{ zabbix_server_problemhousekeepingfreqnecy | default(60) }}"
 zabbix_server_allowsoftwareupdatecheck: true
 zabbix_server_enableglobalscripts: false
 zabbix_server_include_dir: "{{ zabbix_server_conf_dir }}/zabbix_server.d"
