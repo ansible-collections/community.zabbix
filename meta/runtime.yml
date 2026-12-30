@@ -8,6 +8,7 @@ action_groups:
     - zabbix_autoregister
     - zabbix_discovery_rule
     - zabbix_globalmacro
+    - zabbix_graphprototype
     - zabbix_group_info
     - zabbix_group
     - zabbix_host_events_info

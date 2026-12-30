@@ -1,0 +1,255 @@
+---
+- name: create test template
+  community.zabbix.zabbix_template:
+    template_name: GraphTemplate
+    template_groups:
+      - Templates
+    state: present
+
+- name: create discovery rule FsRule on template
+  community.zabbix.zabbix_discoveryrule:
+    name: FsRule
+    template_name: GraphTemplate
+    params:
+      type: zabbix_agent_active
+      key: vfs.fs.discovery
+      interval: 1m
+      enabled: true
+    state: present
+
+- name: create discovery rule OtherRule on template
+  community.zabbix.zabbix_discoveryrule:
+    name: OtherRule
+    template_name: GraphTemplate
+    params:
+      type: zabbix_agent_active
+      key: vfs.dev.discovery
+      interval: 1m
+      enabled: true
+    state: present
+
+- name: create item prototype vfs.fs.size used on template
+  community.zabbix.zabbix_itemprototype:
+    name: "{% raw %}{#FSNAME}: Used{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    params:
+      type: zabbix_agent_active
+      key: "{% raw %}vfs.fs.size[{#FSNAME},used]{% endraw %}"
+      value_type: numeric_unsigned
+      interval: 1m
+    state: present
+
+- name: create item prototype vfs.fs.size total on template
+  community.zabbix.zabbix_itemprototype:
+    name: "{% raw %}{#FSNAME}: Total{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    params:
+      type: zabbix_agent_active
+      key: "{% raw %}vfs.fs.size[{#FSNAME},total]{% endraw %}"
+      value_type: numeric_unsigned
+      interval: 1m
+    state: present
+
+- name: create item prototype vfs.fs.size free on template
+  community.zabbix.zabbix_itemprototype:
+    name: "{% raw %}{#FSNAME}: Duplicate{% endraw %}"
+    discoveryrule_name: FsRule
+    template_name: GraphTemplate
+    params:
+      type: zabbix_agent_active
+      key: "{% raw %}vfs.fs.size[{#FSNAME},free]{% endraw %}"
+      value_type: numeric_unsigned
+      interval: 1m
+    state: present
+
+- name: create regular item with the name of an item prototype on template
+  community.zabbix.zabbix_item:
+    name: "{% raw %}{#FSNAME}: Duplicate{% endraw %}"
+    template_name: GraphTemplate
+    params:
+      type: zabbix_agent_active
+      key: vfs.fs.size[/,free]
+      value_type: numeric_unsigned
+      interval: 1m
+    state: present
+
+- name: create item prototype vfs.dev.read on template
+  community.zabbix.zabbix_itemprototype:
+    name: "{% raw %}{#DEVNAME}: Reads{% endraw %}"
+    discoveryrule_name: OtherRule
+    template_name: GraphTemplate
+    params:
+      type: zabbix_agent_active
+      key: "{% raw %}vfs.dev.read[{#DEVNAME}]{% endraw %}"
+      value_type: numeric_unsigned
+      interval: 1m
+    state: present
+
+- name: create regular item on template
+  community.zabbix.zabbix_item:
+    name: Uptime
+    template_name: GraphTemplate
+    params:
+      type: zabbix_agent_active
+      key: system.uptime
+      value_type: numeric_unsigned
+      interval: 1m
+    state: present
+
+- name: create test host
+  community.zabbix.zabbix_host:
+    host_name: GraphHost
+    host_groups:
+      - Linux servers
+    link_templates:
+      - GraphTemplate
+    status: enabled
+    state: present
+    interfaces:
+      - type: 1
+        main: 1
+        useip: 1
+        ip: 10.1.1.1
+        dns: ""
+        port: "10050"
+
+- name: create discovery rule on host
+  community.zabbix.zabbix_discoveryrule:
+    name: HostRule
+    host_name: GraphHost
+    params:
+      type: zabbix_agent_active
+      key: net.if.discovery
+      interval: 1m
+      enabled: true
+    state: present
+
+- name: create item prototype on host
+  community.zabbix.zabbix_itemprototype:
+    name: "{% raw %}{#IFNAME}: In{% endraw %}"
+    discoveryrule_name: HostRule
+    host_name: GraphHost
+    params:
+      type: zabbix_agent_active
+      key: "{% raw %}net.if.in[{#IFNAME}]{% endraw %}"
+      value_type: numeric_unsigned
+      interval: 1m
+    state: present
+
+- name: create second discovery rule on host
+  community.zabbix.zabbix_discoveryrule:
+    name: SecondHostRule
+    host_name: GraphHost
+    params:
+      type: zabbix_agent_active
+      key: vfs.dev.discovery[second]
+      interval: 1m
+      enabled: true
+    state: present
+
+- name: create item prototype of second discovery rule on host
+  community.zabbix.zabbix_itemprototype:
+    name: "{% raw %}{#DEVNAME}: Writes{% endraw %}"
+    discoveryrule_name: SecondHostRule
+    host_name: GraphHost
+    params:
+      type: zabbix_agent_active
+      key: "{% raw %}vfs.dev.write[{#DEVNAME}]{% endraw %}"
+      value_type: numeric_unsigned
+      interval: 1m
+    state: present
+
+- name: create web scenario on host
+  community.zabbix.zabbix_httptest:
+    name: GraphWeb
+    host_name: GraphHost
+    params:
+      steps:
+        - name: Home
+          url: http://127.0.0.1
+      interval: 1h
+      enabled: true
+    state: present
+  when: zabbix_version is version('7.0', '>=')
+
+- name: create other host
+  community.zabbix.zabbix_host:
+    host_name: OtherHost
+    host_groups:
+      - Linux servers
+    status: enabled
+    state: present
+    interfaces:
+      - type: 1
+        main: 1
+        useip: 1
+        ip: 10.1.1.2
+        dns: ""
+        port: "10050"
+
+- name: create items on other host
+  community.zabbix.zabbix_item:
+    name: "{{ item.name }}"
+    host_name: OtherHost
+    params:
+      type: zabbix_agent_active
+      key: "{{ item.key }}"
+      value_type: numeric_unsigned
+      interval: 1m
+    state: present
+  loop:
+    - name: Uptime
+      key: system.uptime
+    - name: Uplink
+      key: net.if.in[uplink]
+
+- name: create discovery rule on other host
+  community.zabbix.zabbix_discoveryrule:
+    name: OtherHostRule
+    host_name: OtherHost
+    params:
+      type: zabbix_agent_active
+      key: vfs.dev.discovery
+      interval: 1m
+      enabled: true
+    state: present
+
+- name: create item prototype on other host
+  community.zabbix.zabbix_itemprototype:
+    name: "{% raw %}{#DEVNAME}: Other reads{% endraw %}"
+    discoveryrule_name: OtherHostRule
+    host_name: OtherHost
+    params:
+      type: zabbix_agent_active
+      key: "{% raw %}vfs.dev.read[{#DEVNAME},other]{% endraw %}"
+      value_type: numeric_unsigned
+      interval: 1m
+    state: present
+
+- name: create template linked to the test template
+  community.zabbix.zabbix_template:
+    template_name: NestedTemplate
+    template_groups:
+      - Templates
+    link_templates:
+      - GraphTemplate
+    state: present
+
+- name: create host linked to the nested template
+  community.zabbix.zabbix_host:
+    host_name: NestedHost
+    host_groups:
+      - Linux servers
+    link_templates:
+      - NestedTemplate
+    status: enabled
+    state: present
+    interfaces:
+      - type: 1
+        main: 1
+        useip: 1
+        ip: 10.1.1.3
+        dns: ""
+        port: "10050"

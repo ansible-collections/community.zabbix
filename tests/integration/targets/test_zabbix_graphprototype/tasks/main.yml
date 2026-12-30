@@ -1,0 +1,14 @@
+---
+- block:
+    # setup stuff
+    - include_tasks: zabbix_setup.yml
+
+    # zabbix_graphprototype module tests
+    - include_tasks: zabbix_tests.yml
+
+    # tests for optional discovery rule, inherited graph prototypes and items of other hosts
+    - include_tasks: zabbix_tests_lookup.yml
+
+  always:
+    # tear down stuff set up earlier
+    - include_tasks: zabbix_teardown.yml

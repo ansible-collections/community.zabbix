@@ -1,0 +1,17 @@
+---
+- name: remove test hosts
+  community.zabbix.zabbix_host:
+    host_name: "{{ item }}"
+    state: absent
+  loop:
+    - GraphHost
+    - OtherHost
+    - NestedHost
+
+- name: remove test templates
+  community.zabbix.zabbix_template:
+    template_name: "{{ item }}"
+    state: absent
+  loop:
+    - NestedTemplate
+    - GraphTemplate
