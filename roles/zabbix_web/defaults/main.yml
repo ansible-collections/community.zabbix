@@ -87,12 +87,7 @@ zabbix_web_dbverifyhost: "{{ zabbix_server_dbverifyhost | default(false) }}"
 zabbix_web_version_minor: "*"
 
 # Elasticsearch
-# zabbix_server_history_url:
-#  - "'uint' => 'http://localhost:9200'"
-#  - "'text' => 'http://localhost:9200'"
-#  - "'log' => 'http://localhost:9200'"
-#  - "'dbl' => 'http://localhost:9200'"
-#  - "'str' => 'http://localhost:9200'"
+zabbix_web_history_url: "{{ zabbix_server_history_url | default(zabbix_server_historystorageurl | default('')) }}"
 zabbix_web_history_types: "{{ zabbix_server_history_types | default(_zabbix_web_history_types) }}"
 
 # SELinux specific

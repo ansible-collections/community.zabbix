@@ -4,6 +4,7 @@ _zabbix_web_renamed_vars:
   enable_version_check: zabbix_web_version_check
   zabbix_api_server_url: zabbix_web_vhost_name
   zabbix_server_history_types: zabbix_web_history_types
+  zabbix_server_history_url: zabbix_web_history_url
   zabbix_url_aliases: zabbix_web_vhost_aliases
 
 _zabbix_web_database_default_port:

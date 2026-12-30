@@ -1,0 +1,6 @@
+bugfixes:
+  - zabbix_web role - the URL in ``zabbix_server_history_url`` was written to ``zabbix.conf.php`` without quotes, which is a PHP syntax error. Quotes that were added to the value to work around this are removed. One URL per history type, which only worked as PHP code in the value, no longer works. For that, set ``$HISTORY`` in ``zabbix_web_custom_zabbix_conf_php`` instead.
+deprecated_features:
+  - zabbix_web role - ``zabbix_server_history_url`` is deprecated, use ``zabbix_web_history_url`` instead. ``zabbix_server_history_url`` will be removed in community.zabbix 5.0.0.
+minor_changes:
+  - zabbix_web role - added ``zabbix_web_history_url``, which replaces ``zabbix_server_history_url``. It falls back to the old name, then to the ``zabbix_server`` role's ``zabbix_server_historystorageurl``, so setting only that now also configures the frontend.

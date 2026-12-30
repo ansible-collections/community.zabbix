@@ -224,7 +224,7 @@ The database variables tell the frontend how to reach the Zabbix database. Each 
 
 The following properties are related when using Elasticsearch for history storage:
 
-* `zabbix_server_history_url`: String with url to the Elasticsearch server or a list  if the types are stored on different Elasticsearch URLs.
+* `zabbix_web_history_url`: URL of the Elasticsearch server. Falls back to `zabbix_server_history_url` (deprecated, will be removed in community.zabbix 5.0.0), then to the server role's `zabbix_server_historystorageurl`.
 * `zabbix_web_history_types`: List of history types to store in Elasticsearch. Falls back to `zabbix_server_history_types` (deprecated, will be removed in community.zabbix 5.0.0), then to the server role's `zabbix_server_historystoragetypes`. Default: `[uint, dbl, str, log, text]`, plus `json` on Zabbix 8.0 and later.
 
 See the following links for more information regarding Zabbix and Elasticsearch
@@ -342,7 +342,7 @@ zabbix.conf.php, for example to add LDAP CA certificates. To do this add a `zabb
 
 ## Using Elasticsearch for history storage
 
-To use Elasticsearch for history storage you need to configure the `zabbix_server_history_url` and `zabbix_web_history_types`. You will also need to configure Elasticsearch
+To use Elasticsearch for history storage you need to configure the `zabbix_web_history_url` and `zabbix_web_history_types`. You will also need to configure Elasticsearch
 in the zabbix_server role.
 
 Zabbix can store the following history types
@@ -357,7 +357,7 @@ in Elasticsearch:
 To store all history types in the same history URL the following variables should be set (make sure history url points to your Elasticsearch cluster):
 
 ```
-zabbix_server_history_url: "http://localhost:9200"
+zabbix_web_history_url: "http://localhost:9200"
 zabbix_web_history_types:
   - 'str'
   - 'text'
