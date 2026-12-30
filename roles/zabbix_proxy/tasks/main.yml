@@ -24,6 +24,18 @@
   tags:
     - always
 
+# Older versions pass DBHost to libpq as is, so a list without ports works there too
+- name: Check that version supports ports in the PostgreSQL host
+  when:
+    - zabbix_proxy_database == 'pgsql'
+    - zabbix_proxy_version is version('8.0', '<')
+  ansible.builtin.assert:
+    that:
+      - _zabbix_proxy_pgsql_endpoints | selectattr(1) | length == 0
+    fail_msg: Ports in zabbix_proxy_dbhost require Zabbix 8.0 or newer
+  tags:
+    - always
+
 - name: "Set default ip address for zabbix_proxy_ip"
   ansible.builtin.set_fact:
     zabbix_proxy_ip: "{{ ansible_facts['default_ipv4'].address | default(ansible_facts['all_ipv4_addresses'][0]) }}"
