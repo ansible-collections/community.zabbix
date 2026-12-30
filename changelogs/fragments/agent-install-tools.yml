@@ -1,0 +1,10 @@
+---
+minor_changes:
+  - >-
+    zabbix_agent role - add ``zabbix_agent_install_tools``, default ``true``, to install the
+    zabbix-get and zabbix-sender packages; ``false`` removes them.
+deprecated_features:
+  - >-
+    zabbix_agent role - ``zabbix_agent_install_agent_only`` is deprecated, use
+    ``zabbix_agent_install_tools`` with the opposite value instead.
+    ``zabbix_agent_install_agent_only`` will be removed in community.zabbix 5.0.0.

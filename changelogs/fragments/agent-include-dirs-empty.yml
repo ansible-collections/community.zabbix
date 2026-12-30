@@ -1,0 +1,7 @@
+---
+bugfixes:
+  - >-
+    zabbix_agent role - userparameters and the Docker include directory no longer fail with an
+    empty ``zabbix_agent_include_dirs``, as for a drop-in ``zabbix_agent_conf_file``. They use
+    the first include directory of the package's configuration instead
+    (https://github.com/ansible-collections/community.zabbix/issues/1830).

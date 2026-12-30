@@ -104,6 +104,11 @@
   tags:
     - config
 
+- name: "Deploy scripts and include files"
+  import_tasks: deploy-files.yml
+  tags:
+    - config
+
 - name: "Remove zabbix-agent installation when zabbix-agent2 is used."
   ansible.builtin.include_tasks: remove.yml
   when:

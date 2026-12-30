@@ -1,0 +1,2 @@
+deprecated_features:
+  - zabbix_web role - ``zabbix_api_server_url`` and ``zabbix_url_aliases`` are deprecated and will be removed in community.zabbix 5.0.0. Use ``zabbix_web_vhost_name`` and ``zabbix_web_vhost_aliases`` instead. The role prints a notice when an old name is set.

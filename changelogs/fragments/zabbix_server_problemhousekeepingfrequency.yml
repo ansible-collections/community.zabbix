@@ -1,0 +1,4 @@
+bugfixes:
+  - zabbix_server role - ``zabbix_server_problemhousekeepingfrequency`` now works. The template used the misspelled ``zabbix_server_problemhousekeepingfreqnecy``, so the documented name had no effect.
+deprecated_features:
+  - zabbix_server role - the misspelled ``zabbix_server_problemhousekeepingfreqnecy`` is deprecated, use ``zabbix_server_problemhousekeepingfrequency`` instead. It will be removed in community.zabbix 5.0.0.

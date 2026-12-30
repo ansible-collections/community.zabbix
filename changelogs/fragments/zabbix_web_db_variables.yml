@@ -1,0 +1,3 @@
+minor_changes:
+  - zabbix_web role - the role no longer defines ``zabbix_server_database`` and ``zabbix_server_db*`` variables, which leaked into the play and could override the ``zabbix_server`` role's values. It uses its own ``zabbix_web_database`` and ``zabbix_web_db*`` variables instead. Each falls back to the matching ``zabbix_server_*`` variable, so existing inventories keep working.
+  - zabbix_web role - the role no longer sets the ``zabbix_db_type_long`` fact. The database type in ``zabbix.conf.php`` is derived from ``zabbix_web_database``, so ``zabbix_db_type_long`` can be dropped from inventories and playbooks.

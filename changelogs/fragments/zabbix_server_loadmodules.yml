@@ -1,0 +1,4 @@
+minor_changes:
+  - zabbix_server role - added ``zabbix_server_loadmodules``, a list of modules to load.
+deprecated_features:
+  - zabbix_server role - ``zabbix_server_loadmodule`` is deprecated, use ``zabbix_server_loadmodules`` instead. ``zabbix_server_loadmodule`` will be removed in community.zabbix 5.0.0.

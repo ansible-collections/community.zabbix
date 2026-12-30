@@ -1,0 +1,8 @@
+---
+bugfixes:
+  - >-
+    zabbix_agent role - running with ``--tags config`` or ``--tags service`` now
+    applies the agent configuration and service tasks. The untagged include of the
+    OS-specific configure tasks skipped them, so only userparameters were deployed.
+    With ``zabbix_agent_docker``, the container is now also updated, with the PSK
+    file mounted when TLS PSK is used.

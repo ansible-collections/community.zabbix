@@ -1,0 +1,5 @@
+minor_changes:
+  - zabbix_server role - added ``zabbix_server_includes``, a list of files or patterns to include.
+  - zabbix_server role - ``Include`` is now last in ``zabbix_server.conf``, so the included files override the options set by the role. Before, the role overrode them for the options that came after ``Include``.
+deprecated_features:
+  - zabbix_server role - ``zabbix_server_include`` is deprecated, use ``zabbix_server_includes`` instead. ``zabbix_server_include`` will be removed in community.zabbix 5.0.0.

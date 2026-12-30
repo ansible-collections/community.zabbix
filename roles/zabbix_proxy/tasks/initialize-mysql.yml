@@ -46,6 +46,7 @@
         login_password: "{{ zabbix_proxy_mysql_login_password | default(omit) }}"
         login_host: "{{ zabbix_proxy_mysql_login_host | default(omit) }}"
         login_port: "{{ zabbix_proxy_mysql_login_port | default(omit) }}"
+        login_unix_socket: "{{ zabbix_proxy_mysql_login_unix_socket | default(omit) }}"
         login_db: "mysql"
         query: "SELECT PLUGIN_NAME FROM INFORMATION_SCHEMA.PLUGINS WHERE PLUGIN_TYPE='AUTHENTICATION' AND PLUGIN_STATUS='ACTIVE';"
       register: _zabbix_proxy_auth_plugins
@@ -126,6 +127,7 @@
         query: "SELECT mandatory FROM dbversion"
   rescue:
     - name: "MySQL | Get and set schema import overrides"
+      become: "{{ zabbix_proxy_dbhost_run_install }}"
       delegate_to: "{{ zabbix_proxy_real_dbhost | default(zabbix_proxy_dbhost_run_install | ternary(delegated_dbhost, inventory_hostname)) }}"
       block:
         - name: "MySQL | Get current value for variables"
@@ -175,6 +177,7 @@
 
   always:
     - name: "MySQL | Revert variable overrides for schema import"
+      become: "{{ zabbix_proxy_dbhost_run_install }}"
       delegate_to: "{{ zabbix_proxy_real_dbhost | default(zabbix_proxy_dbhost_run_install | ternary(delegated_dbhost, inventory_hostname)) }}"
       community.mysql.mysql_variables:
         variable: "{{ item.name }}"

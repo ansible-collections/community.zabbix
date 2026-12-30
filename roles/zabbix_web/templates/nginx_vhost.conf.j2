@@ -66,10 +66,10 @@ server {
         listen {{ zabbix_web_vhost_port }};
         listen [::]:{{ zabbix_web_vhost_port }};
         server_tokens off;
-        server_name {{ zabbix_api_server_url }}{%- for alias in zabbix_url_aliases %} {{ alias }}{%- endfor %};
+        server_name {{ zabbix_web_vhost_name }}{%- for alias in zabbix_web_vhost_aliases %} {{ alias }}{%- endfor %};
 
 {% if zabbix_web_redirect | default(false) and zabbix_web_tls | default(false) %}
-    return 301 https://{{ zabbix_api_server_url }}$request_uri;
+    return 301 https://{{ zabbix_web_vhost_name }}$request_uri;
 {% else %}
 {{ common_config() }}
 {%- endif %}
@@ -86,7 +86,7 @@ server {
         listen [::]:{{ zabbix_web_vhost_tls_port }} ssl{{ zabbix_web_tls_http2 | ternary(' http2', '') }};
 {%   endif %}
         server_tokens off;
-        server_name {{ zabbix_api_server_url }}{%- for alias in zabbix_url_aliases %} {{ alias }}{%- endfor %};
+        server_name {{ zabbix_web_vhost_name }}{%- for alias in zabbix_web_vhost_aliases %} {{ alias }}{%- endfor %};
         ssl_certificate {{ zabbix_web_tls_crt }};
         ssl_certificate_key {{ zabbix_web_tls_key }};
         {{ (zabbix_web_ssl_cipher_suite is defined and zabbix_web_ssl_cipher_suite is not none) | ternary('', '# ') }}ssl_ciphers {{ zabbix_web_ssl_cipher_suite | default('') }};

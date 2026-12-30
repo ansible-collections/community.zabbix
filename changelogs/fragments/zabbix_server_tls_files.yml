@@ -1,0 +1,2 @@
+minor_changes:
+  - zabbix_server role - added ``zabbix_server_tlsca``, ``zabbix_server_tlscrl``, ``zabbix_server_tlscert`` and ``zabbix_server_tlskey`` for the contents of the TLS files. The role writes them to ``/var/lib/zabbix/enc``, or to the matching ``zabbix_server_tls*file`` when it is set.

@@ -52,6 +52,8 @@
     src: agent.conf.j2
     dest: "{{ zabbix_agent_conf_file }}"
   notify: Restart zabbix-agent
+  tags:
+    - config
 
 - name: "Create include dirs zabbix-agent"
   ansible.windows.win_file:
@@ -60,6 +62,55 @@
   loop: "{{ zabbix_agent_include_dirs }}"
   loop_control:
     loop_var: include_dir
+  tags:
+    - config
+
+- name: Create scripts dir
+  when: zabbix_agent_script_files | length > 0
+  ansible.windows.win_file:
+    state: directory
+    path: "{{ zabbix_agent_script_dir }}"
+  tags:
+    - config
+
+# The agent runs a script anew on every call, so a changed script needs no restart
+- name: Deploy scripts
+  ansible.windows.win_copy:
+    src: "{{ (item.content is defined or _is_template) | ternary(omit, _src) }}"
+    # ternary looks up both values, so a lookup needs the inline if.
+    # The lookup renders LF and win_copy writes content as is, so
+    # convert to CRLF, as win_template does.
+    content: "{{ (item.content if item.content is defined else lookup('template', _src) if _is_template else omit) | regex_replace('\\r?\\n', '\\r\\n') }}"
+    # without a name, win_copy names the file, or the directory, after src
+    dest: "{{ item.dir | default(zabbix_agent_script_dir) }}/{{ _name }}"
+  vars:
+    _src: "{{ item.src | default('') }}"
+    _is_template: "{{ _src is search('\\.j2$') }}"
+    _name: "{{ item.name | default(_is_template | ternary(_src | basename | regex_replace('\\.j2$', ''), '')) }}"
+  loop: "{{ zabbix_agent_script_files }}"
+  loop_control:
+    label: "{{ item.name | default(item.src) }}"
+  tags:
+    - config
+
+- name: Deploy include files
+  ansible.windows.win_copy:
+    src: "{{ (item.content is defined or _is_template) | ternary(omit, _src) }}"
+    # ternary looks up both values, so a lookup needs the inline if.
+    # The lookup renders LF and win_copy writes content as is, so
+    # convert to CRLF, as win_template does.
+    content: "{{ (item.content if item.content is defined else lookup('template', _src, template_vars=item._template_vars | default({})) if _is_template else omit) | regex_replace('\\r?\\n', '\\r\\n') }}"
+    # without a name, win_copy names the file after src
+    dest: "{{ item.dir | default(_zabbix_agent_include_dir) }}/{{ _name }}"
+  vars:
+    _src: "{{ item.src | default('') }}"
+    _is_template: "{{ _src is search('\\.j2$') }}"
+    _name: "{{ item.name | default(_is_template | ternary(_src | basename | regex_replace('\\.j2$', ''), '')) }}"
+  loop: "{{ zabbix_agent_include_files }}"
+  loop_control:
+    label: "{{ item.name | default(item.src) }}"
+  notify:
+    - Restart zabbix-agent
   tags:
     - config
 
@@ -94,3 +145,5 @@
     failure_reset_period_sec: "{{ zabbix_agent_service_failure_reset_period_sec | default(omit) }}"
   register: _zabbix_agent_service_started
   until: _zabbix_agent_service_started is succeeded
+  tags:
+    - service

@@ -1,0 +1,7 @@
+---
+bugfixes:
+  - >-
+    zabbix_agent role - on Debian and Ubuntu, pin the zabbix-get and zabbix-sender packages to
+    the Zabbix repository by the names in ``zabbix_agent_get_package`` and
+    ``zabbix_agent_sender_package``, and not at all with ``zabbix_agent_install_agent_only``,
+    instead of always pinning ``zabbix-get`` and ``zabbix-sender``.

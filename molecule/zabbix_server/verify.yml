@@ -47,6 +47,21 @@
         that:
           - "'ListenPort=10051' in _server_conf_lines"
           - "'DebugLevel=3' in _server_conf_lines"
+          - _db_port[zabbix_server_database] in _server_conf_lines
+        quiet: true
+      vars:
+        _db_port:
+          mysql: DBPort=3306
+          pgsql: DBPort=5432
+        _server_conf_lines: "{{ (_server_conf.content | b64decode).splitlines() }}"
+
+    - name: Assert zabbix_server.conf uses the TLS files
+      when: "'tls' in group_names"
+      assert:
+        that:
+          - "'TLSCAFile=/var/lib/zabbix/enc/zabbix_server.ca' in _server_conf_lines"
+          - "'TLSCertFile=/var/lib/zabbix/enc/zabbix_server.crt' in _server_conf_lines"
+          - "'TLSKeyFile=/var/lib/zabbix/enc/zabbix_server.key' in _server_conf_lines"
         quiet: true
       vars:
         _server_conf_lines: "{{ (_server_conf.content | b64decode).splitlines() }}"
@@ -81,3 +96,9 @@
       always:
         - debug:
             msg: "{{ _server_log.content | b64decode | split('\n') }}"
+
+    # The child processes load the files, after the server has started
+    - name: Assert the server could load the TLS files
+      when: "'tls' in group_names"
+      assert:
+        that: (_server_log.content | b64decode) is not search('cannot load')

@@ -1,0 +1,6 @@
+---
+bugfixes:
+  - >-
+    zabbix_server role - ``DBPort`` is left out of ``zabbix_server.conf`` when ``zabbix_server_dbsocket``
+    is set, as the server does not start with both
+    (https://github.com/ansible-collections/community.zabbix/issues/1840).

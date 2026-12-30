@@ -1,0 +1,16 @@
+---
+minor_changes:
+  - >-
+    zabbix_agent role - add ``zabbix_agent_script_files`` and ``zabbix_agent_script_dir`` for the
+    scripts userparameters call. Entries take a ``src`` (copied, or rendered if it ends in
+    ``.j2``) or a ``name`` with ``content``. They default to the ``scripts_dir`` entries of
+    ``zabbix_agent_userparameters``, in ``/etc/zabbix/scripts``; without it, the directory
+    is ``/usr/local/libexec/zabbix``.
+deprecated_features:
+  - >-
+    zabbix_agent role - ``zabbix_agent_userparameters_scripts_src`` is deprecated, use
+    ``zabbix_agent_script_files`` instead. It will be removed in community.zabbix 5.0.0.
+security_fixes:
+  - >-
+    zabbix_agent role - scripts are now owned by root. They were owned by the ``zabbix``
+    user, so the agent could modify the scripts it runs.

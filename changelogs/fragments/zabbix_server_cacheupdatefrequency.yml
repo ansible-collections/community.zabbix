@@ -1,0 +1,2 @@
+minor_changes:
+  - zabbix_server role - ``zabbix_server_cacheupdatefrequency`` now defaults to ``10`` on all Zabbix versions, the same as in Zabbix 6.4 and later. It was unset before, so Zabbix 6.0 used its own default of ``60``.

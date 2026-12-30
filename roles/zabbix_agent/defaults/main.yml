@@ -13,6 +13,7 @@ zabbix_agent_packages:
 zabbix_agent_package_state: present
 zabbix_agent_get_package: "{{ _zabbix_agent_get_package | default('zabbix-get') }}"
 zabbix_agent_sender_package: "{{ _zabbix_agent_sender_package | default('zabbix-sender') }}"
+zabbix_agent_install_tools: "{{ _zabbix_agent_install_tools | default(not (zabbix_agent_install_agent_only | default(false) | bool)) }}"
 zabbix_agent_selinux: false
 zabbix_agent_conf_dir: "{{ _zabbix_agent_conf_dir | default('/etc/zabbix') }}"
 zabbix_agent_conf_file: "{{ zabbix_agent_conf_dir }}/{{ zabbix_agent2 | ternary('zabbix_agent2.conf', 'zabbix_agentd.conf') }}"
@@ -26,14 +27,18 @@ zabbix_agent_service: "{{ _zabbix_agent_service | default(zabbix_agent2 | ternar
 zabbix_agent_allowroot: false
 zabbix_agent_buffersend: 5
 zabbix_agent_buffersize: 100
-zabbix_agent_controlsocket: "{{ _zabbix_agent_controlsocket | default('/tmp/agent.sock') }}"
+zabbix_agent_controlsocket: "{{ _zabbix_agent_controlsocket | default('/run/zabbix/agent.sock') }}"
 zabbix_agent_debuglevel: 3
 zabbix_agent_enablepersistentbuffer: false
 zabbix_agent_enableremotecommands: false
 zabbix_agent_forceactivechecksonstart: false
 zabbix_agent_heartbeatfrequency: 60
 zabbix_agent_hostname: "{{ inventory_hostname }}"
-zabbix_agent_include_dirs: "{{ _zabbix_agent_include_dirs | default(zabbix_agent2 | ternary(_zabbix_agent_agent2_includes, _zabbix_agent_agentd_includes)) }}"
+zabbix_agent_include_dirs: "{{ _zabbix_agent_include_dirs }}"
+# The deprecated zabbix_agent_userparameters, converted in vars/main.yml.
+# Set zabbix_agent_include_files to [] when zabbix_agent_userparameters is
+# removed.
+zabbix_agent_include_files: "{{ _zabbix_agent_include_files }}"
 zabbix_agent_include_mode: "0755"
 zabbix_agent_listenip: 0.0.0.0
 zabbix_agent_listenport: 10050
@@ -43,10 +48,10 @@ zabbix_agent_logfilesize: 100
 zabbix_agent_logtype: file
 zabbix_agent_maxlinespersecond: 20
 zabbix_agent_persistentbufferperiod: 1h
-zabbix_agent_pluginsocket: "{{ _zabbix_agent_pluginsocket | default('/tmp/agent.plugin.sock') }}"
+zabbix_agent_pluginsocket: "{{ _zabbix_agent_pluginsocket | default('/run/zabbix/agent.plugin.sock') }}"
 zabbix_agent_plugintimeout: 3
 zabbix_agent_refreshactivechecks: 120
-zabbix_agent_statusport: 9999
+zabbix_agent_statusport: ""
 zabbix_agent_timeout: 3
 
 zabbix_agent_tlsaccept: "unencrypted"
@@ -64,8 +69,6 @@ zabbix_agent_startagents: 3
 
 # Selinux related vars
 selinux_allow_zabbix_run_sudo: false
-
-zabbix_agent_install_agent_only: false
 
 # Zabbix API stuff
 zabbix_api_use_ssl: false
@@ -96,8 +99,11 @@ zabbix_agent_interfaces:
     port: "{{ zabbix_agent_listenport }}"
 
 # statusportzabbix_agent_zabbix_alias: # Deprecate after 3.0
-zabbix_agent_userparameters_templates_src: "userparameters"
-zabbix_agent_userparameters_scripts_src: "scripts"
+zabbix_agent_script_dir: "{{ _zabbix_agent_script_dir | default((zabbix_agent_userparameters is defined) | ternary('/etc/zabbix/scripts', '/usr/local/libexec/zabbix')) }}"
+# The scripts_dir of the deprecated zabbix_agent_userparameters, converted in
+# vars/main.yml. Set zabbix_agent_script_files to [] when
+# zabbix_agent_userparameters is removed.
+zabbix_agent_script_files: "{{ _zabbix_agent_script_files }}"
 zabbix_agent_chassis: false
 
 # IPMI settings
@@ -125,7 +131,7 @@ zabbix_agent_docker_image: "zabbix/{{ zabbix_agent2 | ternary('zabbix-agent2', '
 zabbix_agent_docker_image_tag: "latest"
 zabbix_agent_docker_create_home: true
 zabbix_agent_docker_home: /var/lib/zabbix
-zabbix_agent_docker_include_dir: "{{ zabbix_agent_include_dirs | first }}"
+zabbix_agent_docker_include_dir: "{{ _zabbix_agent_include_dir }}"
 zabbix_agent_docker_network_mode: host
 zabbix_agent_docker_restart_policy: unless-stopped
 zabbix_agent_docker_privileged: false

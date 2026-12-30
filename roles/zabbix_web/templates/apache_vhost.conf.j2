@@ -60,9 +60,9 @@ DocumentRoot "{{ _document_root }}"
 
 {% macro common_logging(_log_suffix='') %}
   ## Logging
-  ErrorLog "/var/log/{{ _apache_log }}/{{ zabbix_api_server_url }}{{ _log_suffix }}_error.log"
+  ErrorLog "/var/log/{{ _apache_log }}/{{ zabbix_web_vhost_name }}{{ _log_suffix }}_error.log"
   ServerSignature Off
-  CustomLog "/var/log/{{ _apache_log }}/{{ zabbix_api_server_url }}{{ _log_suffix }}_access.log" combined
+  CustomLog "/var/log/{{ _apache_log }}/{{ zabbix_web_vhost_name }}{{ _log_suffix }}_access.log" combined
 
   ## Rewrite rules
   RewriteEngine On
@@ -75,8 +75,8 @@ DocumentRoot "{{ _document_root }}"
 
 <VirtualHost {{ zabbix_web_vhost_listen_ip }}:{{ zabbix_web_vhost_port }}>
 
-  ServerName {{ zabbix_api_server_url }}
-  {% for alias in zabbix_url_aliases %}
+  ServerName {{ zabbix_web_vhost_name }}
+  {% for alias in zabbix_web_vhost_aliases %}
   ServerAlias {{ alias }}
   {% endfor %}
 
@@ -105,8 +105,8 @@ SSLRandomSeed connect builtin
 
 <VirtualHost {{ zabbix_web_vhost_listen_ip }}:{{ zabbix_web_vhost_tls_port }}>
 
-  ServerName {{ zabbix_api_server_url }}
-  {% for alias in zabbix_url_aliases %}
+  ServerName {{ zabbix_web_vhost_name }}
+  {% for alias in zabbix_web_vhost_aliases %}
   ServerAlias {{ alias }}
   {% endfor %}
 

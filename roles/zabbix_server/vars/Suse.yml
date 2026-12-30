@@ -14,5 +14,6 @@ _zabbix_server_pgsql_dependencies:
   - gzip
   - "python3{% if ansible_facts.python.version.minor != 6 %}{{ ansible_facts.python.version.minor }}{% endif %}-psycopg2"
 
-_zabbix_server_fping6location: null
 _zabbix_server_fpinglocation: /usr/sbin/fping
+_zabbix_server_fping6location: ""
+_zabbix_server_loadmodulepath: /usr/lib64/zabbix/modules

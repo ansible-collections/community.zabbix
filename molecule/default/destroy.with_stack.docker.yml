@@ -19,6 +19,7 @@
         name: "{{ item.name }}"
         state: absent
         force_kill: "{{ item.force_kill | default(True) }}"
+        keep_volumes: false
       loop: "{{ molecule_yml.platforms }}"
       loop_control:
         label: "{{ item.name }}"
@@ -28,6 +29,7 @@
         name: "{{ item.name }}-db"
         state: absent
         force_kill: true
+        keep_volumes: false
       loop: "{{ molecule_yml.platforms }}"
       loop_control:
         label: "{{ item.name }}-db"
@@ -46,6 +48,7 @@
             name: "zabbix-web-{{ _version }}"
             state: absent
             force_kill: true
+            keep_volumes: false
           loop: "{{ _active_versions }}"
           loop_control:
             label: "zabbix-web-{{ _version }}"
@@ -56,6 +59,7 @@
             name: "zabbix-server-{{ _version }}"
             state: absent
             force_kill: true
+            keep_volumes: false
           loop: "{{ _active_versions }}"
           loop_control:
             label: "zabbix-server-{{ _version }}"
@@ -66,6 +70,7 @@
             name: "zabbix-server-{{ _version }}-db"
             state: absent
             force_kill: true
+            keep_volumes: false
           loop: "{{ _active_versions }}"
           loop_control:
             label: "zabbix-server-{{ _version }}-db"

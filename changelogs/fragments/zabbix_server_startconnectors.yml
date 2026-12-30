@@ -1,0 +1,2 @@
+bugfixes:
+  - zabbix_server role - the variable for ``StartConnectors`` is ``zabbix_server_startconnectors``. The docs and defaults used ``zabbix_server_connectors``, which had no effect.

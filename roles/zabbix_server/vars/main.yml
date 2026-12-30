@@ -1,7 +1,20 @@
 ---
+# Deprecated variable names, to be removed in community.zabbix 5.0.0
+_zabbix_server_renamed_vars:
+  enable_version_check: zabbix_server_version_check
+  zabbix_os_user: zabbix_server_user
+  zabbix_server_config: zabbix_server_conf_file
+  zabbix_server_loadmodule: zabbix_server_loadmodules
+  zabbix_server_servicemanagersyncfreqnecy: zabbix_server_servicemanagersyncfrequency
+  zabbix_server_problemhousekeepingfreqnecy: zabbix_server_problemhousekeepingfrequency
+  zabbix_server_include: zabbix_server_includes
+
 _zabbix_server_database_default_port:
   mysql: 3306
   pgsql: 5432
+
+# Owner and group of the files the role writes. Zabbix itself falls back to zabbix when User= isn't set.
+_zabbix_server_os_user: "{{ zabbix_os_user | default(zabbix_server_user | default('zabbix', true)) }}"
 
 _zabbix_server_database_scripts_dir: "{{ zabbix_server_version is version('7.0', '>') | ternary(_zabbix_server_database_scripts_dir_post72, _zabbix_server_database_scripts_dir_pre72) }}"
 _zabbix_server_database_scripts_dir_post72: /usr/share/zabbix/sql-scripts
@@ -12,6 +25,8 @@ _zabbix_server_database_schemas:
     - "{{ _zabbix_server_database_scripts_dir }}/mysql/server.sql.gz"
   pgsql:
     - "{{ _zabbix_server_database_scripts_dir }}/postgresql/server.sql.gz"
+
+_zabbix_server_enc_dir: /var/lib/zabbix/enc
 
 _zabbix_server_os_key: "{{ (ansible_facts.os_family in ['RedHat', 'Suse']) | ternary(ansible_facts.os_family, ansible_facts.distribution) }}-{{ ansible_facts.distribution_major_version }}"
 _zabbix_server_valid_versions:

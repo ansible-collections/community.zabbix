@@ -6,17 +6,17 @@ global $DB, $HISTORY;
 global $DB;
 {% endif %}
 
-$DB['TYPE']        = '{{ zabbix_db_type_long | upper()              }}';
-$DB['SERVER']      = '{{ zabbix_server_dbhost                               }}';
-$DB['PORT']        = '{{ zabbix_server_dbport                               }}';
-$DB['DATABASE']    = '{{ zabbix_server_dbname                               }}';
-$DB['USER']        = '{{ zabbix_server_dbuser                               }}';
-$DB['PASSWORD']    = '{{ zabbix_server_dbpassword                           }}';
-$DB['ENCRYPTION']  = {{ 'true' if zabbix_server_dbencryption else 'false'  }};
-$DB['VERIFY_HOST'] = {{ 'true' if zabbix_server_dbverifyhost else 'false'  }};
+$DB['TYPE']        = '{{ _zabbix_web_db_type[zabbix_web_database] }}';
+$DB['USER']        = '{{ zabbix_web_dbuser }}';
+$DB['PASSWORD']    = '{{ zabbix_web_dbpassword }}';
+$DB['SERVER']      = '{{ zabbix_web_dbhost }}';
+$DB['PORT']        = '{{ zabbix_web_dbport }}';
+$DB['DATABASE']    = '{{ zabbix_web_dbname }}';
+$DB['ENCRYPTION']  = {{ zabbix_web_dbencryption | bool | ternary('true', 'false') }};
+$DB['VERIFY_HOST'] = {{ zabbix_web_dbverifyhost | bool | ternary('true', 'false') }};
 
 // Schema name. Used for IBM DB2 and PostgreSQL.
-$DB['SCHEMA'] = '{{ zabbix_server_dbschema }}';
+$DB['SCHEMA'] = '{{ zabbix_web_dbschema }}';
 {% if not zabbix_web_connect_ha_backend %}
 $ZBX_SERVER      = '{{ zabbix_server_hostname }}';
 $ZBX_SERVER_PORT = '{{ zabbix_server_listenport }}';

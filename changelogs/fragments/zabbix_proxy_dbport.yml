@@ -1,0 +1,10 @@
+---
+bugfixes:
+  - >-
+    zabbix_proxy role - ``zabbix_proxy_dbport`` is written to ``zabbix_proxy.conf`` again. It is left
+    out when ``zabbix_proxy_dbsocket`` is set, as the proxy does not start with both
+    (https://github.com/ansible-collections/community.zabbix/issues/1838).
+  - >-
+    zabbix_proxy role - creating the PostgreSQL user now uses ``zabbix_proxy_pgsql_login_unix_socket``,
+    like the other database creation tasks
+    (https://github.com/ansible-collections/community.zabbix/issues/1838).

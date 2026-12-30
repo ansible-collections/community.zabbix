@@ -1,0 +1,2 @@
+deprecated_features:
+  - zabbix_server role - ``zabbix_server_config`` is deprecated, use ``zabbix_server_conf_file`` instead. ``zabbix_server_config`` will be removed in community.zabbix 5.0.0.

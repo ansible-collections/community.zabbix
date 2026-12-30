@@ -26,6 +26,11 @@
   tags:
     - config
 
+- name: "Deploy scripts and include files"
+  import_tasks: deploy-files.yml
+  tags:
+    - config
+
 - name: "Install launch daemon"
   template:
     src: com.zabbix.zabbix_agentd.plist.j2

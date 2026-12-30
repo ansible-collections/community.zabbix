@@ -47,8 +47,12 @@
         that:
           - "'ListenPort=10051' in _proxy_conf_lines"
           - "'DebugLevel=3' in _proxy_conf_lines"
+          - zabbix_proxy_database == 'sqlite3' or _db_port[zabbix_proxy_database] in _proxy_conf_lines
         quiet: true
       vars:
+        _db_port:
+          mysql: DBPort=3306
+          pgsql: DBPort=5432
         _proxy_conf_lines: "{{ (_proxy_conf.content | b64decode).splitlines() }}"
 
     - name: Stat zabbix_proxy.d include directory

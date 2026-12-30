@@ -4,8 +4,11 @@ zabbix_manage_repo: false
 zabbix_agent2: false
 
 _zabbix_agent_package: "zabbix{{ zabbix_agent_version | regex_replace('\\.0?', '') }}-agent"
+_zabbix_agent_install_tools: false
 _zabbix_agent_conf_dir: "/usr/local/etc/zabbix{{ zabbix_agent_version | regex_replace('\\.0?', '') }}"
 _zabbix_agent_service: zabbix_agentd
+# pkgng has no update_cache
+_zabbix_agent_update_cache: "{{ omit }}"
 
 _zabbix_agent_include_dirs:
   - "{{ _zabbix_agent_conf_dir }}/zabbix_agentd.conf.d"

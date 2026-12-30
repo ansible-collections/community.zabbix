@@ -19,6 +19,7 @@ platforms:
     groups:
       - agentd
       - ${MY_MOLECULE_VERSION:-v80}
+      - deploy_files
   - name: zabbix-agent2-${MY_MOLECULE_VERSION:-v80}-${MY_MOLECULE_IMAGE:-rockylinux10}
     image: geerlingguy/docker-${MY_MOLECULE_IMAGE:-rockylinux10}-ansible:latest
     privileged: true
@@ -29,6 +30,7 @@ platforms:
     groups:
       - agent2
       - ${MY_MOLECULE_VERSION:-v80}
+      - deploy_files
 
   # AutoPSK
   - name: zabbix-agent-${MY_MOLECULE_VERSION:-v80}-autopsk-${MY_MOLECULE_IMAGE:-rockylinux10}
@@ -42,6 +44,7 @@ platforms:
       - agentd
       - ${MY_MOLECULE_VERSION:-v80}
       - autopsk
+      - userparameters
   - name: zabbix-agent2-${MY_MOLECULE_VERSION:-v80}-autopsk-${MY_MOLECULE_IMAGE:-rockylinux10}
     image: geerlingguy/docker-${MY_MOLECULE_IMAGE:-rockylinux10}-ansible:latest
     privileged: true
@@ -53,6 +56,7 @@ platforms:
       - agent2
       - ${MY_MOLECULE_VERSION:-v80}
       - autopsk
+      - userparameters
 
   # Certificate TLS, CA from create.with_stack.docker.yml, certs from prepare.yml
   - name: zabbix-agent-${MY_MOLECULE_VERSION:-v80}-cert-${MY_MOLECULE_IMAGE:-rockylinux10}
@@ -91,7 +95,8 @@ provisioner:
     group_vars:
       all:
         ansible_connection: community.docker.docker
-        zabbix_agent_serveractive: "{{ zabbix_agent_server }}"
+        # localhost is for zabbix_get in verify.yml
+        zabbix_agent_server: "{{ zabbix_agent_serveractive }},127.0.0.1"
         zabbix_api_create_hostgroup: true
         zabbix_api_create_hosts: true
         ansible_zabbix_url_path: ""
@@ -115,24 +120,63 @@ provisioner:
         zabbix_agent_tlskeyfile: /var/lib/zabbix/enc/agent.key
         zabbix_agent_tlscertfile: /var/lib/zabbix/enc/agent.crt
         zabbix_agent_tlscafile: /var/lib/zabbix/enc/ca.crt
+      # Every kind of entry deploy-files.yml takes
+      deploy_files:
+        zabbix_agent_script_files:
+          - src: copied.sh
+          # the directory itself
+          - src: whole
+          # only what is in the directory
+          - src: contents/
+          - src: rendered.sh.j2
+          - src: rendered.sh.j2
+            name: renamed.sh
+          - name: inline.sh
+            content: |
+              #!/bin/sh
+              echo inline
+          - src: elsewhere.sh
+            dir: /opt/molecule
+          # Reusing the legacy files of zabbix_agent_userparameters
+          - src: scripts/with_scripts
+        zabbix_agent_include_files:
+          - src: copied.conf
+          - src: rendered.conf.j2
+          - src: named.conf.j2
+            name: renamed.conf
+          - name: inline.conf
+            content: |
+              UserParameter=inline.conf,echo inline
+              UserParameter=elsewhere.sh,/opt/molecule/elsewhere.sh
+          # Reusing the legacy files of zabbix_agent_userparameters
+          - src: userparameters/with_scripts.j2
+            name: userparameter_with_scripts.conf
+          - src: userparameters/no_scripts.j2
+            name: userparameter_no_scripts.conf
+      # Deprecated, remove in community.zabbix 5.0.0
+      userparameters:
+        zabbix_agent_userparameters:
+          - name: with_scripts
+            scripts_dir: with_scripts
+          - name: no_scripts
       v80:
         zabbix_agent_version: "8.0"
-        zabbix_agent_server: zabbix-server-v80
+        zabbix_agent_serveractive: zabbix-server-v80
         zabbix_api_server_host: zabbix-web-v80
         zabbix_api_server_port: 8080
       v74:
         zabbix_agent_version: "7.4"
-        zabbix_agent_server: zabbix-server-v74
+        zabbix_agent_serveractive: zabbix-server-v74
         zabbix_api_server_host: zabbix-web-v74
         zabbix_api_server_port: 8074
       v70:
         zabbix_agent_version: "7.0"
-        zabbix_agent_server: zabbix-server-v70
+        zabbix_agent_serveractive: zabbix-server-v70
         zabbix_api_server_host: zabbix-web-v70
         zabbix_api_server_port: 8070
       v60:
         zabbix_agent_version: "6.0"
-        zabbix_agent_server: zabbix-server-v60
+        zabbix_agent_serveractive: zabbix-server-v60
         zabbix_api_server_host: zabbix-web-v60
         zabbix_api_server_port: 8060
 
