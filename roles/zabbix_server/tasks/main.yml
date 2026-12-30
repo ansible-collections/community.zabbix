@@ -23,6 +23,18 @@
   tags:
     - always
 
+# Older versions pass DBHost to libpq as is, so a list without ports works there too
+- name: Check that version supports ports in the PostgreSQL host
+  when:
+    - zabbix_server_database == 'pgsql'
+    - zabbix_server_version is version('8.0', '<')
+  ansible.builtin.assert:
+    that:
+      - _zabbix_server_pgsql_endpoints | selectattr(1) | length == 0
+    fail_msg: Ports in zabbix_server_dbhost require Zabbix 8.0 or newer
+  tags:
+    - always
+
 - name: Install Repository
   ansible.builtin.include_role:
     name: community.zabbix.zabbix_repo
