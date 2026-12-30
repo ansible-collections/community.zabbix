@@ -1,0 +1,22 @@
+---
+# Each provider in _zabbix_server_providers_with_tasks_file has its own
+# initialize-providers-<provider>.yml. Others, like sql, need no initialization.
+- name: Initialize history providers
+  include_tasks: "initialize-providers-{{ _backend.provider }}.yml"
+  loop: "{{ zabbix_server_historyproviders | selectattr('provider', 'in', _zabbix_server_providers_with_tasks_file) }}"
+  loop_control:
+    loop_var: _backend
+    label: "{{ _backend.provider }}: {{ _backend.url | default('') }}"
+  vars:
+    _provider_kind: history
+  tags:
+    - database
+
+- name: Initialize telemetry provider
+  when: _backend.provider | default('') in _zabbix_server_providers_with_tasks_file
+  include_tasks: "initialize-providers-{{ _backend.provider }}.yml"
+  vars:
+    _backend: "{{ zabbix_server_telemetryprovider }}"
+    _provider_kind: telemetry
+  tags:
+    - database

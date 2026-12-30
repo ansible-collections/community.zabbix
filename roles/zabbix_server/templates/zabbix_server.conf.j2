@@ -192,7 +192,7 @@ DBHost={{ zabbix_server_dbhost }}
 # Default:
 # HistoryStorageURL=
 
-{{ zabbix_server_historystorageurl | ternary('', '# ') }}HistoryStorageURL={{ zabbix_server_historystorageurl }}
+{{ (zabbix_server_historystorageurl and not zabbix_server_historyproviders) | ternary('', '# ') }}HistoryStorageURL={{ zabbix_server_historystorageurl }}
 
 ### Option: HistoryStorageTypes{% if zabbix_server_version is version('8.0', '>=') %} - Deprecated, use HistoryProvider value_types option{% endif +%}
 #	Comma separated list of value types to be sent to the history storage.
@@ -201,7 +201,7 @@ DBHost={{ zabbix_server_dbhost }}
 # Default:
 # HistoryStorageTypes=uint,dbl,str,log,text{% if zabbix_server_version is version('8.0', '>=') %},json{% endif +%}
 
-{{ zabbix_server_historystoragetypes | ternary('', '# ') }}HistoryStorageTypes={{ zabbix_server_historystoragetypes }}
+{{ (zabbix_server_historystoragetypes and not zabbix_server_historyproviders) | ternary('', '# ') }}HistoryStorageTypes={{ zabbix_server_historystoragetypes }}
 
 ### Option: HistoryStorageDateIndex{% if zabbix_server_version is version('8.0', '>=') %} - Deprecated, use HistoryProvider date_index option{% endif +%}
 #	Enable preprocessing of history values in history storage to store values in different indices based on date.
@@ -212,7 +212,7 @@ DBHost={{ zabbix_server_dbhost }}
 # Default:
 # HistoryStorageDateIndex=0
 
-{{ zabbix_server_historystoragedateindex | ternary('', '# ') }}HistoryStorageDateIndex={{ zabbix_server_historystoragedateindex | ternary('1', '0') }}
+{{ (zabbix_server_historystoragedateindex and not zabbix_server_historyproviders) | ternary('', '# ') }}HistoryStorageDateIndex={{ zabbix_server_historystoragedateindex | ternary('1', '0') }}
 
 {% if zabbix_server_version is version('8.0', '>=') %}
 ### Option: HistoryProvider
@@ -242,6 +242,13 @@ DBHost={{ zabbix_server_dbhost }}
 # Default:
 # HistoryProvider=
 
+{% for provider in zabbix_server_historyproviders %}
+HistoryProvider={{ provider.provider }};value_types={{ provider.value_types | join(',') | to_json }}
+{%- for (name, value) in (provider | dictsort) if (name not in ['provider', 'value_types']) %}
+,{{ name }}={{ value | to_json(ensure_ascii=false) }}
+{%- endfor +%}
+{% endfor %}
+
 ### Option: TelemetryProvider
 #	Configuration of telemetry data source using format <provider>[;<options>] where:
 #		<provider> - one of supported telemetry data sources - clickhouse.
@@ -259,6 +266,13 @@ DBHost={{ zabbix_server_dbhost }}
 # Mandatory: no
 # Default:
 # TelemetryProvider=
+
+{% if zabbix_server_telemetryprovider %}
+TelemetryProvider={{ zabbix_server_telemetryprovider.provider }};
+{%- for (name, value) in (zabbix_server_telemetryprovider | dictsort) if (name != 'provider') %}
+{{ name }}={{ value | to_json(ensure_ascii=false) }}{{ ',' if not loop.last }}
+{%- endfor +%}
+{% endif %}
 {% endif %}
 
 ### Option: ExportDir
@@ -357,6 +371,8 @@ DBHost={{ zabbix_server_dbhost }}
 # Range: 0-1000
 # Default:
 # StartTelemetryQueryPollers=1
+
+StartTelemetryQueryPollers={{ zabbix_server_starttelemetryquerypollers }}
 {% endif %}
 
 {% if zabbix_server_version is version('7.0', '>=') %}

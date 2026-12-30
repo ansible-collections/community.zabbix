@@ -17,6 +17,7 @@ zabbix_server_dbname: zabbix-server
 zabbix_server_dbschema: public
 
 zabbix_server_database_sqlload: true
+zabbix_server_database_providers_sqlload: true
 zabbix_server_database_timescaledb: false
 zabbix_server_database_timescaledb_force_schema: false
 zabbix_server_privileged_host: localhost
@@ -60,6 +61,8 @@ zabbix_server_allowunsupporteddbversions: false
 zabbix_server_historystorageurl: ""
 zabbix_server_historystoragetypes: uint,dbl,str,log,text{% if zabbix_server_version is version('8.0', '>=') %},json{% endif %}
 zabbix_server_historystoragedateindex: false
+zabbix_server_historyproviders: []
+zabbix_server_telemetryprovider: {}
 zabbix_server_exportdir: ""
 zabbix_server_exportfilesize: 1G
 zabbix_server_exporttype: ""
@@ -68,6 +71,7 @@ zabbix_server_startinternalpollers: ""
 zabbix_server_startagentpollers: 1
 zabbix_server_starthttpagentpollers: 1
 zabbix_server_startsnmppollers: 1
+zabbix_server_starttelemetryquerypollers: 1
 zabbix_server_maxconcurrentchecksperpoller: 1000
 zabbix_server_startipmipollers: 0
 zabbix_server_startpreprocessors: 16

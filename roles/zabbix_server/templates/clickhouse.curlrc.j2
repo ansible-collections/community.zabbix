@@ -1,0 +1,13 @@
+silent
+show-error
+fail
+max-time = 60
+{% if _backend.username is defined %}
+user = {{ (_backend.username ~ ':' ~ _backend.password | default('')) | to_json(ensure_ascii=false) }}
+{% endif %}
+{% if not _clickhouse_validate_certs %}
+insecure
+{% endif %}
+{% if _clickhouse_ca_location %}
+capath = {{ _clickhouse_ca_location | to_json }}
+{% endif %}
