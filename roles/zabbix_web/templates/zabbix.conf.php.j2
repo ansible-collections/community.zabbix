@@ -27,7 +27,7 @@ $IMAGE_FORMAT_DEFAULT = IMAGE_FORMAT_PNG;
 
 {% if zabbix_server_history_url is defined %}
 $HISTORY['url']		= {{ zabbix_server_history_url }};
-$HISTORY['types']	= {{ zabbix_server_history_types | to_json }};
+$HISTORY['types']	= {{ zabbix_web_history_types | to_json }};
 {% endif %}
 
 {% if zabbix_web_doubleprecision is defined and zabbix_web_doubleprecision %}

@@ -3,6 +3,7 @@
 _zabbix_web_renamed_vars:
   enable_version_check: zabbix_web_version_check
   zabbix_api_server_url: zabbix_web_vhost_name
+  zabbix_server_history_types: zabbix_web_history_types
   zabbix_url_aliases: zabbix_web_vhost_aliases
 
 _zabbix_web_database_default_port:
@@ -12,6 +13,20 @@ _zabbix_web_database_default_port:
 _zabbix_web_db_type:
   mysql: MYSQL
   pgsql: POSTGRESQL
+
+_zabbix_web_default_history_types:
+  - uint
+  - dbl
+  - str
+  - log
+  - text
+  - "{{ zabbix_web_version is version('8.0', '>=') | ternary('json', '') }}"
+# The server role's setting is a comma-separated string, the frontend needs a list.
+_zabbix_web_history_types: >-
+  {{
+    zabbix_server_historystoragetypes | default('') | split(',') | select | list
+    | default(_zabbix_web_default_history_types | select | list, true)
+  }}
 
 _zabbix_web_os_key: "{{ (ansible_facts.os_family in ['RedHat', 'Suse']) | ternary(ansible_facts.os_family, ansible_facts.distribution) }}-{{ ansible_facts.distribution_major_version }}"
 _zabbix_web_valid_versions:

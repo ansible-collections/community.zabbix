@@ -93,12 +93,7 @@ zabbix_web_version_minor: "*"
 #  - "'log' => 'http://localhost:9200'"
 #  - "'dbl' => 'http://localhost:9200'"
 #  - "'str' => 'http://localhost:9200'"
-zabbix_server_history_types:
-  - "str"
-  - "text"
-  - "log"
-  - "uint"
-  - "dbl"
+zabbix_web_history_types: "{{ zabbix_server_history_types | default(_zabbix_web_history_types) }}"
 
 # SELinux specific
 selinux_allow_httpd_can_connect_ldap: false

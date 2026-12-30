@@ -1,0 +1,4 @@
+deprecated_features:
+  - zabbix_web role - ``zabbix_server_history_types`` is deprecated, use ``zabbix_web_history_types`` instead. ``zabbix_server_history_types`` will be removed in community.zabbix 5.0.0.
+minor_changes:
+  - zabbix_web role - added ``zabbix_web_history_types``, which replaces ``zabbix_server_history_types``. It falls back to the old name, then to the ``zabbix_server`` role's ``zabbix_server_historystoragetypes``. The default includes ``json`` on Zabbix 8.0 and later.
