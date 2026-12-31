@@ -336,6 +336,7 @@ The following table lists all variables that are exposed to modify the configura
 | ProxyOfflineBuffer           | zabbix_proxy_proxyofflinebuffer           | 1                                       |       |
 | HeartbeatFrequency           | zabbix_proxy_heartbeatfrequency           | 60 (deprecated)                         | v6.2- |
 | ProxyBufferMode              | zabbix_proxy_proxybuffermode              | disk                                    | v7.0+ |
+| ProxyMemoryBufferSize        | zabbix_proxy_proxymemorybuffersize        | 0                                       | v7.0+ |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | ConfigFrequency | zabbix_proxy_configfrequency | 3600 | Being deprecated. In conflict with ProxyConfigFrequency. |
@@ -363,7 +364,6 @@ The following table lists all variables that are exposed to modify the configura
 | MaxConcurrentChecksPerPoller | zabbix_proxy_maxconcurrentchecksperpoller | 1000 | Version 7.0 or Greater |
 | ProxyConfigFrequency | zabbix_proxy_proxyconfigfrequency | 10 | Version 6.4 or Greater |
 | ProxyMemoryBufferAge | zabbix_proxy_proxymemorybufferage | 0 | Version 7.0 or Greater |
-| ProxyMemoryBufferSize | zabbix_proxy_proxymemorybuffersize | 0 | Version 7.0 or Greater |
 | SNMPTrapperFile | zabbix_proxy_snmptrapperfile | /tmp/zabbix_traps.tmp | |
 | SSHKeyLocation | zabbix_proxy_sshkeylocation || |
 | SSLCALocation | zabbix_proxy_sslcalocation || |

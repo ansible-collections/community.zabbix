@@ -70,6 +70,7 @@ zabbix_proxy_proxylocalbuffer: 0
 zabbix_proxy_proxyofflinebuffer: 1
 zabbix_proxy_heartbeatfrequency: 60
 zabbix_proxy_proxybuffermode: disk
+zabbix_proxy_proxymemorybuffersize: 0 # 16M
 zabbix_proxy_allowroot: false
 zabbix_proxy_cachesize: 32M
 zabbix_proxy_configfrequency: 3600
@@ -89,7 +90,6 @@ zabbix_proxy_logslowqueries: 0
 zabbix_proxy_maxconcurrentchecksperpoller: 1000
 zabbix_proxy_proxyconfigfrequency: 10
 zabbix_proxy_proxymemorybufferage: 0
-zabbix_proxy_proxymemorybuffersize: 0
 zabbix_proxy_snmptrapperfile: /tmp/zabbix_traps.tmp
 zabbix_proxy_startagentpollers: 1
 zabbix_proxy_startbrowserpollers: 1

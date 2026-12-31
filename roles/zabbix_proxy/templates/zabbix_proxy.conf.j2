@@ -332,6 +332,19 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 # ProxyBufferMode=disk
 
 {{ zabbix_proxy_proxybuffermode | ternary('', '# ') }}ProxyBufferMode={{ zabbix_proxy_proxybuffermode }}
+
+### Option: ProxyMemoryBufferSize
+#	Size of shared memory cache for collected history, discovery and auto registration data, in bytes.
+#	If enabled (not zero) proxy will keep history discovery and auto registration data in memory unless
+#	cache is full or stored records are older than defined ProxyMemoryBufferAge.
+#	This parameter cannot be used together with ProxyLocalBuffer parameter.
+#
+# Mandatory: no
+# Range: 0,128K-2G
+# Default:
+# ProxyMemoryBufferSize=0
+
+{{ (zabbix_proxy_proxymemorybuffersize | string | length > 0) | ternary('', '# ') }}ProxyMemoryBufferSize={{ zabbix_proxy_proxymemorybuffersize }}
 {% endif %}
 
 # This configuration file is "minimalized", which means all the original comments 
@@ -375,7 +388,6 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 
 {% if zabbix_proxy_version is version('7.0', '>=') %}
 {{ (zabbix_proxy_proxymemorybufferage is defined and zabbix_proxy_proxymemorybufferage is not none) | ternary('','# ') }}ProxyMemoryBufferAge={{ zabbix_proxy_proxymemorybufferage | default('') }}
-{{ (zabbix_proxy_proxymemorybuffersize is defined and zabbix_proxy_proxymemorybuffersize is not none) | ternary('','# ') }}ProxyMemoryBufferSize={{ zabbix_proxy_proxymemorybuffersize | default('') }}
 {% endif %}
 {{ (zabbix_proxy_snmptrapperfile is defined and zabbix_proxy_snmptrapperfile is not none) | ternary('','# ') }}SNMPTrapperFile={{ zabbix_proxy_snmptrapperfile | default('') }}
 {{ (zabbix_proxy_sshkeylocation is defined and zabbix_proxy_sshkeylocation is not none) | ternary('','# ') }}SSHKeyLocation={{ zabbix_proxy_sshkeylocation | default('') }}
