@@ -344,6 +344,7 @@ The following table lists all variables that are exposed to modify the configura
 | StartPollers                 | zabbix_proxy_startpollers                 | 5                                       |       |
 | StartInternalPollers         | zabbix_proxy_startinternalpollers         |                                         | v7.0.33+, v8.0.1+, not in v7.4 |
 | StartAgentPollers            | zabbix_proxy_startagentpollers            | 1                                       | v7.0+ |
+| StartHTTPAgentPollers        | zabbix_proxy_starthttpagentpollers        | 1                                       | v7.0+ |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
@@ -376,7 +377,6 @@ The following table lists all variables that are exposed to modify the configura
 | StartDBSyncers | zabbix_proxy_startdbsyncers |4| |
 | StartDiscoverers | zabbix_proxy_startdiscoverers |1| |
 | StartHistoryPollers | zabbix_proxy_starthistorypollers | 1 | Version 6.0 |
-| StartHTTPAgentPollers | zabbix_proxy_starthttpagentpollers | 1 | Version 7.0 or Greater |
 | StartHTTPPollers | zabbix_proxy_starthttppollers |1| |
 | StartIPMIPollers | zabbix_proxy_startipmipollers |0| |
 | StartJavaPollers | zabbix_proxy_startjavapollers |0 | |
