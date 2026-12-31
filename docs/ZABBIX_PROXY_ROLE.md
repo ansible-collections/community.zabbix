@@ -322,6 +322,7 @@ The following table lists all variables that are exposed to modify the configura
 | EnableRemoteCommands         | zabbix_proxy_enableremotecommands         | `false`                                 | bool  |
 | LogRemoteCommands            | zabbix_proxy_logremotecommands            | `false`                                 | bool  |
 | PidFile                      | zabbix_proxy_pidfile                      | /var/run/zabbix/zabbix_proxy.pid        |       |
+| SocketDir                    | zabbix_proxy_socketdir                    | /var/run/zabbix                         |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | AllowUnsupportedDBVersions | zabbix_proxy_allowunsupporteddbversions | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
@@ -363,7 +364,6 @@ The following table lists all variables that are exposed to modify the configura
 | ProxyMemoryBufferSize | zabbix_proxy_proxymemorybuffersize | 0 | Version 7.0 or Greater |
 | ProxyOfflineBuffer | zabbix_proxy_proxyofflinebuffer | 1 | |
 | SNMPTrapperFile | zabbix_proxy_snmptrapperfile | /tmp/zabbix_traps.tmp | |
-| SocketDir | zabbix_proxy_socketdir | /var/run/zabbix | |
 | SSHKeyLocation | zabbix_proxy_sshkeylocation || |
 | SSLCALocation | zabbix_proxy_sslcalocation || |
 | SSLCertLocation | zabbix_proxy_sslcertlocation || |
