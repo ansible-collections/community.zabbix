@@ -217,6 +217,25 @@ DBHost={{ zabbix_proxy_dbhost }}
 
 {{ zabbix_proxy_dbpassword | ternary('', '# ') }}DBPassword={{ zabbix_proxy_dbpassword }}
 
+### Option: DBSocket
+#	Path to MySQL socket.
+#
+# Mandatory: no
+# Default:
+# DBSocket=
+
+{{ zabbix_proxy_dbsocket | ternary('', '# ') }}DBSocket={{ zabbix_proxy_dbsocket }}
+
+# Option: DBPort
+#	Database port when not using local socket. Ignored for SQLite.
+#
+# Mandatory: no
+# Default for MySQL: 3306
+# Default for PostgreSQL: 5432
+# DBPort=
+
+{{ (zabbix_proxy_dbport and not zabbix_proxy_dbsocket) | ternary('', '# ') }}DBPort={{ zabbix_proxy_dbport }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
@@ -233,9 +252,6 @@ DBHost={{ zabbix_proxy_dbhost }}
 
 
 {{ (zabbix_proxy_datasenderfrequency is defined and zabbix_proxy_datasenderfrequency is not none) | ternary('','# ') }}DataSenderFrequency={{ zabbix_proxy_datasenderfrequency | default('') }}
-{# The proxy refuses to start when both DBPort and DBSocket are set #}
-{{ (zabbix_proxy_dbport and not zabbix_proxy_dbsocket) | ternary('', '# ') }}DBPort={{ zabbix_proxy_dbport }}
-{{ zabbix_proxy_dbsocket | ternary('', '# ') }}DBSocket={{ zabbix_proxy_dbsocket }}
 {{ (zabbix_proxy_dbtlscafile is defined and zabbix_proxy_dbtlscafile is not none) | ternary('','# ') }}DBTLSCAFile={{ zabbix_proxy_dbtlscafile | default('') }}
 {{ (zabbix_proxy_dbtlscertfile is defined and zabbix_proxy_dbtlscertfile is not none) | ternary('','# ') }}DBTLSCertFile={{ zabbix_proxy_dbtlscertfile | default('') }}
 {{ (zabbix_proxy_dbtlscipher is defined and zabbix_proxy_dbtlscipher is not none) | ternary('','# ') }}DBTLSCipher={{ zabbix_proxy_dbtlscipher | default('') }}

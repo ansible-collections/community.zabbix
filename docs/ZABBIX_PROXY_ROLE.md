@@ -328,13 +328,13 @@ The following table lists all variables that are exposed to modify the configura
 | DBSchema                     | zabbix_proxy_dbschema                     | public                                  |       |
 | DBUser                       | zabbix_proxy_dbuser                       | zabbix_proxy                            |       |
 | DBPassword                   | zabbix_proxy_dbpassword                   | zabbix_proxy                            |       |
+| DBSocket                     | zabbix_proxy_dbsocket                     |                                         | MySQL only |
+| DBPort                       | zabbix_proxy_dbport                       | Varies by database                      | Not written when `zabbix_proxy_dbsocket` is set |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | AllowUnsupportedDBVersions | zabbix_proxy_allowunsupporteddbversions | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | ConfigFrequency | zabbix_proxy_configfrequency | 3600 | Being deprecated. In conflict with ProxyConfigFrequency. |
 | DataSenderFrequency | zabbix_proxy_datasenderfrequency | 1 | |
-| DBPort | zabbix_proxy_dbport | Varies by database | Not written when `zabbix_proxy_dbsocket` is set |
-| DBSocket | zabbix_proxy_dbsocket || MySQL only |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
 | DBTLSCipher | zabbix_proxy_dbtlscipher || |
