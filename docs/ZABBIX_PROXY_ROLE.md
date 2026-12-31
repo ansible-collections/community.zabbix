@@ -347,6 +347,7 @@ The following table lists all variables that are exposed to modify the configura
 | StartHTTPAgentPollers        | zabbix_proxy_starthttpagentpollers        | 1                                       | v7.0+ |
 | StartSNMPPollers             | zabbix_proxy_startsnmppollers             | 1                                       | v7.0+ |
 | StartTelemetryQueryPollers   | zabbix_proxy_starttelemetryquerypollers   | 1                                       | v8.0+ |
+| MaxConcurrentChecksPerPoller | zabbix_proxy_maxconcurrentchecksperpoller | 1000                                    | v7.0+ |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
@@ -369,7 +370,6 @@ The following table lists all variables that are exposed to modify the configura
 | LoadModule | zabbix_proxy_loadmodule || |
 | LoadModulePath | zabbix_proxy_loadmodulepath | /usr/lib/zabbix/modules| |
 | LogSlowQueries | zabbix_proxy_logslowqueries | 0 | |
-| MaxConcurrentChecksPerPoller | zabbix_proxy_maxconcurrentchecksperpoller | 1000 | Version 7.0 or Greater |
 | SNMPTrapperFile | zabbix_proxy_snmptrapperfile | /tmp/zabbix_traps.tmp | |
 | SSHKeyLocation | zabbix_proxy_sshkeylocation || |
 | SSLCALocation | zabbix_proxy_sslcalocation || |
