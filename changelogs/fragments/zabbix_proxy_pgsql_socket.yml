@@ -1,0 +1,5 @@
+---
+bugfixes:
+  - >-
+    zabbix_proxy role - an empty ``zabbix_proxy_dbhost``, which makes the proxy use the local
+    PostgreSQL socket, no longer fails with ``Empty hostname produced from delegate_to``.

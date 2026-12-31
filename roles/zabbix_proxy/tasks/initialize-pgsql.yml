@@ -21,7 +21,7 @@
   become_user: postgres
   delegate_to: "{{ zabbix_proxy_dbhost_run_install | ternary(delegated_dbhost, inventory_hostname) }}"
   vars:
-    delegated_dbhost: "{{ (zabbix_proxy_dbhost == 'localhost') | ternary(inventory_hostname, zabbix_proxy_dbhost) }}"
+    delegated_dbhost: "{{ (zabbix_proxy_dbhost in ['', 'localhost']) | ternary(inventory_hostname, zabbix_proxy_dbhost) }}"
   tags:
     - database
   block:
