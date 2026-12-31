@@ -1,0 +1,2 @@
+minor_changes:
+  - zabbix_proxy role - ``zabbix_proxy_server`` now defaults to ``127.0.0.1``, the same as in the Zabbix packages, instead of ``192.168.1.1``. Set it explicitly if you relied on the old default.
