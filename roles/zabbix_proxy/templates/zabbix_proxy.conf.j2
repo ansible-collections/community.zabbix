@@ -207,6 +207,16 @@ DBHost={{ zabbix_proxy_dbhost }}
 
 {{ zabbix_proxy_dbuser | ternary('', '# ') }}DBUser={{ zabbix_proxy_dbuser }}
 
+### Option: DBPassword
+#	Database password. Ignored for SQLite.
+#	Comment this line if no password is used.
+#
+# Mandatory: no
+# Default:
+# DBPassword=
+
+{{ zabbix_proxy_dbpassword | ternary('', '# ') }}DBPassword={{ zabbix_proxy_dbpassword }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
@@ -223,7 +233,6 @@ DBHost={{ zabbix_proxy_dbhost }}
 
 
 {{ (zabbix_proxy_datasenderfrequency is defined and zabbix_proxy_datasenderfrequency is not none) | ternary('','# ') }}DataSenderFrequency={{ zabbix_proxy_datasenderfrequency | default('') }}
-{{ (zabbix_proxy_dbpassword is defined and zabbix_proxy_dbpassword is not none) | ternary('','# ') }}DBPassword={{ zabbix_proxy_dbpassword | default('') }}
 {# The proxy refuses to start when both DBPort and DBSocket are set #}
 {{ (zabbix_proxy_dbport and not zabbix_proxy_dbsocket) | ternary('', '# ') }}DBPort={{ zabbix_proxy_dbport }}
 {{ zabbix_proxy_dbsocket | ternary('', '# ') }}DBSocket={{ zabbix_proxy_dbsocket }}
