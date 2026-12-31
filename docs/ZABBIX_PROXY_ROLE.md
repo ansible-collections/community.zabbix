@@ -364,6 +364,7 @@ The following table lists all variables that are exposed to modify the configura
 | VMwarePerfFrequency          | zabbix_proxy_vmwareperffrequency          | 60                                      |       |
 | VMwareCacheSize              | zabbix_proxy_vmwarecachesize              | 8M                                      |       |
 | VMwareTimeout                | zabbix_proxy_vmwaretimeout                | 10                                      |       |
+| SNMPTrapperFile              | zabbix_proxy_snmptrapperfile              | /tmp/zabbix_traps.tmp                   |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
@@ -384,7 +385,6 @@ The following table lists all variables that are exposed to modify the configura
 | LoadModule | zabbix_proxy_loadmodule || |
 | LoadModulePath | zabbix_proxy_loadmodulepath | /usr/lib/zabbix/modules| |
 | LogSlowQueries | zabbix_proxy_logslowqueries | 0 | |
-| SNMPTrapperFile | zabbix_proxy_snmptrapperfile | /tmp/zabbix_traps.tmp | |
 | SSHKeyLocation | zabbix_proxy_sshkeylocation || |
 | SSLCALocation | zabbix_proxy_sslcalocation || |
 | SSLCertLocation | zabbix_proxy_sslcertlocation || |
