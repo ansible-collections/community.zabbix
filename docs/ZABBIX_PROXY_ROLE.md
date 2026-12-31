@@ -321,6 +321,7 @@ The following table lists all variables that are exposed to modify the configura
 | DebugLevel                   | zabbix_proxy_debuglevel                   | 3                                       |       |
 | EnableRemoteCommands         | zabbix_proxy_enableremotecommands         | `false`                                 | bool  |
 | LogRemoteCommands            | zabbix_proxy_logremotecommands            | `false`                                 | bool  |
+| PidFile                      | zabbix_proxy_pidfile                      | /var/run/zabbix/zabbix_proxy.pid        |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | AllowUnsupportedDBVersions | zabbix_proxy_allowunsupporteddbversions | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
@@ -355,7 +356,6 @@ The following table lists all variables that are exposed to modify the configura
 | LoadModulePath | zabbix_proxy_loadmodulepath | /usr/lib/zabbix/modules| |
 | LogSlowQueries | zabbix_proxy_logslowqueries | 0 | |
 | MaxConcurrentChecksPerPoller | zabbix_proxy_maxconcurrentchecksperpoller | 1000 | Version 7.0 or Greater |
-| PidFile | zabbix_proxy_pidfile | /var/run/zabbix/zabbix_proxy.pid| |
 | ProxyBufferMode | zabbix_proxy_proxybuffermode | disk | Version 7.0 or Greater |
 | ProxyConfigFrequency | zabbix_proxy_proxyconfigfrequency | 10 | Version 6.4 or Greater |
 | ProxyLocalBuffer | zabbix_proxy_proxylocalbuffer |0| |

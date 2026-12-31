@@ -143,6 +143,15 @@
 
 {{ (zabbix_proxy_logremotecommands | string | length > 0) | ternary('', '# ') }}LogRemoteCommands={{ zabbix_proxy_logremotecommands | ternary('1', '0') }}
 
+### Option: PidFile
+#	Name of PID file.
+#
+# Mandatory: no
+# Default:
+# PidFile=/tmp/zabbix_proxy.pid
+
+{{ zabbix_proxy_pidfile | ternary('', '# ') }}PidFile={{ zabbix_proxy_pidfile }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
@@ -193,7 +202,6 @@
 {% if zabbix_proxy_version is version('7.0', '>=') %}
 {{ (zabbix_proxy_maxconccurentchecksperpoller is defined and zabbix_proxy_maxconccurentchecksperpoller is not none) | ternary('','# ') }}MaxConcurrentChecksPerPoller={{ zabbix_proxy_maxconccurentchecksperpoller | default('') }}
 {% endif %}
-{{ (zabbix_proxy_pidfile is defined and zabbix_proxy_pidfile is not none) | ternary('','# ') }}PidFile={{ zabbix_proxy_pidfile | default('') }}
 {% if zabbix_proxy_version is version('7.0', '>=') %}
 {{ (zabbix_proxy_proxybuffermode is defined and zabbix_proxy_proxybuffermode is not none) | ternary('','# ') }}ProxyBufferMode={{ zabbix_proxy_proxybuffermode | default('') }}
 {% endif %}
