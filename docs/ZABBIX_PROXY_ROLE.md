@@ -356,6 +356,9 @@ The following table lists all variables that are exposed to modify the configura
 | StartPingers                 | zabbix_proxy_startpingers                 | 1                                       |       |
 | StartDiscoverers             | zabbix_proxy_startdiscoverers             | 5                                       |       |
 | StartHTTPPollers             | zabbix_proxy_starthttppollers             | 1                                       |       |
+| JavaGateway                  | zabbix_proxy_javagateway                  |                                         |       |
+| JavaGatewayPort              | zabbix_proxy_javagatewayport              | 10052                                   |       |
+| StartJavaPollers             | zabbix_proxy_startjavapollers             | 0                                       |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
@@ -371,8 +374,6 @@ The following table lists all variables that are exposed to modify the configura
 | HistoryIndexCacheSize | zabbix_proxy_historyindexcachesize | 4M| |
 | HousekeepingFrequency | zabbix_proxy_housekeepingfrequency |1| |
 | Include | zabbix_proxy_include | /etc/zabbix/zabbix_proxy.conf.d/*.conf | |
-| JavaGateway | zabbix_proxy_javagateway || |
-| JavaGatewayPort | zabbix_proxy_javagatewayport |10052| |
 | ListenBacklog | zabbix_proxy_listenbacklog || |
 | ListenIP | zabbix_proxy_listenip |0.0.0.0 | |
 | LoadModule | zabbix_proxy_loadmodule || |
@@ -385,7 +386,6 @@ The following table lists all variables that are exposed to modify the configura
 | SSLKeyLocation | zabbix_proxy_sslkeylocation || |
 | StartBrowserPollers | zabbix_proxy_startbrowserpollers | 1 | Version 7.0 or Greater |
 | StartDBSyncers | zabbix_proxy_startdbsyncers |4| |
-| StartJavaPollers | zabbix_proxy_startjavapollers |0 | |
 | StartODBCPollers | zabbix_proxy_startodbcpollers |1| |
 | StartSNMPTrapper | zabbix_proxy_startsnmptrapper | 0 | |
 | StartVMwareCollectors | zabbix_proxy_startvmwarecollectors | 0 | |

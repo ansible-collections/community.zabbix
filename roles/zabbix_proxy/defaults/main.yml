@@ -90,6 +90,9 @@ zabbix_proxy_starttrappers: 5
 zabbix_proxy_startpingers: 1
 zabbix_proxy_startdiscoverers: 5
 zabbix_proxy_starthttppollers: 1
+zabbix_proxy_javagateway: ""
+zabbix_proxy_javagatewayport: 10052
+zabbix_proxy_startjavapollers: 0
 zabbix_proxy_allowroot: false
 zabbix_proxy_cachesize: 32M
 zabbix_proxy_externalscripts: /usr/lib/zabbix/externalscripts
@@ -99,7 +102,6 @@ zabbix_proxy_housekeepingfrequency: 1
 zabbix_proxy_include_dir: "{{ zabbix_proxy_conf_dir }}/zabbix_proxy.d"
 zabbix_proxy_include: "{{ zabbix_proxy_include_dir }}/*.conf"
 zabbix_proxy_include_mode: "0755"
-zabbix_proxy_javagatewayport: 10052
 zabbix_proxy_listenip: 0.0.0.0
 zabbix_proxy_libdir: /usr/lib/zabbix
 zabbix_proxy_loadmodulepath: "{{ zabbix_proxy_libdir }}/modules"
@@ -107,7 +109,6 @@ zabbix_proxy_logslowqueries: 0
 zabbix_proxy_snmptrapperfile: /tmp/zabbix_traps.tmp
 zabbix_proxy_startbrowserpollers: 1
 zabbix_proxy_startdbsyncers: 4
-zabbix_proxy_startjavapollers: 0
 zabbix_proxy_startodbcpollers: 1
 zabbix_proxy_startsnmptrapper: 0
 zabbix_proxy_startvmwarecollectors: 0
