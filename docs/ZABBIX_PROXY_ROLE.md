@@ -367,6 +367,7 @@ The following table lists all variables that are exposed to modify the configura
 | VMwareTimeout                | zabbix_proxy_vmwaretimeout                | 10                                      |       |
 | SNMPTrapperFile              | zabbix_proxy_snmptrapperfile              | /tmp/zabbix_traps.tmp                   |       |
 | StartSNMPTrapper             | zabbix_proxy_startsnmptrapper             | 0                                       |       |
+| HousekeepingFrequency        | zabbix_proxy_housekeepingfrequency        | 1                                       |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
@@ -380,7 +381,6 @@ The following table lists all variables that are exposed to modify the configura
 | FpingLocation | zabbix_proxy_fpinglocation | OS Specific Value | |
 | HistoryCacheSize | zabbix_proxy_historycachesize | 16M| |
 | HistoryIndexCacheSize | zabbix_proxy_historyindexcachesize | 4M| |
-| HousekeepingFrequency | zabbix_proxy_housekeepingfrequency |1| |
 | Include | zabbix_proxy_include | /etc/zabbix/zabbix_proxy.conf.d/*.conf | |
 | ListenBacklog | zabbix_proxy_listenbacklog || |
 | LoadModule | zabbix_proxy_loadmodule || |
