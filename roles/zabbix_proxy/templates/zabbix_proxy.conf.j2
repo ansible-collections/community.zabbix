@@ -360,6 +360,28 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 {{ (zabbix_proxy_proxymemorybufferage | string | length > 0) | ternary('', '# ') }}ProxyMemoryBufferAge={{ zabbix_proxy_proxymemorybufferage }}
 {% endif %}
 
+### Option: ConfigFrequency - Deprecated, use ProxyConfigFrequency
+#	How often proxy retrieves configuration data from Zabbix Server in seconds.
+#	For a proxy in the passive mode this parameter will be ignored.
+# Mandatory: no
+
+{% if zabbix_proxy_version is version('6.4', '<') %}
+{{ (zabbix_proxy_configfrequency or zabbix_proxy_proxyconfigfrequency) | ternary('', '# ') }}ConfigFrequency={{ zabbix_proxy_configfrequency | default(zabbix_proxy_proxyconfigfrequency, true) }}
+{% endif %}
+
+### Option: ProxyConfigFrequency
+#	How often proxy retrieves configuration data from Zabbix Server in seconds.
+#	For a proxy in the passive mode this parameter will be ignored.
+#
+# Mandatory: no
+# Range: 1-3600*24*7
+# Default:
+# ProxyConfigFrequency=10
+
+{% if zabbix_proxy_version is version('6.4', '>=') %}
+{{ zabbix_proxy_proxyconfigfrequency | ternary('', '# ') }}ProxyConfigFrequency={{ zabbix_proxy_proxyconfigfrequency }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
@@ -367,11 +389,6 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 {{ (zabbix_proxy_allowroot is defined and zabbix_proxy_allowroot is not none) | ternary('','# ') }}AllowRoot={{ zabbix_proxy_allowroot | default (false) | ternary('1', '0') }}
 {{ (zabbix_proxy_cachesize is defined and zabbix_proxy_cachesize is not none) | ternary('','# ') }}CacheSize={{ zabbix_proxy_cachesize | default('') }}
 
-{% if zabbix_proxy_version is version('6.4', '>=') %}
-{{ (zabbix_proxy_proxyconfigfrequency is defined and zabbix_proxy_proxyconfigfrequency is not none) | ternary('','# ') }}ProxyConfigFrequency={{ zabbix_proxy_proxyconfigfrequency | default('') }}
-{% else %}
-{{ (zabbix_proxy_configfrequency is defined and zabbix_proxy_configfrequency is not none) | ternary('','# ') }}ConfigFrequency={{ zabbix_proxy_configfrequency | default('') }}
-{% endif %}
 
 
 {{ (zabbix_proxy_datasenderfrequency is defined and zabbix_proxy_datasenderfrequency is not none) | ternary('','# ') }}DataSenderFrequency={{ zabbix_proxy_datasenderfrequency | default('') }}

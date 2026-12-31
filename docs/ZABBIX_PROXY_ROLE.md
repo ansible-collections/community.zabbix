@@ -338,9 +338,10 @@ The following table lists all variables that are exposed to modify the configura
 | ProxyBufferMode              | zabbix_proxy_proxybuffermode              | disk                                    | v7.0+ |
 | ProxyMemoryBufferSize        | zabbix_proxy_proxymemorybuffersize        | 0                                       | v7.0+ |
 | ProxyMemoryBufferAge         | zabbix_proxy_proxymemorybufferage         | 0                                       | v7.0+ |
+| ConfigFrequency              | zabbix_proxy_configfrequency              | 3600                                    | deprecated |
+| ProxyConfigFrequency         | zabbix_proxy_proxyconfigfrequency         | 10                                      | v6.4+ |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
-| ConfigFrequency | zabbix_proxy_configfrequency | 3600 | Being deprecated. In conflict with ProxyConfigFrequency. |
 | DataSenderFrequency | zabbix_proxy_datasenderfrequency | 1 | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
@@ -363,7 +364,6 @@ The following table lists all variables that are exposed to modify the configura
 | LoadModulePath | zabbix_proxy_loadmodulepath | /usr/lib/zabbix/modules| |
 | LogSlowQueries | zabbix_proxy_logslowqueries | 0 | |
 | MaxConcurrentChecksPerPoller | zabbix_proxy_maxconcurrentchecksperpoller | 1000 | Version 7.0 or Greater |
-| ProxyConfigFrequency | zabbix_proxy_proxyconfigfrequency | 10 | Version 6.4 or Greater |
 | SNMPTrapperFile | zabbix_proxy_snmptrapperfile | /tmp/zabbix_traps.tmp | |
 | SSHKeyLocation | zabbix_proxy_sshkeylocation || |
 | SSLCALocation | zabbix_proxy_sslcalocation || |
