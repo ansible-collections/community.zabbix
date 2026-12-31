@@ -343,6 +343,7 @@ The following table lists all variables that are exposed to modify the configura
 | DataSenderFrequency          | zabbix_proxy_datasenderfrequency          | 1                                       |       |
 | StartPollers                 | zabbix_proxy_startpollers                 | 5                                       |       |
 | StartInternalPollers         | zabbix_proxy_startinternalpollers         |                                         | v7.0.33+, v8.0.1+, not in v7.4 |
+| StartAgentPollers            | zabbix_proxy_startagentpollers            | 1                                       | v7.0+ |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
@@ -371,7 +372,6 @@ The following table lists all variables that are exposed to modify the configura
 | SSLCALocation | zabbix_proxy_sslcalocation || |
 | SSLCertLocation | zabbix_proxy_sslcertlocation || |
 | SSLKeyLocation | zabbix_proxy_sslkeylocation || |
-| StartAgentPollers | zabbix_proxy_startagentpollers | 1 | Version 7.0 or Greater |
 | StartBrowserPollers | zabbix_proxy_startbrowserpollers | 1 | Version 7.0 or Greater |
 | StartDBSyncers | zabbix_proxy_startdbsyncers |4| |
 | StartDiscoverers | zabbix_proxy_startdiscoverers |1| |

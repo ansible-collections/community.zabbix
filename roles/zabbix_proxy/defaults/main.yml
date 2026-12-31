@@ -77,6 +77,7 @@ zabbix_proxy_proxyconfigfrequency: 10
 zabbix_proxy_datasenderfrequency: 1
 zabbix_proxy_startpollers: 5
 zabbix_proxy_startinternalpollers: ""
+zabbix_proxy_startagentpollers: 1
 zabbix_proxy_allowroot: false
 zabbix_proxy_cachesize: 32M
 zabbix_proxy_externalscripts: /usr/lib/zabbix/externalscripts
@@ -93,7 +94,6 @@ zabbix_proxy_loadmodulepath: "{{ zabbix_proxy_libdir }}/modules"
 zabbix_proxy_logslowqueries: 0
 zabbix_proxy_maxconcurrentchecksperpoller: 1000
 zabbix_proxy_snmptrapperfile: /tmp/zabbix_traps.tmp
-zabbix_proxy_startagentpollers: 1
 zabbix_proxy_startbrowserpollers: 1
 zabbix_proxy_startdbsyncers: 4
 zabbix_proxy_startdiscoverers: 1

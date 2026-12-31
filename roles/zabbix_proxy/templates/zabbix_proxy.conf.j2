@@ -415,6 +415,16 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 # StartInternalPollers=3
 
 {{ zabbix_proxy_startinternalpollers | ternary('', '# ') }}StartInternalPollers={{ zabbix_proxy_startinternalpollers }}
+
+### Option: StartAgentPollers
+#	Number of pre-forked instances of asynchronous Zabbix agent pollers. Also see MaxConcurrentChecksPerPoller.
+#
+# Mandatory: no
+# Range: 0-1000
+# Default:
+# StartAgentPollers=1
+
+{{ (zabbix_proxy_startagentpollers | string | length > 0) | ternary('', '# ') }}StartAgentPollers={{ zabbix_proxy_startagentpollers }}
 {% endif %}
 
 # This configuration file is "minimalized", which means all the original comments 
@@ -456,7 +466,6 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 {{ (zabbix_proxy_sslcertlocation is defined and zabbix_proxy_sslcertlocation is not none) | ternary('','# ') }}SSLCertLocation={{ zabbix_proxy_sslcertlocation | default('') }}
 {{ (zabbix_proxy_sslkeylocation is defined and zabbix_proxy_sslkeylocation is not none) | ternary('','# ') }}SSLKeyLocation={{ zabbix_proxy_sslkeylocation | default('') }}
 {% if zabbix_proxy_version is version('7.0', '>=') %}
-{{ (zabbix_proxy_startagentpollers is defined and zabbix_proxy_startagentpollers is not none) | ternary('','# ') }}StartAgentPollers={{ zabbix_proxy_startagentpollers | default('') }}
 {{ (zabbix_proxy_startbrowserpollers is defined and zabbix_proxy_startbrowserpollers is not none) | ternary('','# ') }}StartBrowserPollers={{ zabbix_proxy_startbrowserpollers | default('') }}
 {% endif %}
 {{ (zabbix_proxy_startdbsyncers is defined and zabbix_proxy_startdbsyncers is not none) | ternary('','# ') }}StartDBSyncers={{ zabbix_proxy_startdbsyncers | default('') }}
