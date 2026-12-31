@@ -135,25 +135,29 @@ options:
                 suboptions:
                     item_name:
                         description:
-                          - name of the master item
+                            - Name of the master item.
                         required: true
                         type: str
-                    discovery_rule:
+                    discoveryrule_name:
                         description:
-                          - name of the discovery rule the master item belongs to
-                        required: true
+                            - Name of the discovery rule the master item prototype belongs to.
+                            - Omit when the master item is a regular (non-LLD) item.
+                        required: false
                         type: str
                     host_name:
                         description:
-                          - name of the host the master item belongs to
-                          - Required when I(template_name) is not used.
-                          - Mutually exclusive with I(template_name).
+                            - Name of the host the master item belongs to.
+                            - Defaults to module-level I(host_name) when neither I(host_name) nor I(template_name) is set.
+                            - Mutually exclusive with I(template_name).
                         required: false
+                        type: str
                     template_name:
                         description:
-                          - name of the template the master item belongs to
-                          - Required when I(host_name) is not used.
-                          - Mutually exclusive with I(host_name).
+                            - Name of the template the master item belongs to.
+                            - Defaults to module-level I(template_name) when neither I(host_name) nor I(template_name) is set.
+                            - Mutually exclusive with I(host_name).
+                        required: false
+                        type: str
             preprocessing:
                 description:
                     - Item preprocessing options.
@@ -479,12 +483,26 @@ class Itemprototype(ZabbixBase):
         rule_ids = []
         for d in discoveryrules:
             rule_ids.append(d['itemid'])
+        if not rule_ids:
+            return []
         itemprototypes = []
         try:
-            itemprototypes = self._zapi.itemprototype.get({'filter': {'name': itemprototype_name, 'host': host, 'discoveryids': rule_ids}})
+            itemprototypes = self._zapi.itemprototype.get({'discoveryids': rule_ids, 'filter': {'name': itemprototype_name, 'host': host}})
         except Exception as e:
             self._module.fail_json(msg="Failed to get item: %s" % e)
         return itemprototypes
+
+    def get_items(self, item_name, host_name, template_name):
+        if host_name is not None:
+            host = host_name
+        else:
+            host = template_name
+        items = []
+        try:
+            items = self._zapi.item.get({'filter': {'name': item_name, 'host': host}})
+        except Exception as e:
+            self._module.fail_json(msg="Failed to get item: %s" % e)
+        return items
 
     def sanitize_params(self, name, discoveryrule_name, params, host_name=None, template_name=None):
         params['name'] = name
@@ -517,12 +535,17 @@ class Itemprototype(ZabbixBase):
                 self._module.fail_json(
                     msg="Status must be 'enabled' or 'disabled', got %s" % status)
         if 'master_item' in params:
-            if 'host_name' not in params['master_item']:
-                params['master_item']['host_name'] = None
-            if 'template_name' not in params['master_item']:
-                params['master_item']['template_name'] = None
-            master_items = self.get_itemprototypes(params['master_item']['item_name'], params['master_item']['discoveryrule_name'],
-                                                   params['master_item']['host_name'], params['master_item']['template_name'])
+            master_host = params['master_item'].get('host_name')
+            master_template = params['master_item'].get('template_name')
+            if master_host is None and master_template is None:
+                master_host = host_name
+                master_template = template_name
+            master_items = []
+            if params['master_item'].get('discoveryrule_name'):
+                master_items = self.get_itemprototypes(params['master_item']['item_name'], params['master_item']['discoveryrule_name'],
+                                                       master_host, master_template)
+            if len(master_items) == 0:
+                master_items = self.get_items(params['master_item']['item_name'], master_host, master_template)
             if len(master_items) == 0:
                 self._module.fail_json(msg="No items with the name %s exist to depend on" % params['master_item']['item_name'])
             params['master_itemid'] = master_items[0]['itemid']
