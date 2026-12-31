@@ -325,6 +325,7 @@ The following table lists all variables that are exposed to modify the configura
 | SocketDir                    | zabbix_proxy_socketdir                    | /var/run/zabbix                         |       |
 | DBHost                       | zabbix_proxy_dbhost                       | localhost                               |       |
 | DBName                       | zabbix_proxy_dbname                       | zabbix_proxy                            |       |
+| DBSchema                     | zabbix_proxy_dbschema                     | public                                  |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | AllowUnsupportedDBVersions | zabbix_proxy_allowunsupporteddbversions | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
@@ -332,7 +333,6 @@ The following table lists all variables that are exposed to modify the configura
 | DataSenderFrequency | zabbix_proxy_datasenderfrequency | 1 | |
 | DBPassword | zabbix_proxy_dbpassword | zabbix_proxy| |
 | DBPort | zabbix_proxy_dbport | Varies by database | Not written when `zabbix_proxy_dbsocket` is set |
-| DBSchema | zabbix_proxy_dbschema |public| |
 | DBSocket | zabbix_proxy_dbsocket || MySQL only |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
