@@ -350,6 +350,7 @@ The following table lists all variables that are exposed to modify the configura
 | MaxConcurrentChecksPerPoller | zabbix_proxy_maxconcurrentchecksperpoller | 1000                                    | v7.0+ |
 | StartIPMIPollers             | zabbix_proxy_startipmipollers             | 0                                       |       |
 | StartPreprocessors           | zabbix_proxy_startpreprocessors           | 16                                      |       |
+| StartPollersUnreachable      | zabbix_proxy_startpollersunreachable      | 1                                       |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
@@ -385,7 +386,6 @@ The following table lists all variables that are exposed to modify the configura
 | StartJavaPollers | zabbix_proxy_startjavapollers |0 | |
 | StartODBCPollers | zabbix_proxy_startodbcpollers |1| |
 | StartPingers | zabbix_proxy_startpingers |1| |
-| StartPollersUnreachable | zabbix_proxy_startpollersunreachable |1| |
 | StartSNMPTrapper | zabbix_proxy_startsnmptrapper | 0 | |
 | StartTrappers | zabbix_proxy_starttrappers |5| |
 | StartVMwareCollectors | zabbix_proxy_startvmwarecollectors | 0 | |
