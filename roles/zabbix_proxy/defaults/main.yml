@@ -74,9 +74,9 @@ zabbix_proxy_proxymemorybuffersize: 0 # 16M
 zabbix_proxy_proxymemorybufferage: 0
 zabbix_proxy_configfrequency: 3600
 zabbix_proxy_proxyconfigfrequency: 10
+zabbix_proxy_datasenderfrequency: 1
 zabbix_proxy_allowroot: false
 zabbix_proxy_cachesize: 32M
-zabbix_proxy_datasenderfrequency: 1
 zabbix_proxy_externalscripts: /usr/lib/zabbix/externalscripts
 zabbix_proxy_historycachesize: 16M
 zabbix_proxy_historyindexcachesize: 4M

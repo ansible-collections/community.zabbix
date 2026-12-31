@@ -340,9 +340,9 @@ The following table lists all variables that are exposed to modify the configura
 | ProxyMemoryBufferAge         | zabbix_proxy_proxymemorybufferage         | 0                                       | v7.0+ |
 | ConfigFrequency              | zabbix_proxy_configfrequency              | 3600                                    | deprecated |
 | ProxyConfigFrequency         | zabbix_proxy_proxyconfigfrequency         | 10                                      | v6.4+ |
+| DataSenderFrequency          | zabbix_proxy_datasenderfrequency          | 1                                       |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
-| DataSenderFrequency | zabbix_proxy_datasenderfrequency | 1 | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
 | DBTLSCipher | zabbix_proxy_dbtlscipher || |
