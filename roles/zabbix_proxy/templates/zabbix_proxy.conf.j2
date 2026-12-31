@@ -345,6 +345,19 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 # ProxyMemoryBufferSize=0
 
 {{ (zabbix_proxy_proxymemorybuffersize | string | length > 0) | ternary('', '# ') }}ProxyMemoryBufferSize={{ zabbix_proxy_proxymemorybuffersize }}
+
+### Option: ProxyMemoryBufferAge
+#	Maximum age of data in proxy memory buffer, in seconds.
+#	When enabled (not zero) and records in proxy memory buffer are older, then it forces proxy buffer
+#	to switch to database mode until all records are uploaded to server.
+#	This parameter must be less or equal to ProxyOfflineBuffer parameter (note different units).
+#
+# Mandatory: no
+# Range: 0,600-864000
+# Default:
+# ProxyMemoryBufferAge=0
+
+{{ (zabbix_proxy_proxymemorybufferage | string | length > 0) | ternary('', '# ') }}ProxyMemoryBufferAge={{ zabbix_proxy_proxymemorybufferage }}
 {% endif %}
 
 # This configuration file is "minimalized", which means all the original comments 
@@ -386,9 +399,6 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 {{ (zabbix_proxy_maxconccurentchecksperpoller is defined and zabbix_proxy_maxconccurentchecksperpoller is not none) | ternary('','# ') }}MaxConcurrentChecksPerPoller={{ zabbix_proxy_maxconccurentchecksperpoller | default('') }}
 {% endif %}
 
-{% if zabbix_proxy_version is version('7.0', '>=') %}
-{{ (zabbix_proxy_proxymemorybufferage is defined and zabbix_proxy_proxymemorybufferage is not none) | ternary('','# ') }}ProxyMemoryBufferAge={{ zabbix_proxy_proxymemorybufferage | default('') }}
-{% endif %}
 {{ (zabbix_proxy_snmptrapperfile is defined and zabbix_proxy_snmptrapperfile is not none) | ternary('','# ') }}SNMPTrapperFile={{ zabbix_proxy_snmptrapperfile | default('') }}
 {{ (zabbix_proxy_sshkeylocation is defined and zabbix_proxy_sshkeylocation is not none) | ternary('','# ') }}SSHKeyLocation={{ zabbix_proxy_sshkeylocation | default('') }}
 {{ (zabbix_proxy_sslcalocation is defined and zabbix_proxy_sslcalocation is not none) | ternary('','# ') }}SSLCALocation={{ zabbix_proxy_sslcalocation | default('') }}
