@@ -50,6 +50,7 @@ zabbix_proxy_fping6location: "{{ _zabbix_proxy_fping6location }}"
 zabbix_proxy_package_state: present
 
 # Proxy Configuration Variables (Only ones with role provided defaults)
+zabbix_proxy_proxymode: 0
 zabbix_proxy_allowroot: false
 zabbix_proxy_allowunsupporteddbversions: false
 zabbix_proxy_cachesize: 32M
@@ -83,7 +84,6 @@ zabbix_proxy_proxyconfigfrequency: 10
 zabbix_proxy_proxylocalbuffer: 0
 zabbix_proxy_proxymemorybufferage: 0
 zabbix_proxy_proxymemorybuffersize: 0
-zabbix_proxy_proxymode: 0
 zabbix_proxy_proxyofflinebuffer: 1
 zabbix_proxy_server: 192.168.1.1
 zabbix_proxy_snmptrapperfile: /tmp/zabbix_traps.tmp

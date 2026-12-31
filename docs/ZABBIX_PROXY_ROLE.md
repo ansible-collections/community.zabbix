@@ -307,8 +307,9 @@ The following table lists all variables that are exposed to modify the configura
 
 **NOTE**:  Only variables with a default value appear in the defaults file, all others must be added.
 
-| Zabbix Name | Variable Name | Default Value |Notes |
-|-----------|------------------|--------|--------|
+| Zabbix Name                  | Variable Name                             | Default Value                           | Notes |
+|------------------------------|-------------------------------------------|-----------------------------------------|-------|
+| ProxyMode                    | zabbix_proxy_proxymode                    | 0 (Active)                              | `0/1` |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | AllowUnsupportedDBVersions | zabbix_proxy_allowunsupporteddbversions | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
@@ -358,7 +359,6 @@ The following table lists all variables that are exposed to modify the configura
 | ProxyLocalBuffer | zabbix_proxy_proxylocalbuffer |0| |
 | ProxyMemoryBufferAge | zabbix_proxy_proxymemorybufferage | 0 | Version 7.0 or Greater |
 | ProxyMemoryBufferSize | zabbix_proxy_proxymemorybuffersize | 0 | Version 7.0 or Greater |
-| ProxyMode | zabbix_proxy_proxymode | 0 | `0`: Active `1`: Passive |
 | ProxyOfflineBuffer | zabbix_proxy_proxyofflinebuffer | 1 | |
 | Server | zabbix_proxy_server | 192.168.1.1| |
 | SNMPTrapperFile | zabbix_proxy_snmptrapperfile | /tmp/zabbix_traps.tmp | |
