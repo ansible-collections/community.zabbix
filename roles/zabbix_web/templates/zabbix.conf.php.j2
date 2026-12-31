@@ -1,6 +1,6 @@
 <?php
 // Zabbix GUI configuration file
-{% if zabbix_server_history_url is defined %}
+{% if zabbix_web_history_url %}
 global $DB, $HISTORY;
 {% else %}
 global $DB;
@@ -25,9 +25,10 @@ $ZBX_SERVER_NAME = '{{ zabbix_server_name }}';
 
 $IMAGE_FORMAT_DEFAULT = IMAGE_FORMAT_PNG;
 
-{% if zabbix_server_history_url is defined %}
-$HISTORY['url']		= {{ zabbix_server_history_url }};
-$HISTORY['types']	= {{ zabbix_server_history_types | to_json }};
+{% if zabbix_web_history_url %}
+{# The quotes used to be part of the value #}
+$HISTORY['url']		= '{{ zabbix_web_history_url | trim("'\"") }}';
+$HISTORY['types']	= {{ zabbix_web_history_types | to_json }};
 {% endif %}
 
 {% if zabbix_web_doubleprecision is defined and zabbix_web_doubleprecision %}
