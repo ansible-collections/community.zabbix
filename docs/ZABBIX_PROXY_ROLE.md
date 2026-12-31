@@ -359,6 +359,11 @@ The following table lists all variables that are exposed to modify the configura
 | JavaGateway                  | zabbix_proxy_javagateway                  |                                         |       |
 | JavaGatewayPort              | zabbix_proxy_javagatewayport              | 10052                                   |       |
 | StartJavaPollers             | zabbix_proxy_startjavapollers             | 0                                       |       |
+| StartVMwareCollectors        | zabbix_proxy_startvmwarecollectors        | 0                                       |       |
+| VMwareFrequency              | zabbix_proxy_vmwarefrequency              | 60                                      |       |
+| VMwarePerfFrequency          | zabbix_proxy_vmwareperffrequency          | 60                                      |       |
+| VMwareCacheSize              | zabbix_proxy_vmwarecachesize              | 8M                                      |       |
+| VMwareTimeout                | zabbix_proxy_vmwaretimeout                | 10                                      |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
@@ -388,7 +393,6 @@ The following table lists all variables that are exposed to modify the configura
 | StartDBSyncers | zabbix_proxy_startdbsyncers |4| |
 | StartODBCPollers | zabbix_proxy_startodbcpollers |1| |
 | StartSNMPTrapper | zabbix_proxy_startsnmptrapper | 0 | |
-| StartVMwareCollectors | zabbix_proxy_startvmwarecollectors | 0 | |
 | StatsAllowedIP | zabbix_proxy_statsallowedip | "127.0.0.1"| |
 | Timeout | zabbix_proxy_timeout |3| |
 | TLSAccept | zabbix_proxy_tlsaccept || |
@@ -420,10 +424,6 @@ The following table lists all variables that are exposed to modify the configura
 | VaultTLSKeyFile | zabbix_proxy_vaulttlskeyfile || Version 6.4 or Greater |
 | VaultToken | zabbix_proxy_vaulttoken || |
 | VaultURL | zabbix_proxy_vaulturl |https://127.0.0.1:8200| |
-| VMwareCacheSize | zabbix_proxy_vmwarecachesize | 8M| |
-| VMwareFrequency | zabbix_proxy_vmwarefrequency |60| |
-| VMwarePerfFrequency | zabbix_proxy_vmwareperffrequency | 60 | |
-| VMwareTimeout | zabbix_proxy_vmwaretimeout | 10 | |
 | WebDriverURL | zabbix_proxy_webdriverurl | | Version 7.0 or Greater |
 
 ## Tags

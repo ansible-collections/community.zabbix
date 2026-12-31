@@ -93,6 +93,11 @@ zabbix_proxy_starthttppollers: 1
 zabbix_proxy_javagateway: ""
 zabbix_proxy_javagatewayport: 10052
 zabbix_proxy_startjavapollers: 0
+zabbix_proxy_startvmwarecollectors: 0
+zabbix_proxy_vmwarefrequency: 60
+zabbix_proxy_vmwareperffrequency: 60
+zabbix_proxy_vmwarecachesize: 8M
+zabbix_proxy_vmwaretimeout: 10
 zabbix_proxy_allowroot: false
 zabbix_proxy_cachesize: 32M
 zabbix_proxy_externalscripts: /usr/lib/zabbix/externalscripts
@@ -111,7 +116,6 @@ zabbix_proxy_startbrowserpollers: 1
 zabbix_proxy_startdbsyncers: 4
 zabbix_proxy_startodbcpollers: 1
 zabbix_proxy_startsnmptrapper: 0
-zabbix_proxy_startvmwarecollectors: 0
 zabbix_proxy_statsallowedip: "127.0.0.1"
 zabbix_proxy_timeout: 3
 zabbix_proxy_tlsaccept: unencrypted
@@ -123,10 +127,6 @@ zabbix_proxy_unreachabledelay: 15
 zabbix_proxy_unreachableperiod: 45
 zabbix_proxy_user: zabbix
 zabbix_proxy_vaulturl: https://127.0.0.1:8200
-zabbix_proxy_vmwarecachesize: 8M
-zabbix_proxy_vmwarefrequency: 60
-zabbix_proxy_vmwareperffrequency: 60
-zabbix_proxy_vmwaretimeout: 10
 
 # Zabbix API stuff
 zabbix_api_use_ssl: false
