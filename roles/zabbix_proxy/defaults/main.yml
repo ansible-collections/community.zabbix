@@ -60,12 +60,12 @@ zabbix_proxy_logtype: file
 zabbix_proxy_logfile: /var/log/zabbix/zabbix_proxy.log
 zabbix_proxy_logfilesize: 10
 zabbix_proxy_debuglevel: 3
+zabbix_proxy_enableremotecommands: false
 zabbix_proxy_allowroot: false
 zabbix_proxy_allowunsupporteddbversions: false
 zabbix_proxy_cachesize: 32M
 zabbix_proxy_configfrequency: 3600
 zabbix_proxy_datasenderfrequency: 1
-zabbix_proxy_enableremotecommands: false
 zabbix_proxy_externalscripts: /usr/lib/zabbix/externalscripts
 zabbix_proxy_heartbeatfrequency: 60
 zabbix_proxy_historycachesize: 16M
