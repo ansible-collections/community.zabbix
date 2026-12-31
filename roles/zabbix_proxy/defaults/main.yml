@@ -76,6 +76,7 @@ zabbix_proxy_configfrequency: 3600
 zabbix_proxy_proxyconfigfrequency: 10
 zabbix_proxy_datasenderfrequency: 1
 zabbix_proxy_startpollers: 5
+zabbix_proxy_startinternalpollers: ""
 zabbix_proxy_allowroot: false
 zabbix_proxy_cachesize: 32M
 zabbix_proxy_externalscripts: /usr/lib/zabbix/externalscripts

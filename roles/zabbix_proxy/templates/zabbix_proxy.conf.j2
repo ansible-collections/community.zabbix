@@ -405,6 +405,18 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 
 {{ (zabbix_proxy_startpollers | string | length > 0) | ternary('', '# ') }}StartPollers={{ zabbix_proxy_startpollers }}
 
+{% if zabbix_proxy_version is version('7.0', '>=') %}
+### Option: StartInternalPollers
+#	Number of pre-forked instances of internal pollers.
+#
+# Mandatory: no
+# Range: 1-1000
+# Default:
+# StartInternalPollers=3
+
+{{ zabbix_proxy_startinternalpollers | ternary('', '# ') }}StartInternalPollers={{ zabbix_proxy_startinternalpollers }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy

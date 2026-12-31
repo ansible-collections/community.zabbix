@@ -342,6 +342,7 @@ The following table lists all variables that are exposed to modify the configura
 | ProxyConfigFrequency         | zabbix_proxy_proxyconfigfrequency         | 10                                      | v6.4+ |
 | DataSenderFrequency          | zabbix_proxy_datasenderfrequency          | 1                                       |       |
 | StartPollers                 | zabbix_proxy_startpollers                 | 5                                       |       |
+| StartInternalPollers         | zabbix_proxy_startinternalpollers         |                                         | v7.0.33+, v8.0.1+, not in v7.4 |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |

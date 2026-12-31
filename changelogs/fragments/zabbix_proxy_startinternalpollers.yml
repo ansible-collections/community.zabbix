@@ -1,0 +1,2 @@
+minor_changes:
+  - zabbix_proxy role - added ``zabbix_proxy_startinternalpollers`` for Zabbix 7.0.33, 8.0.1 and later. Zabbix 7.4 does not have this option.
