@@ -54,6 +54,7 @@ zabbix_proxy_proxymode: 0
 zabbix_proxy_server: 127.0.0.1
 zabbix_proxy_hostname: "{{ inventory_hostname }}"
 zabbix_proxy_hostnameitem: ""
+zabbix_proxy_listenip: 0.0.0.0
 zabbix_proxy_listenport: 10051
 zabbix_proxy_sourceip: ""
 zabbix_proxy_logtype: file
@@ -109,7 +110,6 @@ zabbix_proxy_housekeepingfrequency: 1
 zabbix_proxy_include_dir: "{{ zabbix_proxy_conf_dir }}/zabbix_proxy.d"
 zabbix_proxy_include: "{{ zabbix_proxy_include_dir }}/*.conf"
 zabbix_proxy_include_mode: "0755"
-zabbix_proxy_listenip: 0.0.0.0
 zabbix_proxy_libdir: /usr/lib/zabbix
 zabbix_proxy_loadmodulepath: "{{ zabbix_proxy_libdir }}/modules"
 zabbix_proxy_logslowqueries: 0

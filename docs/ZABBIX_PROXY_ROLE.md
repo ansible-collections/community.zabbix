@@ -313,6 +313,7 @@ The following table lists all variables that are exposed to modify the configura
 | Server                       | zabbix_proxy_server                       | 127.0.0.1                               |       |
 | Hostname                     | zabbix_proxy_hostname                     | `{{ inventory_hostname }}`              |       |
 | HostnameItem                 | zabbix_proxy_hostnameitem                 |                                         |       |
+| ListenIP                     | zabbix_proxy_listenip                     | 0.0.0.0                                 |       |
 | ListenPort                   | zabbix_proxy_listenport                   | 10051                                   |       |
 | SourceIP                     | zabbix_proxy_sourceip                     |                                         |       |
 | LogType                      | zabbix_proxy_logtype                      | file                                    |       |
@@ -382,7 +383,6 @@ The following table lists all variables that are exposed to modify the configura
 | HousekeepingFrequency | zabbix_proxy_housekeepingfrequency |1| |
 | Include | zabbix_proxy_include | /etc/zabbix/zabbix_proxy.conf.d/*.conf | |
 | ListenBacklog | zabbix_proxy_listenbacklog || |
-| ListenIP | zabbix_proxy_listenip |0.0.0.0 | |
 | LoadModule | zabbix_proxy_loadmodule || |
 | LoadModulePath | zabbix_proxy_loadmodulepath | /usr/lib/zabbix/modules| |
 | LogSlowQueries | zabbix_proxy_logslowqueries | 0 | |
