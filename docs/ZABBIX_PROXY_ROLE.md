@@ -316,6 +316,7 @@ The following table lists all variables that are exposed to modify the configura
 | ListenPort                   | zabbix_proxy_listenport                   | 10051                                   |       |
 | SourceIP                     | zabbix_proxy_sourceip                     |                                         |       |
 | LogType                      | zabbix_proxy_logtype                      | file                                    |       |
+| LogFile                      | zabbix_proxy_logfile                      | /var/log/zabbix/zabbix_proxy.log        |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | AllowUnsupportedDBVersions | zabbix_proxy_allowunsupporteddbversions | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
@@ -350,7 +351,6 @@ The following table lists all variables that are exposed to modify the configura
 | ListenIP | zabbix_proxy_listenip |0.0.0.0 | |
 | LoadModule | zabbix_proxy_loadmodule || |
 | LoadModulePath | zabbix_proxy_loadmodulepath | /usr/lib/zabbix/modules| |
-| LogFile | zabbix_proxy_logfile | /var/log/zabbix/zabbix_proxy.log| |
 | LogFileSize | zabbix_proxy_logfilesize |10| |
 | LogRemoteCommands | zabbix_proxy_logremotecommands | `False` | `True`/`False` |
 | LogSlowQueries | zabbix_proxy_logslowqueries | 0 | |

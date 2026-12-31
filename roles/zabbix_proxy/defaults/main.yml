@@ -57,6 +57,7 @@ zabbix_proxy_hostnameitem: ""
 zabbix_proxy_listenport: 10051
 zabbix_proxy_sourceip: ""
 zabbix_proxy_logtype: file
+zabbix_proxy_logfile: /var/log/zabbix/zabbix_proxy.log
 zabbix_proxy_allowroot: false
 zabbix_proxy_allowunsupporteddbversions: false
 zabbix_proxy_cachesize: 32M
@@ -76,7 +77,6 @@ zabbix_proxy_javagatewayport: 10052
 zabbix_proxy_listenip: 0.0.0.0
 zabbix_proxy_libdir: /usr/lib/zabbix
 zabbix_proxy_loadmodulepath: "{{ zabbix_proxy_libdir }}/modules"
-zabbix_proxy_logfile: /var/log/zabbix/zabbix_proxy.log
 zabbix_proxy_logfilesize: 10
 zabbix_proxy_logremotecommands: false
 zabbix_proxy_logslowqueries: 0
