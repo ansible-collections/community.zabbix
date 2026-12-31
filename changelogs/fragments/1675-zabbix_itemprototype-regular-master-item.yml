@@ -1,0 +1,2 @@
+bugfixes:
+  - zabbix_itemprototype - support regular (non-LLD) items as ``master_item`` by falling back to ``item.get`` when no matching item prototype is found or when ``discoveryrule_name`` is omitted (https://github.com/ansible-collections/community.zabbix/issues/1675).
