@@ -314,6 +314,7 @@ The following table lists all variables that are exposed to modify the configura
 | Hostname                     | zabbix_proxy_hostname                     | `{{ inventory_hostname }}`              |       |
 | HostnameItem                 | zabbix_proxy_hostnameitem                 |                                         |       |
 | ListenPort                   | zabbix_proxy_listenport                   | 10051                                   |       |
+| SourceIP                     | zabbix_proxy_sourceip                     |                                         |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | AllowUnsupportedDBVersions | zabbix_proxy_allowunsupporteddbversions | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
@@ -363,7 +364,6 @@ The following table lists all variables that are exposed to modify the configura
 | ProxyOfflineBuffer | zabbix_proxy_proxyofflinebuffer | 1 | |
 | SNMPTrapperFile | zabbix_proxy_snmptrapperfile | /tmp/zabbix_traps.tmp | |
 | SocketDir | zabbix_proxy_socketdir | /var/run/zabbix | |
-| SourceIP | zabbix_proxy_sourceip || |
 | SSHKeyLocation | zabbix_proxy_sshkeylocation || |
 | SSLCALocation | zabbix_proxy_sslcalocation || |
 | SSLCertLocation | zabbix_proxy_sslcertlocation || |
