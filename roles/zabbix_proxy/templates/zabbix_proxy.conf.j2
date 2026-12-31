@@ -447,6 +447,18 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 {{ (zabbix_proxy_startsnmppollers | string | length > 0) | ternary('', '# ') }}StartSNMPPollers={{ zabbix_proxy_startsnmppollers }}
 {% endif %}
 
+{% if zabbix_proxy_version is version('8.0', '>=') %}
+### Option: StartTelemetryQueryPollers
+#	Number of pre-forked instances of asynchronous Telemetry query pollers. Also see MaxConcurrentChecksPerPoller.
+#
+# Mandatory: no
+# Range: 0-1000
+# Default:
+# StartTelemetryQueryPollers=1
+
+{{ (zabbix_proxy_starttelemetryquerypollers | string | length > 0) | ternary('', '# ') }}StartTelemetryQueryPollers={{ zabbix_proxy_starttelemetryquerypollers }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy

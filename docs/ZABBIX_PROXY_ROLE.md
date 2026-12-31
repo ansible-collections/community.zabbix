@@ -346,6 +346,7 @@ The following table lists all variables that are exposed to modify the configura
 | StartAgentPollers            | zabbix_proxy_startagentpollers            | 1                                       | v7.0+ |
 | StartHTTPAgentPollers        | zabbix_proxy_starthttpagentpollers        | 1                                       | v7.0+ |
 | StartSNMPPollers             | zabbix_proxy_startsnmppollers             | 1                                       | v7.0+ |
+| StartTelemetryQueryPollers   | zabbix_proxy_starttelemetryquerypollers   | 1                                       | v8.0+ |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
