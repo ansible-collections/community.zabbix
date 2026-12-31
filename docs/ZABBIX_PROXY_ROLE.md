@@ -341,6 +341,7 @@ The following table lists all variables that are exposed to modify the configura
 | ConfigFrequency              | zabbix_proxy_configfrequency              | 3600                                    | deprecated |
 | ProxyConfigFrequency         | zabbix_proxy_proxyconfigfrequency         | 10                                      | v6.4+ |
 | DataSenderFrequency          | zabbix_proxy_datasenderfrequency          | 1                                       |       |
+| StartPollers                 | zabbix_proxy_startpollers                 | 5                                       |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
@@ -380,7 +381,6 @@ The following table lists all variables that are exposed to modify the configura
 | StartJavaPollers | zabbix_proxy_startjavapollers |0 | |
 | StartODBCPollers | zabbix_proxy_startodbcpollers |1| |
 | StartPingers | zabbix_proxy_startpingers |1| |
-| StartPollers | zabbix_proxy_startpollers |5| |
 | StartPollersUnreachable | zabbix_proxy_startpollersunreachable |1| |
 | StartPreprocessors | zabbix_proxy_startpreprocessors |3| |
 | StartSNMPPollers | zabbix_proxy_startsnmppollers | 1 | Version 7.0 or Greater |
