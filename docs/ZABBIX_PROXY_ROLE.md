@@ -354,6 +354,7 @@ The following table lists all variables that are exposed to modify the configura
 | StartHistoryPollers          | zabbix_proxy_starthistorypollers          | 1 (deprecated)                          | v6.0- |
 | StartTrappers                | zabbix_proxy_starttrappers                | 5                                       |       |
 | StartPingers                 | zabbix_proxy_startpingers                 | 1                                       |       |
+| StartDiscoverers             | zabbix_proxy_startdiscoverers             | 5                                       |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
@@ -383,7 +384,6 @@ The following table lists all variables that are exposed to modify the configura
 | SSLKeyLocation | zabbix_proxy_sslkeylocation || |
 | StartBrowserPollers | zabbix_proxy_startbrowserpollers | 1 | Version 7.0 or Greater |
 | StartDBSyncers | zabbix_proxy_startdbsyncers |4| |
-| StartDiscoverers | zabbix_proxy_startdiscoverers |1| |
 | StartHTTPPollers | zabbix_proxy_starthttppollers |1| |
 | StartJavaPollers | zabbix_proxy_startjavapollers |0 | |
 | StartODBCPollers | zabbix_proxy_startodbcpollers |1| |
