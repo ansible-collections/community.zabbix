@@ -56,6 +56,7 @@ zabbix_proxy_hostname: "{{ inventory_hostname }}"
 zabbix_proxy_hostnameitem: ""
 zabbix_proxy_listenport: 10051
 zabbix_proxy_sourceip: ""
+zabbix_proxy_logtype: file
 zabbix_proxy_allowroot: false
 zabbix_proxy_allowunsupporteddbversions: false
 zabbix_proxy_cachesize: 32M
@@ -79,7 +80,6 @@ zabbix_proxy_logfile: /var/log/zabbix/zabbix_proxy.log
 zabbix_proxy_logfilesize: 10
 zabbix_proxy_logremotecommands: false
 zabbix_proxy_logslowqueries: 0
-zabbix_proxy_logtype: file
 zabbix_proxy_maxconcurrentchecksperpoller: 1000
 zabbix_proxy_pidfile: /var/run/zabbix/zabbix_proxy.pid
 zabbix_proxy_proxybuffermode: disk
