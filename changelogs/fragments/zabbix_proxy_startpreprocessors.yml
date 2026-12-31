@@ -1,0 +1,2 @@
+minor_changes:
+  - zabbix_proxy role - the default of ``zabbix_proxy_startpreprocessors`` is now ``16`` instead of ``3``, on all Zabbix versions. Zabbix raised its own default to ``16`` in 7.0.6, and the role follows the more recent default.

@@ -83,6 +83,7 @@ zabbix_proxy_startsnmppollers: 1
 zabbix_proxy_starttelemetryquerypollers: 1
 zabbix_proxy_maxconcurrentchecksperpoller: "{{ zabbix_proxy_maxconccurentchecksperpoller | default(1000) }}"
 zabbix_proxy_startipmipollers: 0
+zabbix_proxy_startpreprocessors: 16
 zabbix_proxy_allowroot: false
 zabbix_proxy_cachesize: 32M
 zabbix_proxy_externalscripts: /usr/lib/zabbix/externalscripts
@@ -107,7 +108,6 @@ zabbix_proxy_startjavapollers: 0
 zabbix_proxy_startodbcpollers: 1
 zabbix_proxy_startpingers: 1
 zabbix_proxy_startpollersunreachable: 1
-zabbix_proxy_startpreprocessors: 3
 zabbix_proxy_startsnmptrapper: 0
 zabbix_proxy_starttrappers: 5
 zabbix_proxy_startvmwarecollectors: 0
