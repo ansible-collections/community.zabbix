@@ -102,8 +102,8 @@ zabbix_proxy_vmwaretimeout: 10
 zabbix_proxy_snmptrapperfile: /tmp/zabbix_traps.tmp # /var/log/snmptrap/snmptrap.log
 zabbix_proxy_startsnmptrapper: 0
 zabbix_proxy_housekeepingfrequency: 1
+zabbix_proxy_cachesize: 32M # 8M
 zabbix_proxy_allowroot: false
-zabbix_proxy_cachesize: 32M
 zabbix_proxy_externalscripts: /usr/lib/zabbix/externalscripts
 zabbix_proxy_historycachesize: 16M
 zabbix_proxy_historyindexcachesize: 4M

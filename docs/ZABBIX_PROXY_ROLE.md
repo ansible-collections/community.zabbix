@@ -368,8 +368,8 @@ The following table lists all variables that are exposed to modify the configura
 | SNMPTrapperFile              | zabbix_proxy_snmptrapperfile              | /tmp/zabbix_traps.tmp                   |       |
 | StartSNMPTrapper             | zabbix_proxy_startsnmptrapper             | 0                                       |       |
 | HousekeepingFrequency        | zabbix_proxy_housekeepingfrequency        | 1                                       |       |
+| CacheSize                    | zabbix_proxy_cachesize                    | 32M                                     |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
-| CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
 | DBTLSCipher | zabbix_proxy_dbtlscipher || |

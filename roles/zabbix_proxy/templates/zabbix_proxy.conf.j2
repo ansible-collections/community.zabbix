@@ -690,12 +690,22 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 
 {{ (zabbix_proxy_housekeepingfrequency | string | length > 0) | ternary('', '# ') }}HousekeepingFrequency={{ zabbix_proxy_housekeepingfrequency }}
 
+### Option: CacheSize
+#	Size of configuration cache, in bytes.
+#	Shared memory size, for storing hosts and items data.
+#
+# Mandatory: no
+# Range: 128K-64G
+# Default:
+# CacheSize=8M
+
+{{ zabbix_proxy_cachesize | ternary('', '# ') }}CacheSize={{ zabbix_proxy_cachesize }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
 
 {{ (zabbix_proxy_allowroot is defined and zabbix_proxy_allowroot is not none) | ternary('','# ') }}AllowRoot={{ zabbix_proxy_allowroot | default (false) | ternary('1', '0') }}
-{{ (zabbix_proxy_cachesize is defined and zabbix_proxy_cachesize is not none) | ternary('','# ') }}CacheSize={{ zabbix_proxy_cachesize | default('') }}
 
 
 
