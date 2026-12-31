@@ -69,6 +69,7 @@ zabbix_proxy_telemetryprovider: "{{ zabbix_server_telemetryprovider | default({}
 zabbix_proxy_proxylocalbuffer: 0
 zabbix_proxy_proxyofflinebuffer: 1
 zabbix_proxy_heartbeatfrequency: 60
+zabbix_proxy_proxybuffermode: disk
 zabbix_proxy_allowroot: false
 zabbix_proxy_cachesize: 32M
 zabbix_proxy_configfrequency: 3600
@@ -86,7 +87,6 @@ zabbix_proxy_libdir: /usr/lib/zabbix
 zabbix_proxy_loadmodulepath: "{{ zabbix_proxy_libdir }}/modules"
 zabbix_proxy_logslowqueries: 0
 zabbix_proxy_maxconcurrentchecksperpoller: 1000
-zabbix_proxy_proxybuffermode: disk
 zabbix_proxy_proxyconfigfrequency: 10
 zabbix_proxy_proxymemorybufferage: 0
 zabbix_proxy_proxymemorybuffersize: 0

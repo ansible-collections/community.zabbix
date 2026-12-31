@@ -313,6 +313,27 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 {{ (zabbix_proxy_heartbeatfrequency | string | length > 0) | ternary('', '# ') }}HeartbeatFrequency={{ zabbix_proxy_heartbeatfrequency }}
 {% endif %}
 
+{% if zabbix_proxy_version is version('7.0', '>=') %}
+### Option: ProxyBufferMode
+#	Specifies history, discovery and auto registration data storage mechanism:
+#		disk	- data are stored in database and uploaded from database
+#		memory	- data are stored in memory and uploaded from memory.
+#                         If buffer runs out of memory the old data will be discarded.
+#                         On shutdown the buffer is discarded.
+#		hybrid	- the proxy buffer normally works like in memory mode until it runs out of memory or
+#			  the oldest record exceeds the configured age. If that happens the buffer is flushed
+#			  to database and it works like in disk mode until all data have been uploaded and
+#			  it starts working with memory again. On shutdown the memory buffer is flushed
+#                         to database.
+#
+# Mandatory: no
+# Values: disk, memory, hybrid
+# Default:
+# ProxyBufferMode=disk
+
+{{ zabbix_proxy_proxybuffermode | ternary('', '# ') }}ProxyBufferMode={{ zabbix_proxy_proxybuffermode }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
@@ -350,9 +371,6 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 {{ (zabbix_proxy_logslowqueries is defined and zabbix_proxy_logslowqueries is not none) | ternary('','# ') }}LogSlowQueries={{ zabbix_proxy_logslowqueries | default('') }}
 {% if zabbix_proxy_version is version('7.0', '>=') %}
 {{ (zabbix_proxy_maxconccurentchecksperpoller is defined and zabbix_proxy_maxconccurentchecksperpoller is not none) | ternary('','# ') }}MaxConcurrentChecksPerPoller={{ zabbix_proxy_maxconccurentchecksperpoller | default('') }}
-{% endif %}
-{% if zabbix_proxy_version is version('7.0', '>=') %}
-{{ (zabbix_proxy_proxybuffermode is defined and zabbix_proxy_proxybuffermode is not none) | ternary('','# ') }}ProxyBufferMode={{ zabbix_proxy_proxybuffermode | default('') }}
 {% endif %}
 
 {% if zabbix_proxy_version is version('7.0', '>=') %}
