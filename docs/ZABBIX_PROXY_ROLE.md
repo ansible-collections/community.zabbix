@@ -318,6 +318,7 @@ The following table lists all variables that are exposed to modify the configura
 | LogType                      | zabbix_proxy_logtype                      | file                                    |       |
 | LogFile                      | zabbix_proxy_logfile                      | /var/log/zabbix/zabbix_proxy.log        |       |
 | LogFileSize                  | zabbix_proxy_logfilesize                  | 10                                      |       |
+| DebugLevel                   | zabbix_proxy_debuglevel                   | 3                                       |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | AllowUnsupportedDBVersions | zabbix_proxy_allowunsupporteddbversions | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
@@ -336,7 +337,6 @@ The following table lists all variables that are exposed to modify the configura
 | DBTLSConnect | zabbix_proxy_dbtlsconnect || |
 | DBTLSKeyFile | zabbix_proxy_dbtlskeyfile || |
 | DBUser | zabbix_proxy_dbuser | zabbix_proxy| |
-| DebugLevel | zabbix_proxy_debuglevel |3| |
 | EnableRemoteCommands | zabbix_proxy_enableremotecommands | `False` | `True`/`False` |
 | ExternalScripts | zabbix_proxy_externalscripts | /usr/lib/zabbix/externalscripts| |
 | Fping6Location | zabbix_proxy_fping6location | OS Specific Value | |
