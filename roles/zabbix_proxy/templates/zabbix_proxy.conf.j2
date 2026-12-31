@@ -132,6 +132,17 @@
 
 {{ (zabbix_proxy_enableremotecommands | string | length > 0) | ternary('', '# ') }}EnableRemoteCommands={{ zabbix_proxy_enableremotecommands | ternary('1', '0') }}
 
+### Option: LogRemoteCommands
+#		Enable logging of executed shell commands as warnings.
+#		0 - disabled
+#		1 - enabled
+#
+# Mandatory: no
+# Default:
+# LogRemoteCommands=0
+
+{{ (zabbix_proxy_logremotecommands | string | length > 0) | ternary('', '# ') }}LogRemoteCommands={{ zabbix_proxy_logremotecommands | ternary('1', '0') }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
@@ -178,7 +189,6 @@
 {{ (zabbix_proxy_listenip is defined and zabbix_proxy_listenip is not none) | ternary('','# ') }}ListenIP={{ zabbix_proxy_listenip | default('') }}
 {{ (zabbix_proxy_loadmodule is defined and zabbix_proxy_loadmodule is not none) | ternary('','# ') }}LoadModule={{ zabbix_proxy_loadmodule | default('') }}
 {{ (zabbix_proxy_loadmodulepath is defined and zabbix_proxy_loadmodulepath is not none) | ternary('','# ') }}LoadModulePath={{ zabbix_proxy_loadmodulepath | default('') }}
-{{ (zabbix_proxy_logremotecommands is defined and zabbix_proxy_logremotecommands is not none) | ternary('','# ') }}LogRemoteCommands={{ zabbix_proxy_logremotecommands | default (false) | ternary('1', '0') }}
 {{ (zabbix_proxy_logslowqueries is defined and zabbix_proxy_logslowqueries is not none) | ternary('','# ') }}LogSlowQueries={{ zabbix_proxy_logslowqueries | default('') }}
 {% if zabbix_proxy_version is version('7.0', '>=') %}
 {{ (zabbix_proxy_maxconccurentchecksperpoller is defined and zabbix_proxy_maxconccurentchecksperpoller is not none) | ternary('','# ') }}MaxConcurrentChecksPerPoller={{ zabbix_proxy_maxconccurentchecksperpoller | default('') }}
