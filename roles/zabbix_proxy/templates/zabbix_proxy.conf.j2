@@ -236,12 +236,22 @@ DBHost={{ zabbix_proxy_dbhost }}
 
 {{ (zabbix_proxy_dbport and not zabbix_proxy_dbsocket) | ternary('', '# ') }}DBPort={{ zabbix_proxy_dbport }}
 
+### Option: AllowUnsupportedDBVersions
+#	Allow proxy to work with unsupported database versions.
+#       0 - do not allow
+#       1 - allow
+#
+# Mandatory: no
+# Default:
+# AllowUnsupportedDBVersions=0
+
+{{ (zabbix_proxy_allowunsupporteddbversions | string | length > 0) | ternary('', '# ') }}AllowUnsupportedDBVersions={{ zabbix_proxy_allowunsupporteddbversions | ternary('1', '0') }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
 
 {{ (zabbix_proxy_allowroot is defined and zabbix_proxy_allowroot is not none) | ternary('','# ') }}AllowRoot={{ zabbix_proxy_allowroot | default (false) | ternary('1', '0') }}
-{{ (zabbix_proxy_allowunsupporteddbversions is defined and zabbix_proxy_allowunsupporteddbversions is not none) | ternary('','# ') }}AllowUnsupportedDBVersions={{ zabbix_proxy_allowunsupporteddbversions | default (false) | ternary('1', '0') }}
 {{ (zabbix_proxy_cachesize is defined and zabbix_proxy_cachesize is not none) | ternary('','# ') }}CacheSize={{ zabbix_proxy_cachesize | default('') }}
 
 {% if zabbix_proxy_version is version('6.4', '>=') %}

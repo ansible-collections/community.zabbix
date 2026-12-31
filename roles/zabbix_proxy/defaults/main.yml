@@ -64,8 +64,8 @@ zabbix_proxy_enableremotecommands: false
 zabbix_proxy_logremotecommands: false
 zabbix_proxy_pidfile: /var/run/zabbix/zabbix_proxy.pid
 zabbix_proxy_socketdir: /var/run/zabbix
-zabbix_proxy_allowroot: false
 zabbix_proxy_allowunsupporteddbversions: false
+zabbix_proxy_allowroot: false
 zabbix_proxy_cachesize: 32M
 zabbix_proxy_configfrequency: 3600
 zabbix_proxy_datasenderfrequency: 1

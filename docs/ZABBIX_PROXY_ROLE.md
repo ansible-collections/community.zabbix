@@ -330,8 +330,8 @@ The following table lists all variables that are exposed to modify the configura
 | DBPassword                   | zabbix_proxy_dbpassword                   | zabbix_proxy                            |       |
 | DBSocket                     | zabbix_proxy_dbsocket                     |                                         | MySQL only |
 | DBPort                       | zabbix_proxy_dbport                       | Varies by database                      | Not written when `zabbix_proxy_dbsocket` is set |
+| AllowUnsupportedDBVersions   | zabbix_proxy_allowunsupporteddbversions   | `false`                                 | bool  |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
-| AllowUnsupportedDBVersions | zabbix_proxy_allowunsupporteddbversions | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | ConfigFrequency | zabbix_proxy_configfrequency | 3600 | Being deprecated. In conflict with ProxyConfigFrequency. |
 | DataSenderFrequency | zabbix_proxy_datasenderfrequency | 1 | |
