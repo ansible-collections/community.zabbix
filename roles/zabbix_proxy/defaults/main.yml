@@ -52,6 +52,7 @@ zabbix_proxy_package_state: present
 # Proxy Configuration Variables (Only ones with role provided defaults)
 zabbix_proxy_proxymode: 0
 zabbix_proxy_server: 127.0.0.1
+zabbix_proxy_hostname: "{{ inventory_hostname }}"
 zabbix_proxy_allowroot: false
 zabbix_proxy_allowunsupporteddbversions: false
 zabbix_proxy_cachesize: 32M
@@ -63,7 +64,6 @@ zabbix_proxy_externalscripts: /usr/lib/zabbix/externalscripts
 zabbix_proxy_heartbeatfrequency: 60
 zabbix_proxy_historycachesize: 16M
 zabbix_proxy_historyindexcachesize: 4M
-zabbix_proxy_hostname: "{{ inventory_hostname }}"
 zabbix_proxy_housekeepingfrequency: 1
 zabbix_proxy_include_dir: "{{ zabbix_proxy_conf_dir }}/zabbix_proxy.d"
 zabbix_proxy_include: "{{ zabbix_proxy_include_dir }}/*.conf"

@@ -311,6 +311,7 @@ The following table lists all variables that are exposed to modify the configura
 |------------------------------|-------------------------------------------|-----------------------------------------|-------|
 | ProxyMode                    | zabbix_proxy_proxymode                    | 0 (Active)                              | `0/1` |
 | Server                       | zabbix_proxy_server                       | 127.0.0.1                               |       |
+| Hostname                     | zabbix_proxy_hostname                     | `{{ inventory_hostname }}`              |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | AllowUnsupportedDBVersions | zabbix_proxy_allowunsupporteddbversions | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
@@ -337,7 +338,6 @@ The following table lists all variables that are exposed to modify the configura
 | HeartbeatFrequency | zabbix_proxy_heartbeatfrequency |60| Version 6.0 |
 | HistoryCacheSize | zabbix_proxy_historycachesize | 16M| |
 | HistoryIndexCacheSize | zabbix_proxy_historyindexcachesize | 4M| |
-| Hostname | zabbix_proxy_hostname | "{{ inventory_hostname }}"| |
 | HostnameItem | zabbix_proxy_hostnameitem || |
 | HousekeepingFrequency | zabbix_proxy_housekeepingfrequency |1| |
 | Include | zabbix_proxy_include | /etc/zabbix/zabbix_proxy.conf.d/*.conf | |
