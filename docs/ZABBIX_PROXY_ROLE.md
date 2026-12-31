@@ -352,6 +352,7 @@ The following table lists all variables that are exposed to modify the configura
 | StartPreprocessors           | zabbix_proxy_startpreprocessors           | 16                                      |       |
 | StartPollersUnreachable      | zabbix_proxy_startpollersunreachable      | 1                                       |       |
 | StartHistoryPollers          | zabbix_proxy_starthistorypollers          | 1 (deprecated)                          | v6.0- |
+| StartTrappers                | zabbix_proxy_starttrappers                | 5                                       |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
@@ -387,7 +388,6 @@ The following table lists all variables that are exposed to modify the configura
 | StartODBCPollers | zabbix_proxy_startodbcpollers |1| |
 | StartPingers | zabbix_proxy_startpingers |1| |
 | StartSNMPTrapper | zabbix_proxy_startsnmptrapper | 0 | |
-| StartTrappers | zabbix_proxy_starttrappers |5| |
 | StartVMwareCollectors | zabbix_proxy_startvmwarecollectors | 0 | |
 | StatsAllowedIP | zabbix_proxy_statsallowedip | "127.0.0.1"| |
 | Timeout | zabbix_proxy_timeout |3| |
