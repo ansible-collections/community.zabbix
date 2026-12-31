@@ -1,0 +1,5 @@
+---
+bugfixes:
+  - zabbix_itemprototype - support resolving regular (non-LLD) items as
+    ``master_item`` in addition to item prototypes
+    (https://github.com/ansible-collections/community.zabbix/issues/1675).
