@@ -435,6 +435,16 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 # StartHTTPAgentPollers=1
 
 {{ (zabbix_proxy_starthttpagentpollers | string | length > 0) | ternary('', '# ') }}StartHTTPAgentPollers={{ zabbix_proxy_starthttpagentpollers }}
+
+### Option: StartSNMPPollers
+#	Number of pre-forked instances of asynchronous SNMP pollers. Also see MaxConcurrentChecksPerPoller.
+#
+# Mandatory: no
+# Range: 0-1000
+# Default:
+# StartSNMPPollers=1
+
+{{ (zabbix_proxy_startsnmppollers | string | length > 0) | ternary('', '# ') }}StartSNMPPollers={{ zabbix_proxy_startsnmppollers }}
 {% endif %}
 
 # This configuration file is "minimalized", which means all the original comments 
@@ -491,9 +501,6 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 {{ (zabbix_proxy_startpingers is defined and zabbix_proxy_startpingers is not none) | ternary('','# ') }}StartPingers={{ zabbix_proxy_startpingers | default('') }}
 {{ (zabbix_proxy_startpollersunreachable is defined and zabbix_proxy_startpollersunreachable is not none) | ternary('','# ') }}StartPollersUnreachable={{ zabbix_proxy_startpollersunreachable | default('') }}
 {{ (zabbix_proxy_startpreprocessors is defined and zabbix_proxy_startpreprocessors is not none) | ternary('','# ') }}StartPreprocessors={{ zabbix_proxy_startpreprocessors | default('') }}
-{% if zabbix_proxy_version is version('7.0', '>=') %}
-{{ (zabbix_proxy_startsnmppollers is defined and zabbix_proxy_startsnmppollers is not none) | ternary('','# ') }}StartSNMPPollers={{ zabbix_proxy_startsnmppollers | default('') }}
-{% endif %}
 {{ (zabbix_proxy_startsnmptrapper is defined and zabbix_proxy_startsnmptrapper is not none) | ternary('','# ') }}StartSNMPTrapper={{ zabbix_proxy_startsnmptrapper | default('') }}
 {{ (zabbix_proxy_starttrappers is defined and zabbix_proxy_starttrappers is not none) | ternary('','# ') }}StartTrappers={{ zabbix_proxy_starttrappers | default('') }}
 {{ (zabbix_proxy_startvmwarecollectors is defined and zabbix_proxy_startvmwarecollectors is not none) | ternary('','# ') }}StartVMwareCollectors={{ zabbix_proxy_startvmwarecollectors | default('') }}

@@ -79,6 +79,7 @@ zabbix_proxy_startpollers: 5
 zabbix_proxy_startinternalpollers: ""
 zabbix_proxy_startagentpollers: 1
 zabbix_proxy_starthttpagentpollers: 1
+zabbix_proxy_startsnmppollers: 1
 zabbix_proxy_allowroot: false
 zabbix_proxy_cachesize: 32M
 zabbix_proxy_externalscripts: /usr/lib/zabbix/externalscripts
@@ -106,7 +107,6 @@ zabbix_proxy_startodbcpollers: 1
 zabbix_proxy_startpingers: 1
 zabbix_proxy_startpollersunreachable: 1
 zabbix_proxy_startpreprocessors: 3
-zabbix_proxy_startsnmppollers: 1
 zabbix_proxy_startsnmptrapper: 0
 zabbix_proxy_starttrappers: 5
 zabbix_proxy_startvmwarecollectors: 0
