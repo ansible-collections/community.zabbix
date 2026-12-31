@@ -1,0 +1,2 @@
+minor_changes:
+  - zabbix_proxy role - added ``zabbix_proxy_telemetryprovider`` for Zabbix 8.0 and later, in the same format as ``zabbix_server_telemetryprovider``, which it defaults to. The role does not create the ClickHouse tables.
