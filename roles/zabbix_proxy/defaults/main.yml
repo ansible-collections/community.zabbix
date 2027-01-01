@@ -4,7 +4,6 @@
 zabbix_proxy_version_check: "{{ enable_version_check | default(true) }}"
 
 # zabbix_proxy_version:
-zabbix_os_user: zabbix
 zabbix_proxy_selinux: false
 zabbix_proxy_interface:
   useip: "{{ zabbix_useuip }}"
@@ -123,6 +122,7 @@ zabbix_proxy_sshkeylocation: ""
 zabbix_proxy_logslowqueries: 0 # 3000
 zabbix_proxy_tmpdir: /tmp
 zabbix_proxy_allowroot: false
+zabbix_proxy_user: zabbix
 zabbix_proxy_include_dir: "{{ zabbix_proxy_conf_dir }}/zabbix_proxy.d"
 zabbix_proxy_include: "{{ zabbix_proxy_include_dir }}/*.conf"
 zabbix_proxy_include_mode: "0755"
@@ -132,7 +132,6 @@ zabbix_proxy_startbrowserpollers: 1
 zabbix_proxy_statsallowedip: "127.0.0.1"
 zabbix_proxy_tlsaccept: unencrypted
 zabbix_proxy_tlsconnect: unencrypted
-zabbix_proxy_user: zabbix
 zabbix_proxy_vaulturl: https://127.0.0.1:8200
 
 # Zabbix API stuff

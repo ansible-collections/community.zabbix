@@ -69,8 +69,8 @@
   ansible.builtin.file:
     state: directory
     path: "{{ item.path }}"
-    owner: "{{ zabbix_os_user }}"
-    group: "{{ zabbix_os_user }}"
+    owner: "{{ _zabbix_proxy_os_user }}"
+    group: "{{ _zabbix_proxy_os_user }}"
     mode: "{{ item.mode | default('0755') }}"
   become: true
   loop:
@@ -90,8 +90,8 @@
   ansible.builtin.copy:
     dest: "{{ zabbix_proxy_tlspskfile }}"
     content: "{{ zabbix_proxy_tlspsk_secret }}"
-    owner: "{{ zabbix_os_user }}"
-    group: "{{ zabbix_os_user }}"
+    owner: "{{ _zabbix_proxy_os_user }}"
+    group: "{{ _zabbix_proxy_os_user }}"
     mode: 0400
   become: true
   when:
@@ -106,8 +106,8 @@
   ansible.builtin.template:
     src: zabbix_proxy.conf.j2
     dest: "{{ zabbix_proxy_conf_file }}"
-    owner: "{{ zabbix_os_user }}"
-    group: "{{ zabbix_os_user }}"
+    owner: "{{ _zabbix_proxy_os_user }}"
+    group: "{{ _zabbix_proxy_os_user }}"
     mode: "{{ zabbix_proxy_conf_mode }}"
   notify: restart zabbix-proxy
   become: true

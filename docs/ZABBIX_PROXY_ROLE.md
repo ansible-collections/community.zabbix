@@ -391,6 +391,7 @@ The following table lists all variables that are exposed to modify the configura
 | LogSlowQueries               | zabbix_proxy_logslowqueries               | 0                                       |       |
 | TmpDir                       | zabbix_proxy_tmpdir                       | /tmp                                    |       |
 | AllowRoot                    | zabbix_proxy_allowroot                    | `false`                                 | bool  |
+| User                         | zabbix_proxy_user                         | zabbix                                  |       |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
 | DBTLSCipher | zabbix_proxy_dbtlscipher || |
@@ -422,7 +423,6 @@ The following table lists all variables that are exposed to modify the configura
 | TLSPSKIdentity | zabbix_proxy_tlspskidentity || |
 | TLSServerCertIssuer | zabbix_proxy_tlsservercertissuer || |
 | TLSServerCertSubject | zabbix_proxy_tlsservercertsubject || |
-| User | zabbix_proxy_user | zabbix | |
 | Vault | zabbix_proxy_vault || Version 6.2 or Greater |
 | VaultDBPath | zabbix_proxy_vaultdbpath || |
 | VaultPrefix | zabbix_proxy_vaultprefix || Version 7.0 or Greater |

@@ -33,15 +33,15 @@
         state: directory
         name: "{{ zabbix_proxy_dbname | dirname }}"
         mode: "0744"
-        owner: "{{ zabbix_os_user }}"
-        group: "{{ zabbix_os_user }}"
+        owner: "{{ _zabbix_proxy_os_user }}"
+        group: "{{ _zabbix_proxy_os_user }}"
         seuser: system_u
         serole: object_r
         setype: zabbix_var_lib_t
 
     - name: "SQLite3 | Import schema"
       when: zabbix_proxy_database_sqlload
-      become_user: "{{ zabbix_os_user }}"
+      become_user: "{{ _zabbix_proxy_os_user }}"
       ansible.builtin.shell: |
         set -euxo pipefail
         sqlite3 {{ zabbix_proxy_dbname }} < {{ zabbix_proxy_database_file_dir }}/sqlite3/proxy.sql
@@ -55,8 +55,8 @@
         state: file
         path: "{{ zabbix_proxy_dbname }}"
         mode: "0600"
-        owner: "{{ zabbix_os_user }}"
-        group: "{{ zabbix_os_user }}"
+        owner: "{{ _zabbix_proxy_os_user }}"
+        group: "{{ _zabbix_proxy_os_user }}"
         seuser: system_u
         serole: object_r
         setype: zabbix_var_lib_t
