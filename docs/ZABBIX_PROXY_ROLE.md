@@ -427,6 +427,7 @@ The following table lists all variables that are exposed to modify the configura
 | TLSKeyFile                   | zabbix_proxy_tlskeyfile                   |                                         | See [TLS](#tls-specific-configuration) |
 | TLSPSKIdentity               | zabbix_proxy_tlspskidentity               |                                         |       |
 | TLSPSKFile                   | zabbix_proxy_tlspskfile                   |                                         |       |
+| TLSListen                    | zabbix_proxy_tlslisten                    |                                         | v7.4+ |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
 | DBTLSCipher | zabbix_proxy_dbtlscipher || |

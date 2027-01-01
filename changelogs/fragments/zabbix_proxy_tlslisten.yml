@@ -1,0 +1,2 @@
+minor_changes:
+  - zabbix_proxy role - added ``zabbix_proxy_tlslisten`` for Zabbix 7.4 and later.

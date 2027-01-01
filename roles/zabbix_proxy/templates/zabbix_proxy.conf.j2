@@ -1125,6 +1125,18 @@ LoadModule={{ _loadmodule }}
 
 {{ zabbix_proxy_tlspskfile | ternary('', '# ') }}TLSPSKFile={{ zabbix_proxy_tlspskfile }}
 
+{% if zabbix_proxy_version is version('7.4', '>=') %}
+### Option: TLSListen
+#	Setting this option enforces that only encrypted connections are accepted by trappers.
+#	Supported values:
+#		required - accept only TLS connections
+# Mandatory: no
+# Default:
+# TLSListen=
+
+{{ zabbix_proxy_tlslisten | ternary('', '# ') }}TLSListen={{ zabbix_proxy_tlslisten }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
