@@ -428,6 +428,12 @@ The following table lists all variables that are exposed to modify the configura
 | TLSPSKIdentity               | zabbix_proxy_tlspskidentity               |                                         |       |
 | TLSPSKFile                   | zabbix_proxy_tlspskfile                   |                                         |       |
 | TLSListen                    | zabbix_proxy_tlslisten                    |                                         | v7.4+ |
+| TLSCipherCert13              | zabbix_proxy_tlsciphercert13              |                                         |       |
+| TLSCipherCert                | zabbix_proxy_tlsciphercert                |                                         |       |
+| TLSCipherPSK13               | zabbix_proxy_tlscipherpsk13               |                                         |       |
+| TLSCipherPSK                 | zabbix_proxy_tlscipherpsk                 |                                         |       |
+| TLSCipherAll13               | zabbix_proxy_tlscipherall13               |                                         |       |
+| TLSCipherAll                 | zabbix_proxy_tlscipherall                 |                                         |       |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
 | DBTLSCipher | zabbix_proxy_dbtlscipher || |
@@ -437,12 +443,6 @@ The following table lists all variables that are exposed to modify the configura
 | Include | zabbix_proxy_include | /etc/zabbix/zabbix_proxy.conf.d/*.conf | |
 | ListenBacklog | zabbix_proxy_listenbacklog || |
 | StartBrowserPollers | zabbix_proxy_startbrowserpollers | 1 | Version 7.0 or Greater |
-| TLSCipherAll | zabbix_proxy_tlscipherall || |
-| TLSCipherAll13 | zabbix_proxy_tlscipherall13 || |
-| TLSCipherCert | zabbix_proxy_tlsciphercert || |
-| TLSCipherCert13 | zabbix_proxy_tlsciphercert13 || |
-| TLSCipherPSK | zabbix_proxy_tlscipherpsk || |
-| TLSCipherPSK13 | zabbix_proxy_tlscipherpsk13 || |
 | Vault | zabbix_proxy_vault || Version 6.2 or Greater |
 | VaultDBPath | zabbix_proxy_vaultdbpath || |
 | VaultPrefix | zabbix_proxy_vaultprefix || Version 7.0 or Greater |
