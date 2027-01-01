@@ -1,0 +1,3 @@
+---
+bugfixes:
+  - zabbix_agent role - accept configured IPv6 listen addresses on the target while preserving validation of unavailable addresses (https://github.com/ansible-collections/community.zabbix/issues/1593).

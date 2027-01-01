@@ -1,0 +1,23 @@
+---
+- name: Initialize validation results
+  ansible.builtin.set_fact:
+    listenip_mismatches: []
+
+- name: Check valid and invalid listen addresses without installing or starting an agent
+  ansible.builtin.include_tasks: check-listenip.yml
+  loop:
+    - {addresses: '', accepted: true}
+    - {addresses: '0.0.0.0,127.0.0.1,192.0.2.10', accepted: true}
+    - {addresses: '::,::1', accepted: true}
+    - {addresses: '2001:db8::10', accepted: true}
+    - {addresses: '0.0.0.0,192.0.2.10,2001:db8::10', accepted: true}
+    - {addresses: '192.0.2.11', accepted: false}
+    - {addresses: '192.0.2.10,2001:db8::11', accepted: false}
+    - {addresses: 'invalid-address', accepted: false}
+  loop_control:
+    loop_var: listen_case
+
+- name: Check all listen address cases behaved as expected
+  ansible.builtin.assert:
+    that: listenip_mismatches | length == 0
+    fail_msg: "Unexpected validation results for {{ listenip_mismatches }}"

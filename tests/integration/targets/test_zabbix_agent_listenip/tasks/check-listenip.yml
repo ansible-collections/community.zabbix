@@ -1,0 +1,31 @@
+---
+- name: Assume the requested listen addresses pass validation
+  ansible.builtin.set_fact:
+    listenip_accepted: true
+
+- name: Run the actual role validation against synthetic interface addresses
+  block:
+    - name: Validate configured addresses
+      ansible.builtin.include_tasks: "{{ role_path }}/../../../../roles/zabbix_agent/tasks/validate_listenip.yml"
+      vars:
+        zabbix_agent_listenip: "{{ listen_case.addresses }}"
+        ansible_facts:
+          all_ipv4_addresses: ['192.0.2.10']
+          all_ipv6_addresses: ['2001:db8::10']
+  rescue:
+    - name: Ensure failure came from the listen address assertion
+      ansible.builtin.assert:
+        that:
+          - ansible_failed_result.results is defined
+          - >-
+            ansible_failed_result.results | selectattr('failed', 'defined') | selectattr('failed', 'equalto', true)
+            | map(attribute='msg') | reject('search', 'is not an address available on') | list | length == 0
+
+    - name: Record rejected addresses
+      ansible.builtin.set_fact:
+        listenip_accepted: false
+
+- name: Collect unexpected validation results
+  ansible.builtin.set_fact:
+    listenip_mismatches: "{{ listenip_mismatches + [listen_case.addresses] }}"
+  when: listenip_accepted != listen_case.accepted
