@@ -397,6 +397,7 @@ The following table lists all variables that are exposed to modify the configura
 | SSLCALocation                | zabbix_proxy_sslcalocation                |                                         |       |
 | LoadModulePath               | zabbix_proxy_loadmodulepath               | OS Specific Value                       |       |
 | LoadModule                   | zabbix_proxy_loadmodules                  | `[]`                                    | list  |
+| StatsAllowedIP               | zabbix_proxy_statsallowedip               | "127.0.0.1"                             |       |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
 | DBTLSCipher | zabbix_proxy_dbtlscipher || |
@@ -406,7 +407,6 @@ The following table lists all variables that are exposed to modify the configura
 | Include | zabbix_proxy_include | /etc/zabbix/zabbix_proxy.conf.d/*.conf | |
 | ListenBacklog | zabbix_proxy_listenbacklog || |
 | StartBrowserPollers | zabbix_proxy_startbrowserpollers | 1 | Version 7.0 or Greater |
-| StatsAllowedIP | zabbix_proxy_statsallowedip | "127.0.0.1"| |
 | TLSAccept | zabbix_proxy_tlsaccept || |
 | TLSCAFile | zabbix_proxy_tlscafile || |
 | TLSCertFile | zabbix_proxy_tlscertfile || |
