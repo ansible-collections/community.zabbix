@@ -160,11 +160,19 @@ zabbix_proxy_dbtlscertfile: ""
 zabbix_proxy_dbtlskeyfile: ""
 zabbix_proxy_dbtlscipher: ""
 zabbix_proxy_dbtlscipher13: ""
+zabbix_proxy_vault: ""
+zabbix_proxy_vaultapproleid: ""
+zabbix_proxy_vaultappsecretid: ""
+zabbix_proxy_vaulttoken: ""
+zabbix_proxy_vaulturl: https://127.0.0.1:8200
+zabbix_proxy_vaultprefix: ""
+zabbix_proxy_vaultdbpath: ""
+zabbix_proxy_vaulttlscertfile: ""
+zabbix_proxy_vaulttlskeyfile: ""
 zabbix_proxy_include_dir: "{{ zabbix_proxy_conf_dir }}/zabbix_proxy.d"
 zabbix_proxy_include: "{{ zabbix_proxy_include_dir }}/*.conf"
 zabbix_proxy_include_mode: "0755"
 zabbix_proxy_startbrowserpollers: 1
-zabbix_proxy_vaulturl: https://127.0.0.1:8200
 
 # Zabbix API stuff
 zabbix_api_use_ssl: false

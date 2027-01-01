@@ -1283,6 +1283,123 @@ LoadModule={{ _loadmodule }}
 
 {{ zabbix_proxy_dbtlscipher13 | ternary('', '# ') }}DBTLSCipher13={{ zabbix_proxy_dbtlscipher13 }}
 
+{% if zabbix_proxy_version is version('6.2', '>=') %}
+### Option: Vault
+#	Specifies vault:
+#		HashiCorp - HashiCorp KV Secrets Engine - Version 2
+#		CyberArk  - CyberArk Central Credential Provider
+#
+# Mandatory: no
+# Default:
+# Vault=HashiCorp
+
+{{ zabbix_proxy_vault | ternary('', '# ') }}Vault={{ zabbix_proxy_vault }}
+{% endif %}
+
+{% if zabbix_proxy_version is version('8.0', '>=') %}
+### Option: VaultAppRoleID
+#	Vault AppRole ID
+#	If set, enables AppRole authentication. Cannot be used with VaultToken.
+#	Supported only for HashiCorp vault.
+#
+# Mandatory: no
+# Default:
+# VaultAppRoleID=
+
+{{ zabbix_proxy_vaultapproleid | ternary('', '# ') }}VaultAppRoleID={{ zabbix_proxy_vaultapproleid }}
+
+### Option: VaultAppSecretID
+#	Vault AppRole secret ID.
+#	Supported only for HashiCorp vault.
+#
+# Mandatory: no
+# Default:
+# VaultAppSecretID=
+
+{{ zabbix_proxy_vaultappsecretid | ternary('', '# ') }}VaultAppSecretID={{ zabbix_proxy_vaultappsecretid }}
+{% endif %}
+
+### Option: VaultToken
+#	Vault authentication token that should have been generated exclusively for Zabbix proxy with read only permission to path
+#	specified in optional VaultDBPath configuration parameter.
+#	It is an error if VaultToken and VAULT_TOKEN environment variable are defined at the same time.
+{% if zabbix_proxy_version is version('8.0', '>=') %}
+#	Cannot be used with VaultAppRoleID.
+#	Supported only for HashiCorp vault.
+{% endif %}
+#
+# Mandatory: no
+# Default:
+# VaultToken=
+
+{{ zabbix_proxy_vaulttoken | ternary('', '# ') }}VaultToken={{ zabbix_proxy_vaulttoken }}
+
+### Option: VaultURL
+#	Vault server HTTP[S] URL. System-wide CA certificates directory will be used if SSLCALocation is not specified.
+#
+# Mandatory: no
+# Default:
+# VaultURL=https://127.0.0.1:8200
+
+{{ zabbix_proxy_vaulturl | ternary('', '# ') }}VaultURL={{ zabbix_proxy_vaulturl }}
+
+{% if zabbix_proxy_version is version('7.0', '>=') %}
+### Option: VaultPrefix
+#	Custom prefix for Vault path or query depending on the Vault.
+#	Most suitable defaults will be used if not specified.
+#	Note that 'data' is automatically appended after mountpoint for HashiCorp if VaultPrefix is not specified.
+#	Example prefix for HashiCorp:
+#		/v1/secret/data/zabbix/
+#	Example prefix for CyberArk:
+#		/AIMWebService/api/Accounts?
+# Mandatory: no
+# Default:
+# VaultPrefix=
+
+{{ zabbix_proxy_vaultprefix | ternary('', '# ') }}VaultPrefix={{ zabbix_proxy_vaultprefix }}
+{% endif %}
+
+### Option: VaultDBPath
+#	Vault path or query depending on the Vault from where credentials for database will be retrieved by keys.
+#	Keys used for HashiCorp are 'password' and 'username'.
+#		Example path with VaultPrefix=/v1/secret/data/zabbix/:
+#			database
+#		Example path without VaultPrefix:
+#			secret/zabbix/database
+#	Keys used for CyberArk are 'Content' and 'UserName'.
+#		Example query:
+#			AppID=zabbix_server&Query=Safe=passwordSafe;Object=zabbix_proxy_database
+#	This option can only be used if DBUser and DBPassword are not specified.
+#
+# Mandatory: no
+# Default:
+# VaultDBPath=
+
+{{ zabbix_proxy_vaultdbpath | ternary('', '# ') }}VaultDBPath={{ zabbix_proxy_vaultdbpath }}
+
+{% if zabbix_proxy_version is version('6.2', '>=') %}
+### Option: VaultTLSCertFile
+#	Name of the SSL certificate file used for client authentication. The certificate file must be in PEM1 format.
+#	If the certificate file contains also the private key, leave the SSL key file field empty. The directory
+#	containing this file is specified by configuration parameter SSLCertLocation.
+#
+# Mandatory: no
+# Default:
+# VaultTLSCertFile=
+
+{{ zabbix_proxy_vaulttlscertfile | ternary('', '# ') }}VaultTLSCertFile={{ zabbix_proxy_vaulttlscertfile }}
+
+### Option: VaultTLSKeyFile
+#	Name of the SSL private key file used for client authentication. The private key file must be in PEM1 format.
+#	The directory containing this file is specified by configuration parameter SSLKeyLocation.
+#
+# Mandatory: no
+# Default:
+# VaultTLSKeyFile=
+
+{{ zabbix_proxy_vaulttlskeyfile | ternary('', '# ') }}VaultTLSKeyFile={{ zabbix_proxy_vaulttlskeyfile }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
@@ -1296,19 +1413,6 @@ LoadModule={{ _loadmodule }}
 {{ (zabbix_proxy_startbrowserpollers is defined and zabbix_proxy_startbrowserpollers is not none) | ternary('','# ') }}StartBrowserPollers={{ zabbix_proxy_startbrowserpollers | default('') }}
 {% endif %}
 
-{% if zabbix_proxy_version is version('6.4', '>=') %}
-{{ (zabbix_proxy_vault is defined and zabbix_proxy_vault is not none) | ternary('','# ') }}Vault={{ zabbix_proxy_vault | default('') }}
-{% endif %}
-{{ (zabbix_proxy_vaultdbpath is defined and zabbix_proxy_vaultdbpath is not none) | ternary('','# ') }}VaultDBPath={{ zabbix_proxy_vaultdbpath | default('') }}
-{% if zabbix_proxy_version is version('7.0', '>=') %}
-{{ (zabbix_proxy_vaultprefix is defined and zabbix_proxy_vaultprefix is not none) | ternary('','# ') }}VaultPrefix={{ zabbix_proxy_vaultprefix | default('') }}
-{% endif %}
-{% if zabbix_proxy_version is version('6.4', '>=') %}
-{{ (zabbix_proxy_vaulttlscertfile is defined and zabbix_proxy_vaulttlscertfile is not none) | ternary('','# ') }}VaultTLSCertFile={{ zabbix_proxy_vaulttlscertfile | default('') }}
-{{ (zabbix_proxy_vaulttlskeyfile is defined and zabbix_proxy_vaulttlskeyfile is not none) | ternary('','# ') }}VaultTLSKeyFile={{ zabbix_proxy_vaulttlskeyfile | default('') }}
-{% endif %}
-{{ (zabbix_proxy_vaulttoken is defined and zabbix_proxy_vaulttoken is not none) | ternary('','# ') }}VaultToken={{ zabbix_proxy_vaulttoken | default('') }}
-{{ (zabbix_proxy_vaulturl is defined and zabbix_proxy_vaulturl is not none) | ternary('','# ') }}VaultURL={{ zabbix_proxy_vaulturl | default('') }}
 {% if zabbix_proxy_version is version('7.0', '>=') %}
 {{ (zabbix_proxy_webdriverurl is defined and zabbix_proxy_webdriverurl is not none) | ternary('','# ') }}WebDriverURL={{ zabbix_proxy_webdriverurl | default('') }}
 {% endif %}

@@ -440,16 +440,18 @@ The following table lists all variables that are exposed to modify the configura
 | DBTLSKeyFile                 | zabbix_proxy_dbtlskeyfile                 |                                         |       |
 | DBTLSCipher                  | zabbix_proxy_dbtlscipher                  |                                         |       |
 | DBTLSCipher13                | zabbix_proxy_dbtlscipher13                |                                         |       |
+| Vault                        | zabbix_proxy_vault                        |                                         | v6.2+ |
+| VaultAppRoleID               | zabbix_proxy_vaultapproleid               |                                         | v8.0+ |
+| VaultAppSecretID             | zabbix_proxy_vaultappsecretid             |                                         | v8.0+ |
+| VaultToken                   | zabbix_proxy_vaulttoken                   |                                         |       |
+| VaultURL                     | zabbix_proxy_vaulturl                     | https://127.0.0.1:8200                  |       |
+| VaultPrefix                  | zabbix_proxy_vaultprefix                  |                                         | v7.0+ |
+| VaultDBPath                  | zabbix_proxy_vaultdbpath                  |                                         |       |
+| VaultTLSCertFile             | zabbix_proxy_vaulttlscertfile             |                                         | v6.2+ |
+| VaultTLSKeyFile              | zabbix_proxy_vaulttlskeyfile              |                                         | v6.2+ |
 | Include | zabbix_proxy_include | /etc/zabbix/zabbix_proxy.conf.d/*.conf | |
 | ListenBacklog | zabbix_proxy_listenbacklog || |
 | StartBrowserPollers | zabbix_proxy_startbrowserpollers | 1 | Version 7.0 or Greater |
-| Vault | zabbix_proxy_vault || Version 6.2 or Greater |
-| VaultDBPath | zabbix_proxy_vaultdbpath || |
-| VaultPrefix | zabbix_proxy_vaultprefix || Version 7.0 or Greater |
-| VaultTLSCertFile | zabbix_proxy_vaulttlscertfile || Version 6.4 or Greater |
-| VaultTLSKeyFile | zabbix_proxy_vaulttlskeyfile || Version 6.4 or Greater |
-| VaultToken | zabbix_proxy_vaulttoken || |
-| VaultURL | zabbix_proxy_vaulturl |https://127.0.0.1:8200| |
 | WebDriverURL | zabbix_proxy_webdriverurl | | Version 7.0 or Greater |
 
 ## Tags
