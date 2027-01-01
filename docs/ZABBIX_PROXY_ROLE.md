@@ -387,6 +387,7 @@ The following table lists all variables that are exposed to modify the configura
 | ExternalScripts              | zabbix_proxy_externalscripts              | /usr/lib/zabbix/externalscripts         |       |
 | FpingLocation                | zabbix_proxy_fpinglocation                | OS Specific Value                       |       |
 | Fping6Location               | zabbix_proxy_fping6location               | OS Specific Value                       |       |
+| SSHKeyLocation               | zabbix_proxy_sshkeylocation               |                                         |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
@@ -399,7 +400,6 @@ The following table lists all variables that are exposed to modify the configura
 | LoadModule | zabbix_proxy_loadmodule || |
 | LoadModulePath | zabbix_proxy_loadmodulepath | /usr/lib/zabbix/modules| |
 | LogSlowQueries | zabbix_proxy_logslowqueries | 0 | |
-| SSHKeyLocation | zabbix_proxy_sshkeylocation || |
 | SSLCALocation | zabbix_proxy_sslcalocation || |
 | SSLCertLocation | zabbix_proxy_sslcertlocation || |
 | SSLKeyLocation | zabbix_proxy_sslkeylocation || |
