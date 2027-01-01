@@ -372,6 +372,7 @@ The following table lists all variables that are exposed to modify the configura
 | StartDBSyncers               | zabbix_proxy_startdbsyncers               | 4                                       |       |
 | HistoryCacheSize             | zabbix_proxy_historycachesize             | 16M                                     |       |
 | HistoryIndexCacheSize        | zabbix_proxy_historyindexcachesize        | 4M                                      |       |
+| Timeout                      | zabbix_proxy_timeout                      | 3                                       |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
@@ -394,7 +395,6 @@ The following table lists all variables that are exposed to modify the configura
 | StartBrowserPollers | zabbix_proxy_startbrowserpollers | 1 | Version 7.0 or Greater |
 | StartODBCPollers | zabbix_proxy_startodbcpollers |1| |
 | StatsAllowedIP | zabbix_proxy_statsallowedip | "127.0.0.1"| |
-| Timeout | zabbix_proxy_timeout |3| |
 | TLSAccept | zabbix_proxy_tlsaccept || |
 | TLSCAFile | zabbix_proxy_tlscafile || |
 | TLSCertFile | zabbix_proxy_tlscertfile || |

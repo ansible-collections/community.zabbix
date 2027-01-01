@@ -733,6 +733,16 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 
 {{ zabbix_proxy_historyindexcachesize | ternary('', '# ') }}HistoryIndexCacheSize={{ zabbix_proxy_historyindexcachesize }}
 
+### Option: Timeout
+#	Specifies how long to wait (in seconds) for establishing connection and exchanging data with Zabbix server, agent, web service, and for SNMP checks (except SNMP `walk[OID]` and `get[OID]` items) and `icmpping[*]` item.
+#
+# Mandatory: no
+# Range: 1-30
+# Default:
+# Timeout=3
+
+{{ zabbix_proxy_timeout | ternary('', '# ') }}Timeout={{ zabbix_proxy_timeout }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
@@ -765,7 +775,6 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 
 {{ (zabbix_proxy_startodbcpollers is defined and zabbix_proxy_startodbcpollers is not none) | ternary('','# ') }}StartODBCPollers={{ zabbix_proxy_startodbcpollers | default('') }}
 {{ (zabbix_proxy_statsallowedip is defined and zabbix_proxy_statsallowedip is not none) | ternary('','# ') }}StatsAllowedIP={{ zabbix_proxy_statsallowedip | default('') }}
-{{ (zabbix_proxy_timeout is defined and zabbix_proxy_timeout is not none) | ternary('','# ') }}Timeout={{ zabbix_proxy_timeout | default('') }}
 {{ (zabbix_proxy_tlsconnect is defined and zabbix_proxy_tlsconnect is not none) | ternary('','# ') }}TLSConnect={{ (zabbix_proxy_tlsconnect == 'no_encryption') | ternary('unencrypted', zabbix_proxy_tlsconnect) }}
 {{ (zabbix_proxy_tlsaccept is defined and zabbix_proxy_tlsaccept is not none) | ternary('','# ') }}TLSAccept={{ (zabbix_proxy_tlsaccept == 'no_encryption') | ternary('unencrypted', zabbix_proxy_tlsaccept) }}
 {{ (zabbix_proxy_tlscafile is defined and zabbix_proxy_tlscafile is not none) | ternary('','# ') }}TLSCAFile={{ zabbix_proxy_tlscafile | default('') }}
