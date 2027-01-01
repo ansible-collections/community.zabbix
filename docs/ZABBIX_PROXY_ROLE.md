@@ -365,6 +365,7 @@ The following table lists all variables that are exposed to modify the configura
 | VMwareCacheSize              | zabbix_proxy_vmwarecachesize              | 8M                                      |       |
 | VMwareTimeout                | zabbix_proxy_vmwaretimeout                | 10                                      |       |
 | SNMPTrapperFile              | zabbix_proxy_snmptrapperfile              | /tmp/zabbix_traps.tmp                   |       |
+| StartSNMPTrapper             | zabbix_proxy_startsnmptrapper             | 0                                       |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
@@ -392,7 +393,6 @@ The following table lists all variables that are exposed to modify the configura
 | StartBrowserPollers | zabbix_proxy_startbrowserpollers | 1 | Version 7.0 or Greater |
 | StartDBSyncers | zabbix_proxy_startdbsyncers |4| |
 | StartODBCPollers | zabbix_proxy_startodbcpollers |1| |
-| StartSNMPTrapper | zabbix_proxy_startsnmptrapper | 0 | |
 | StatsAllowedIP | zabbix_proxy_statsallowedip | "127.0.0.1"| |
 | Timeout | zabbix_proxy_timeout |3| |
 | TLSAccept | zabbix_proxy_tlsaccept || |

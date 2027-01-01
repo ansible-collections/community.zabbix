@@ -99,6 +99,7 @@ zabbix_proxy_vmwareperffrequency: 60
 zabbix_proxy_vmwarecachesize: 8M
 zabbix_proxy_vmwaretimeout: 10
 zabbix_proxy_snmptrapperfile: /tmp/zabbix_traps.tmp # /var/log/snmptrap/snmptrap.log
+zabbix_proxy_startsnmptrapper: 0
 zabbix_proxy_allowroot: false
 zabbix_proxy_cachesize: 32M
 zabbix_proxy_externalscripts: /usr/lib/zabbix/externalscripts
@@ -115,7 +116,6 @@ zabbix_proxy_logslowqueries: 0
 zabbix_proxy_startbrowserpollers: 1
 zabbix_proxy_startdbsyncers: 4
 zabbix_proxy_startodbcpollers: 1
-zabbix_proxy_startsnmptrapper: 0
 zabbix_proxy_statsallowedip: "127.0.0.1"
 zabbix_proxy_timeout: 3
 zabbix_proxy_tlsaccept: unencrypted
