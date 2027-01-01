@@ -170,10 +170,11 @@ zabbix_proxy_vaultdbpath: ""
 zabbix_proxy_vaulttlscertfile: ""
 zabbix_proxy_vaulttlskeyfile: ""
 zabbix_proxy_listenbacklog: ""
+zabbix_proxy_webdriverurl: ""
+zabbix_proxy_startbrowserpollers: 1
 zabbix_proxy_include_dir: "{{ zabbix_proxy_conf_dir }}/zabbix_proxy.d"
 zabbix_proxy_include: "{{ zabbix_proxy_include_dir }}/*.conf"
 zabbix_proxy_include_mode: "0755"
-zabbix_proxy_startbrowserpollers: 1
 
 # Zabbix API stuff
 zabbix_api_use_ssl: false

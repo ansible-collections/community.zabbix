@@ -1413,6 +1413,29 @@ LoadModule={{ _loadmodule }}
 
 {{ (zabbix_proxy_listenbacklog | string | length > 0) | ternary('', '# ') }}ListenBacklog={{ zabbix_proxy_listenbacklog }}
 
+{% if zabbix_proxy_version is version('7.0', '>=') %}
+####### Browser monitoring #######
+
+### Option: WebDriverURL
+#	WebDriver interface HTTP[S] URL. For example http://localhost:4444 used with Selenium WebDriver standalone server.
+#
+# Mandatory: no
+# Default:
+# WebDriverURL=
+
+{{ zabbix_proxy_webdriverurl | ternary('', '# ') }}WebDriverURL={{ zabbix_proxy_webdriverurl }}
+
+### Option: StartBrowserPollers
+#	Number of pre-forked instances of browser item pollers.
+#
+# Mandatory: no
+# Range: 0-1000
+# Default:
+# StartBrowserPollers=1
+
+{{ (zabbix_proxy_startbrowserpollers | string | length > 0) | ternary('', '# ') }}StartBrowserPollers={{ zabbix_proxy_startbrowserpollers }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
@@ -1421,10 +1444,4 @@ LoadModule={{ _loadmodule }}
 
 
 {{ (zabbix_proxy_include is defined and zabbix_proxy_include is not none) | ternary('','# ') }}Include={{ zabbix_proxy_include | default('') }}
-{% if zabbix_proxy_version is version('7.0', '>=') %}
-{{ (zabbix_proxy_startbrowserpollers is defined and zabbix_proxy_startbrowserpollers is not none) | ternary('','# ') }}StartBrowserPollers={{ zabbix_proxy_startbrowserpollers | default('') }}
-{% endif %}
 
-{% if zabbix_proxy_version is version('7.0', '>=') %}
-{{ (zabbix_proxy_webdriverurl is defined and zabbix_proxy_webdriverurl is not none) | ternary('','# ') }}WebDriverURL={{ zabbix_proxy_webdriverurl | default('') }}
-{% endif %}
