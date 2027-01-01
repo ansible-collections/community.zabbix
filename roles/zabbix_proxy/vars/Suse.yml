@@ -18,3 +18,4 @@ _zabbix_proxy_packages:
 
 _zabbix_proxy_fpinglocation: /usr/sbin/fping
 _zabbix_proxy_fping6location: ""
+_zabbix_proxy_libdir: /usr/lib64/zabbix

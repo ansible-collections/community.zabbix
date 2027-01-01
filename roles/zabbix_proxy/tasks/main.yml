@@ -76,7 +76,9 @@
   loop:
     - path: "{{ zabbix_proxy_include_dir }}"
       mode: "{{ zabbix_proxy_include_mode }}"
+    # FIXME: currently owned by the service user, so a compromised service can persist by planting a module
     - path: "{{ zabbix_proxy_loadmodulepath }}"
+      required: "{{ zabbix_proxy_loadmodulepath | length > 0 }}"
     - required: "{{ zabbix_proxy_tlspskfile is defined }}"
       path: "{{ zabbix_proxy_tlspskfile | default('/path/to/zabbix_proxy_tlspskfile/zabbix_proxy.psk') | dirname }}"
   loop_control:

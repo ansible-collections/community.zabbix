@@ -19,5 +19,6 @@ _zabbix_proxy_disable_repo:
 
 _zabbix_proxy_fpinglocation: /usr/sbin/fping
 _zabbix_proxy_fping6location: /usr/sbin/fping6
+_zabbix_proxy_libdir: /usr/lib64/zabbix
 
 _zabbix_mysql_binary_name: "{{ (ansible_facts['distribution_major_version'] != '10') | ternary( 'mysql', 'mysql8.4') }}"

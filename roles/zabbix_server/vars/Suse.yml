@@ -20,4 +20,4 @@ _zabbix_server_clickhouse_dependencies:
 
 _zabbix_server_fpinglocation: /usr/sbin/fping
 _zabbix_server_fping6location: ""
-_zabbix_server_loadmodulepath: /usr/lib64/zabbix/modules
+_zabbix_server_libdir: /usr/lib64/zabbix

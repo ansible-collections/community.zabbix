@@ -1,0 +1,5 @@
+bugfixes:
+  - zabbix_proxy role - ``zabbix_proxy_loadmodulepath`` now defaults to the module path of the Zabbix packages, which is under ``/usr/lib64`` on RedHat and Suse.
+  - zabbix_proxy role - an empty ``zabbix_proxy_loadmodulepath`` no longer fails the role.
+deprecated_features:
+  - zabbix_proxy role - ``zabbix_proxy_libdir`` is deprecated, use ``zabbix_proxy_loadmodulepath`` instead. ``zabbix_proxy_libdir`` will be removed in community.zabbix 5.0.0.

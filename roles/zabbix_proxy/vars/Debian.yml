@@ -16,3 +16,4 @@ _zabbix_proxy_packages:
 
 _zabbix_proxy_fpinglocation: /usr/bin/fping
 _zabbix_proxy_fping6location: /usr/bin/fping6
+_zabbix_proxy_libdir: /usr/lib/zabbix

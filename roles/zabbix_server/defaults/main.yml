@@ -127,7 +127,7 @@ zabbix_server_sslcertlocation: /usr/share/zabbix/ssl/certs
 zabbix_server_sslkeylocation: /usr/share/zabbix/ssl/keys
 zabbix_server_sslcalocation: ""
 zabbix_server_statsallowedip: 127.0.0.1
-zabbix_server_loadmodulepath: "{{ _zabbix_server_loadmodulepath | default('${libdir}/modules') }}"
+zabbix_server_loadmodulepath: "{{ _zabbix_server_libdir }}/modules"
 zabbix_server_loadmodules: "{{ zabbix_server_loadmodule is defined | ternary([zabbix_server_loadmodule], []) }}"
 
 # TLS files. Set the contents to have the role write the files, or only the
