@@ -334,6 +334,7 @@ The following table lists all variables that are exposed to modify the configura
 | TelemetryProvider            | zabbix_proxy_telemetryprovider            | `{{ zabbix_server_telemetryprovider }}` | dict, v8.0+. Same format as [`zabbix_server_telemetryprovider`](ZABBIX_SERVER_ROLE.md#apm). Set to `{}` to use the global data source |
 | ProxyLocalBuffer             | zabbix_proxy_proxylocalbuffer             | 0                                       |       |
 | ProxyOfflineBuffer           | zabbix_proxy_proxyofflinebuffer           | 1                                       |       |
+| HeartbeatFrequency           | zabbix_proxy_heartbeatfrequency           | 60 (deprecated)                         | v6.2- |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | CacheSize | zabbix_proxy_cachesize | 32M | |
 | ConfigFrequency | zabbix_proxy_configfrequency | 3600 | Being deprecated. In conflict with ProxyConfigFrequency. |
@@ -347,7 +348,6 @@ The following table lists all variables that are exposed to modify the configura
 | ExternalScripts | zabbix_proxy_externalscripts | /usr/lib/zabbix/externalscripts| |
 | Fping6Location | zabbix_proxy_fping6location | OS Specific Value | |
 | FpingLocation | zabbix_proxy_fpinglocation | OS Specific Value | |
-| HeartbeatFrequency | zabbix_proxy_heartbeatfrequency |60| Version 6.0 |
 | HistoryCacheSize | zabbix_proxy_historycachesize | 16M| |
 | HistoryIndexCacheSize | zabbix_proxy_historyindexcachesize | 4M| |
 | HousekeepingFrequency | zabbix_proxy_housekeepingfrequency |1| |
