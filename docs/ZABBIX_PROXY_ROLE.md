@@ -370,6 +370,7 @@ The following table lists all variables that are exposed to modify the configura
 | HousekeepingFrequency        | zabbix_proxy_housekeepingfrequency        | 1                                       |       |
 | CacheSize                    | zabbix_proxy_cachesize                    | 32M                                     |       |
 | StartDBSyncers               | zabbix_proxy_startdbsyncers               | 4                                       |       |
+| HistoryCacheSize             | zabbix_proxy_historycachesize             | 16M                                     |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
@@ -380,7 +381,6 @@ The following table lists all variables that are exposed to modify the configura
 | ExternalScripts | zabbix_proxy_externalscripts | /usr/lib/zabbix/externalscripts| |
 | Fping6Location | zabbix_proxy_fping6location | OS Specific Value | |
 | FpingLocation | zabbix_proxy_fpinglocation | OS Specific Value | |
-| HistoryCacheSize | zabbix_proxy_historycachesize | 16M| |
 | HistoryIndexCacheSize | zabbix_proxy_historyindexcachesize | 4M| |
 | Include | zabbix_proxy_include | /etc/zabbix/zabbix_proxy.conf.d/*.conf | |
 | ListenBacklog | zabbix_proxy_listenbacklog || |
