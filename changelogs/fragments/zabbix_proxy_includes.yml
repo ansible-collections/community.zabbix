@@ -1,0 +1,5 @@
+minor_changes:
+  - zabbix_proxy role - added ``zabbix_proxy_includes``, a list of files to include in ``zabbix_proxy.conf``.
+  - zabbix_proxy role - ``Include`` is now last in ``zabbix_proxy.conf``, so the included files override the options set by the role. Before, the role overrode them for the options that came after ``Include``.
+deprecated_features:
+  - zabbix_proxy role - ``zabbix_proxy_include`` is deprecated, use ``zabbix_proxy_includes`` instead. ``zabbix_proxy_include`` will be removed in community.zabbix 5.0.0.

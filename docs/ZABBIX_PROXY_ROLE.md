@@ -109,7 +109,7 @@ The following is an overview of all available configuration default for this rol
 * `zabbix_proxy_conf_dir`: Default: `/etc/zabbix`. The absolute path for general Zabbix configuration files.
 * `zabbix_proxy_conf_file`: Default: `/etc/zabbix/zabbix_proxy.conf`. The absolute path for the Zabbix proxy configuration file.
 * `zabbix_proxy_conf_mode`: Default: `0640`. The "mode" for the Zabbix proxy configuration file.
-* `zabbix_proxy_include_mode`: Default: `0755`. The "mode" for the directory configured with `zabbix_proxy_include`.
+* `zabbix_proxy_include_mode`: Default: `0755`. The "mode" for the directory configured with `zabbix_proxy_include_dir`.
 * `zabbix_manage_repo`: Have the collection install and configure the Zabbix repo Default `true`.
 
 ### Database specific
@@ -452,7 +452,7 @@ The following table lists all variables that are exposed to modify the configura
 | ListenBacklog                | zabbix_proxy_listenbacklog                |                                         |       |
 | WebDriverURL                 | zabbix_proxy_webdriverurl                 |                                         | v7.0+ |
 | StartBrowserPollers          | zabbix_proxy_startbrowserpollers          | 1                                       | v7.0+ |
-| Include | zabbix_proxy_include | /etc/zabbix/zabbix_proxy.conf.d/*.conf | |
+| Include                      | zabbix_proxy_includes                     | [`/etc/zabbix/zabbix_proxy.d/*.conf`]   | list  |
 
 ## Tags
 

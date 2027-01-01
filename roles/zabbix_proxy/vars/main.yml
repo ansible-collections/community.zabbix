@@ -9,6 +9,7 @@ _zabbix_proxy_renamed_vars:
   zabbix_proxy_loadmodule: zabbix_proxy_loadmodules
   zabbix_proxy_maxconccurentchecksperpoller: zabbix_proxy_maxconcurrentchecksperpoller
   zabbix_proxy_tls_subject: zabbix_proxy_api_tls_subject
+  zabbix_proxy_include: zabbix_proxy_includes
 
 _zabbix_proxy_database_default_port:
   mysql: 3306
