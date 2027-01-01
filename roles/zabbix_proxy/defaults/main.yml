@@ -111,6 +111,7 @@ zabbix_proxy_trappertimeout: 300
 zabbix_proxy_unreachableperiod: 45
 zabbix_proxy_unavailabledelay: 60
 zabbix_proxy_unreachabledelay: 15
+zabbix_proxy_startodbcpollers: 1
 zabbix_proxy_allowroot: false
 zabbix_proxy_externalscripts: /usr/lib/zabbix/externalscripts
 zabbix_proxy_include_dir: "{{ zabbix_proxy_conf_dir }}/zabbix_proxy.d"
@@ -120,7 +121,6 @@ zabbix_proxy_libdir: /usr/lib/zabbix
 zabbix_proxy_loadmodulepath: "{{ zabbix_proxy_libdir }}/modules"
 zabbix_proxy_logslowqueries: 0
 zabbix_proxy_startbrowserpollers: 1
-zabbix_proxy_startodbcpollers: 1
 zabbix_proxy_statsallowedip: "127.0.0.1"
 zabbix_proxy_tlsaccept: unencrypted
 zabbix_proxy_tlsconnect: unencrypted

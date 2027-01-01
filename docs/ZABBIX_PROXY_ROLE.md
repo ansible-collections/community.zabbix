@@ -377,6 +377,7 @@ The following table lists all variables that are exposed to modify the configura
 | UnreachablePeriod            | zabbix_proxy_unreachableperiod            | 45                                      |       |
 | UnavailableDelay             | zabbix_proxy_unavailabledelay             | 60                                      |       |
 | UnreachableDelay             | zabbix_proxy_unreachabledelay             | 15                                      |       |
+| StartODBCPollers             | zabbix_proxy_startodbcpollers             | 1                                       |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
@@ -397,7 +398,6 @@ The following table lists all variables that are exposed to modify the configura
 | SSLCertLocation | zabbix_proxy_sslcertlocation || |
 | SSLKeyLocation | zabbix_proxy_sslkeylocation || |
 | StartBrowserPollers | zabbix_proxy_startbrowserpollers | 1 | Version 7.0 or Greater |
-| StartODBCPollers | zabbix_proxy_startodbcpollers |1| |
 | StatsAllowedIP | zabbix_proxy_statsallowedip | "127.0.0.1"| |
 | TLSAccept | zabbix_proxy_tlsaccept || |
 | TLSCAFile | zabbix_proxy_tlscafile || |
