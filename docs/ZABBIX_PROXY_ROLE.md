@@ -385,6 +385,8 @@ The following table lists all variables that are exposed to modify the configura
 | APMTLSCertFile               | zabbix_proxy_apmtlscertfile               |                                         | v8.0+ |
 | APMTLSKeyFile                | zabbix_proxy_apmtlskeyfile                |                                         | v8.0+ |
 | ExternalScripts              | zabbix_proxy_externalscripts              | /usr/lib/zabbix/externalscripts         |       |
+| FpingLocation                | zabbix_proxy_fpinglocation                | OS Specific Value                       |       |
+| Fping6Location               | zabbix_proxy_fping6location               | OS Specific Value                       |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
@@ -392,8 +394,6 @@ The following table lists all variables that are exposed to modify the configura
 | DBTLSCipher13 | zabbix_proxy_dbtlscipher13 || |
 | DBTLSConnect | zabbix_proxy_dbtlsconnect || |
 | DBTLSKeyFile | zabbix_proxy_dbtlskeyfile || |
-| Fping6Location | zabbix_proxy_fping6location | OS Specific Value | |
-| FpingLocation | zabbix_proxy_fpinglocation | OS Specific Value | |
 | Include | zabbix_proxy_include | /etc/zabbix/zabbix_proxy.conf.d/*.conf | |
 | ListenBacklog | zabbix_proxy_listenbacklog || |
 | LoadModule | zabbix_proxy_loadmodule || |

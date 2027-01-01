@@ -43,8 +43,6 @@ zabbix_proxy_conf_mode: "0640"
 zabbix_proxy_manage_service: true
 zabbix_proxy_privileged_host: localhost
 zabbix_proxy_version_minor: "*"
-zabbix_proxy_fpinglocation: "{{ _zabbix_proxy_fpinglocation }}"
-zabbix_proxy_fping6location: "{{ _zabbix_proxy_fping6location }}"
 
 # Yum/APT Variables
 zabbix_proxy_package_state: present
@@ -119,6 +117,8 @@ zabbix_proxy_apmtlscafile: ""
 zabbix_proxy_apmtlscertfile: ""
 zabbix_proxy_apmtlskeyfile: ""
 zabbix_proxy_externalscripts: /usr/lib/zabbix/externalscripts
+zabbix_proxy_fpinglocation: "{{ _zabbix_proxy_fpinglocation }}"
+zabbix_proxy_fping6location: "{{ _zabbix_proxy_fping6location }}"
 zabbix_proxy_allowroot: false
 zabbix_proxy_include_dir: "{{ zabbix_proxy_conf_dir }}/zabbix_proxy.d"
 zabbix_proxy_include: "{{ zabbix_proxy_include_dir }}/*.conf"

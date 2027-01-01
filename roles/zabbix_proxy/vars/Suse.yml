@@ -12,9 +12,9 @@ _zabbix_proxy_mysql_dependencies:
 _zabbix_proxy_sqlite3_dependencies:
   - sqlite
 
-_zabbix_proxy_fping6location: null
-_zabbix_proxy_fpinglocation: /usr/sbin/fping
-
 _zabbix_proxy_packages:
   - "zabbix-proxy-{{ zabbix_proxy_database }}"
   - "zabbix-sql-scripts"
+
+_zabbix_proxy_fpinglocation: /usr/sbin/fping
+_zabbix_proxy_fping6location: ""
