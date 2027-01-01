@@ -392,6 +392,9 @@ The following table lists all variables that are exposed to modify the configura
 | TmpDir                       | zabbix_proxy_tmpdir                       | /tmp                                    |       |
 | AllowRoot                    | zabbix_proxy_allowroot                    | `false`                                 | bool  |
 | User                         | zabbix_proxy_user                         | zabbix                                  |       |
+| SSLCertLocation              | zabbix_proxy_sslcertlocation              |                                         |       |
+| SSLKeyLocation               | zabbix_proxy_sslkeylocation               |                                         |       |
+| SSLCALocation                | zabbix_proxy_sslcalocation                |                                         |       |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
 | DBTLSCipher | zabbix_proxy_dbtlscipher || |
@@ -402,9 +405,6 @@ The following table lists all variables that are exposed to modify the configura
 | ListenBacklog | zabbix_proxy_listenbacklog || |
 | LoadModule | zabbix_proxy_loadmodule || |
 | LoadModulePath | zabbix_proxy_loadmodulepath | /usr/lib/zabbix/modules| |
-| SSLCALocation | zabbix_proxy_sslcalocation || |
-| SSLCertLocation | zabbix_proxy_sslcertlocation || |
-| SSLKeyLocation | zabbix_proxy_sslkeylocation || |
 | StartBrowserPollers | zabbix_proxy_startbrowserpollers | 1 | Version 7.0 or Greater |
 | StatsAllowedIP | zabbix_proxy_statsallowedip | "127.0.0.1"| |
 | TLSAccept | zabbix_proxy_tlsaccept || |

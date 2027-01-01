@@ -942,6 +942,42 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 
 {{ zabbix_proxy_user | ternary('', '# ') }}User={{ zabbix_proxy_user }}
 
+### Option: SSLCertLocation
+#	Location of SSL client certificates.
+#	This parameter is used in web monitoring, for communication with Vault and for telemetry provider ClickHouse.
+#	Default depends on compilation options.
+#	To see the default path run command "zabbix_proxy --help".
+#
+# Mandatory: no
+# Default:
+# SSLCertLocation=${datadir}/zabbix/ssl/certs
+
+{{ zabbix_proxy_sslcertlocation | ternary('', '# ') }}SSLCertLocation={{ zabbix_proxy_sslcertlocation }}
+
+### Option: SSLKeyLocation
+#	Location of private keys for SSL client certificates.
+#	This parameter is used in web monitoring, for communication with Vault and for telemetry provider ClickHouse.
+#	Default depends on compilation options.
+#	To see the default path run command "zabbix_proxy --help".
+#
+# Mandatory: no
+# Default:
+# SSLKeyLocation=${datadir}/zabbix/ssl/keys
+
+{{ zabbix_proxy_sslkeylocation | ternary('', '# ') }}SSLKeyLocation={{ zabbix_proxy_sslkeylocation }}
+
+### Option: SSLCALocation
+#	Location of certificate authority (CA) files for SSL server certificate verification.
+#	If not set, system-wide directory will be used.
+#	This parameter is used in web monitoring, HTTP agent items, for communication with Vault and
+#	for telemetry provider ClickHouse.
+#
+# Mandatory: no
+# Default:
+# SSLCALocation=
+
+{{ zabbix_proxy_sslcalocation | ternary('', '# ') }}SSLCALocation={{ zabbix_proxy_sslcalocation }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
@@ -959,9 +995,6 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 {{ (zabbix_proxy_listenbacklog is defined and zabbix_proxy_listenbacklog is not none) | ternary('','# ') }}ListenBacklog={{ zabbix_proxy_listenbacklog | default('') }}
 {{ (zabbix_proxy_loadmodule is defined and zabbix_proxy_loadmodule is not none) | ternary('','# ') }}LoadModule={{ zabbix_proxy_loadmodule | default('') }}
 {{ (zabbix_proxy_loadmodulepath is defined and zabbix_proxy_loadmodulepath is not none) | ternary('','# ') }}LoadModulePath={{ zabbix_proxy_loadmodulepath | default('') }}
-{{ (zabbix_proxy_sslcalocation is defined and zabbix_proxy_sslcalocation is not none) | ternary('','# ') }}SSLCALocation={{ zabbix_proxy_sslcalocation | default('') }}
-{{ (zabbix_proxy_sslcertlocation is defined and zabbix_proxy_sslcertlocation is not none) | ternary('','# ') }}SSLCertLocation={{ zabbix_proxy_sslcertlocation | default('') }}
-{{ (zabbix_proxy_sslkeylocation is defined and zabbix_proxy_sslkeylocation is not none) | ternary('','# ') }}SSLKeyLocation={{ zabbix_proxy_sslkeylocation | default('') }}
 {% if zabbix_proxy_version is version('7.0', '>=') %}
 {{ (zabbix_proxy_startbrowserpollers is defined and zabbix_proxy_startbrowserpollers is not none) | ternary('','# ') }}StartBrowserPollers={{ zabbix_proxy_startbrowserpollers | default('') }}
 {% endif %}
