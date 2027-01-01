@@ -1,0 +1,2 @@
+minor_changes:
+  - zabbix_proxy role - added ``zabbix_proxy_startapmcollector``, ``zabbix_proxy_apmlistenip``, ``zabbix_proxy_apmlistenport``, ``zabbix_proxy_apmtlscafile``, ``zabbix_proxy_apmtlscertfile`` and ``zabbix_proxy_apmtlskeyfile`` for Zabbix 8.0 and later.

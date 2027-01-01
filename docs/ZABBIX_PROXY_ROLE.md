@@ -378,6 +378,12 @@ The following table lists all variables that are exposed to modify the configura
 | UnavailableDelay             | zabbix_proxy_unavailabledelay             | 60                                      |       |
 | UnreachableDelay             | zabbix_proxy_unreachabledelay             | 15                                      |       |
 | StartODBCPollers             | zabbix_proxy_startodbcpollers             | 1                                       |       |
+| StartAPMCollector            | zabbix_proxy_startapmcollector            | 0                                       | v8.0+ |
+| APMListenIP                  | zabbix_proxy_apmlistenip                  |                                         | v8.0+ |
+| APMListenPort                | zabbix_proxy_apmlistenport                |                                         | v8.0+ |
+| APMTLSCAFile                 | zabbix_proxy_apmtlscafile                 |                                         | v8.0+ |
+| APMTLSCertFile               | zabbix_proxy_apmtlscertfile               |                                         | v8.0+ |
+| APMTLSKeyFile                | zabbix_proxy_apmtlskeyfile                |                                         | v8.0+ |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |

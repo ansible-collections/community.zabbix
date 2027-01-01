@@ -795,6 +795,68 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 
 {{ (zabbix_proxy_startodbcpollers | string | length > 0) | ternary('', '# ') }}StartODBCPollers={{ zabbix_proxy_startodbcpollers }}
 
+{% if zabbix_proxy_version is version('8.0', '>=') %}
+### Option: StartAPMCollector
+#	If 1, APM manager is started and proxy accepts incoming APM telemetry data.
+#	Accepted data is stored to telemetry database configured by TelemetryProvider
+#	or, if it is not set, by global configuration.
+#
+# Mandatory: no
+# Range: 0-1
+# Default:
+# StartAPMCollector=0
+
+{{ (zabbix_proxy_startapmcollector | string | length > 0) | ternary('', '# ') }}StartAPMCollector={{ zabbix_proxy_startapmcollector }}
+
+### Option: APMListenIP
+#	IP address that the APM collector should listen on.
+#	APM collector will listen on all network interfaces if this parameter is missing.
+#
+# Mandatory: no
+# Default:
+# APMListenIP=0.0.0.0
+
+{{ zabbix_proxy_apmlistenip | ternary('', '# ') }}APMListenIP={{ zabbix_proxy_apmlistenip }}
+
+### Option: APMListenPort
+#	Listen port for APM collector.
+#
+# Mandatory: no
+# Range: 1024-32767
+# Default:
+# APMListenPort=4317
+
+{{ zabbix_proxy_apmlistenport | ternary('', '# ') }}APMListenPort={{ zabbix_proxy_apmlistenport }}
+
+### Option: APMTLSCAFile
+#	Full pathname of a file containing the top-level CA(s) certificates for
+#	peer certificate verification by APM collector.
+#
+# Mandatory: no
+# Default:
+# APMTLSCAFile=
+
+{{ zabbix_proxy_apmtlscafile | ternary('', '# ') }}APMTLSCAFile={{ zabbix_proxy_apmtlscafile }}
+
+### Option: APMTLSCertFile
+#	Full pathname of a file containing the APM collector certificate or certificate chain.
+#
+# Mandatory: no
+# Default:
+# APMTLSCertFile=
+
+{{ zabbix_proxy_apmtlscertfile | ternary('', '# ') }}APMTLSCertFile={{ zabbix_proxy_apmtlscertfile }}
+
+### Option: APMTLSKeyFile
+#	Full pathname of a file containing the APM collector private key.
+#
+# Mandatory: no
+# Default:
+# APMTLSKeyFile=
+
+{{ zabbix_proxy_apmtlskeyfile | ternary('', '# ') }}APMTLSKeyFile={{ zabbix_proxy_apmtlskeyfile }}
+{% endif %}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
