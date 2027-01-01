@@ -701,6 +701,16 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 
 {{ zabbix_proxy_cachesize | ternary('', '# ') }}CacheSize={{ zabbix_proxy_cachesize }}
 
+### Option: StartDBSyncers
+#	Number of pre-forked instances of DB Syncers.
+#
+# Mandatory: no
+# Range: 1-100
+# Default:
+# StartDBSyncers=4
+
+{{ zabbix_proxy_startdbsyncers | ternary('', '# ') }}StartDBSyncers={{ zabbix_proxy_startdbsyncers }}
+
 # This configuration file is "minimalized", which means all the original comments 
 # are removed. The full documentation for your Zabbix Proxy can be found here:
 # https://www.zabbix.com/documentation/{{ zabbix_proxy_version }}/en/manual/appendix/config/zabbix_proxy
@@ -732,7 +742,6 @@ TelemetryProvider={{ zabbix_proxy_telemetryprovider.provider }};
 {% if zabbix_proxy_version is version('7.0', '>=') %}
 {{ (zabbix_proxy_startbrowserpollers is defined and zabbix_proxy_startbrowserpollers is not none) | ternary('','# ') }}StartBrowserPollers={{ zabbix_proxy_startbrowserpollers | default('') }}
 {% endif %}
-{{ (zabbix_proxy_startdbsyncers is defined and zabbix_proxy_startdbsyncers is not none) | ternary('','# ') }}StartDBSyncers={{ zabbix_proxy_startdbsyncers | default('') }}
 
 {{ (zabbix_proxy_startodbcpollers is defined and zabbix_proxy_startodbcpollers is not none) | ternary('','# ') }}StartODBCPollers={{ zabbix_proxy_startodbcpollers | default('') }}
 {{ (zabbix_proxy_statsallowedip is defined and zabbix_proxy_statsallowedip is not none) | ternary('','# ') }}StatsAllowedIP={{ zabbix_proxy_statsallowedip | default('') }}
