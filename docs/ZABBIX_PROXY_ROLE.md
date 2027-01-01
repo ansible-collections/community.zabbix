@@ -374,6 +374,7 @@ The following table lists all variables that are exposed to modify the configura
 | HistoryIndexCacheSize        | zabbix_proxy_historyindexcachesize        | 4M                                      |       |
 | Timeout                      | zabbix_proxy_timeout                      | 3                                       |       |
 | TrapperTimeout               | zabbix_proxy_trappertimeout               | 300                                     |       |
+| UnreachablePeriod            | zabbix_proxy_unreachableperiod            | 45                                      |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
@@ -415,7 +416,6 @@ The following table lists all variables that are exposed to modify the configura
 | TmpDir | zabbix_proxy_tmpdir | /tmp| |
 | UnavailableDelay | zabbix_proxy_unavailabledelay | 60| |
 | UnreachableDelay | zabbix_proxy_unreachabledelay | 15 | |
-| UnreachablePeriod | zabbix_proxy_unreachableperiod | 45| |
 | User | zabbix_proxy_user | zabbix | |
 | Vault | zabbix_proxy_vault || Version 6.2 or Greater |
 | VaultDBPath | zabbix_proxy_vaultdbpath || |
