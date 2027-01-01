@@ -389,6 +389,7 @@ The following table lists all variables that are exposed to modify the configura
 | Fping6Location               | zabbix_proxy_fping6location               | OS Specific Value                       |       |
 | SSHKeyLocation               | zabbix_proxy_sshkeylocation               |                                         |       |
 | LogSlowQueries               | zabbix_proxy_logslowqueries               | 0                                       |       |
+| TmpDir                       | zabbix_proxy_tmpdir                       | /tmp                                    |       |
 | AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
@@ -421,7 +422,6 @@ The following table lists all variables that are exposed to modify the configura
 | TLSPSKIdentity | zabbix_proxy_tlspskidentity || |
 | TLSServerCertIssuer | zabbix_proxy_tlsservercertissuer || |
 | TLSServerCertSubject | zabbix_proxy_tlsservercertsubject || |
-| TmpDir | zabbix_proxy_tmpdir | /tmp| |
 | User | zabbix_proxy_user | zabbix | |
 | Vault | zabbix_proxy_vault || Version 6.2 or Greater |
 | VaultDBPath | zabbix_proxy_vaultdbpath || |
