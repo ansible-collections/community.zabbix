@@ -390,7 +390,7 @@ The following table lists all variables that are exposed to modify the configura
 | SSHKeyLocation               | zabbix_proxy_sshkeylocation               |                                         |       |
 | LogSlowQueries               | zabbix_proxy_logslowqueries               | 0                                       |       |
 | TmpDir                       | zabbix_proxy_tmpdir                       | /tmp                                    |       |
-| AllowRoot | zabbix_proxy_allowroot | `False` | `True`/`False` |
+| AllowRoot                    | zabbix_proxy_allowroot                    | `false`                                 | bool  |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
 | DBTLSCipher | zabbix_proxy_dbtlscipher || |
