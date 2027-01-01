@@ -434,12 +434,12 @@ The following table lists all variables that are exposed to modify the configura
 | TLSCipherPSK                 | zabbix_proxy_tlscipherpsk                 |                                         |       |
 | TLSCipherAll13               | zabbix_proxy_tlscipherall13               |                                         |       |
 | TLSCipherAll                 | zabbix_proxy_tlscipherall                 |                                         |       |
-| DBTLSCAFile | zabbix_proxy_dbtlscafile || |
-| DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
-| DBTLSCipher | zabbix_proxy_dbtlscipher || |
-| DBTLSCipher13 | zabbix_proxy_dbtlscipher13 || |
-| DBTLSConnect | zabbix_proxy_dbtlsconnect || |
-| DBTLSKeyFile | zabbix_proxy_dbtlskeyfile || |
+| DBTLSConnect                 | zabbix_proxy_dbtlsconnect                 |                                         |       |
+| DBTLSCAFile                  | zabbix_proxy_dbtlscafile                  |                                         |       |
+| DBTLSCertFile                | zabbix_proxy_dbtlscertfile                |                                         |       |
+| DBTLSKeyFile                 | zabbix_proxy_dbtlskeyfile                 |                                         |       |
+| DBTLSCipher                  | zabbix_proxy_dbtlscipher                  |                                         |       |
+| DBTLSCipher13                | zabbix_proxy_dbtlscipher13                |                                         |       |
 | Include | zabbix_proxy_include | /etc/zabbix/zabbix_proxy.conf.d/*.conf | |
 | ListenBacklog | zabbix_proxy_listenbacklog || |
 | StartBrowserPollers | zabbix_proxy_startbrowserpollers | 1 | Version 7.0 or Greater |
