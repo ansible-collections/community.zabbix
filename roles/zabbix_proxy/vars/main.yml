@@ -5,6 +5,7 @@ _zabbix_proxy_renamed_vars:
   zabbix_os_user: zabbix_proxy_user
   zabbix_proxy_config: zabbix_proxy_conf_file
   zabbix_proxy_libdir: zabbix_proxy_loadmodulepath
+  zabbix_proxy_loadmodule: zabbix_proxy_loadmodules
   zabbix_proxy_maxconccurentchecksperpoller: zabbix_proxy_maxconcurrentchecksperpoller
 
 _zabbix_proxy_database_default_port:

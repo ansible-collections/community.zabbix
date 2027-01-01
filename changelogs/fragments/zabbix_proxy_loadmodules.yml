@@ -1,0 +1,4 @@
+minor_changes:
+  - zabbix_proxy role - added ``zabbix_proxy_loadmodules``, a list of modules to load.
+deprecated_features:
+  - zabbix_proxy role - ``zabbix_proxy_loadmodule`` is deprecated, use ``zabbix_proxy_loadmodules`` instead. ``zabbix_proxy_loadmodule`` will be removed in community.zabbix 5.0.0.
