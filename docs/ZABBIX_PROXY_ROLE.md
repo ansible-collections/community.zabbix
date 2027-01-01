@@ -449,8 +449,8 @@ The following table lists all variables that are exposed to modify the configura
 | VaultDBPath                  | zabbix_proxy_vaultdbpath                  |                                         |       |
 | VaultTLSCertFile             | zabbix_proxy_vaulttlscertfile             |                                         | v6.2+ |
 | VaultTLSKeyFile              | zabbix_proxy_vaulttlskeyfile              |                                         | v6.2+ |
+| ListenBacklog                | zabbix_proxy_listenbacklog                |                                         |       |
 | Include | zabbix_proxy_include | /etc/zabbix/zabbix_proxy.conf.d/*.conf | |
-| ListenBacklog | zabbix_proxy_listenbacklog || |
 | StartBrowserPollers | zabbix_proxy_startbrowserpollers | 1 | Version 7.0 or Greater |
 | WebDriverURL | zabbix_proxy_webdriverurl | | Version 7.0 or Greater |
 
