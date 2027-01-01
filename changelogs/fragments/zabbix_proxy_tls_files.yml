@@ -1,0 +1,7 @@
+minor_changes:
+  - zabbix_proxy role - added ``zabbix_proxy_tlsca``, ``zabbix_proxy_tlscrl``, ``zabbix_proxy_tlscert`` and ``zabbix_proxy_tlskey`` for the contents of the TLS files. The role writes them to ``/var/lib/zabbix/enc``, or to the matching ``zabbix_proxy_tls*file`` when it is set.
+deprecated_features:
+  - zabbix_proxy role - ``zabbix_proxy_ca_cert`` is deprecated, use ``zabbix_proxy_api_tls_issuer`` instead. ``zabbix_proxy_ca_cert`` will be removed in community.zabbix 5.0.0.
+  - zabbix_proxy role - ``zabbix_proxy_tls_subject`` is deprecated, use ``zabbix_proxy_api_tls_subject`` instead. ``zabbix_proxy_tls_subject`` will be removed in community.zabbix 5.0.0.
+bugfixes:
+  - zabbix_proxy role - the certificate issuer is now also registered through the API on Zabbix 6.0. It was silently ignored before.

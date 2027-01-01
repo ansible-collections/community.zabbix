@@ -56,7 +56,7 @@
         _server_conf_lines: "{{ (_server_conf.content | b64decode).splitlines() }}"
 
     - name: Assert zabbix_server.conf uses the TLS files
-      when: "'tls' in group_names"
+      when: "'cert' in group_names"
       assert:
         that:
           - "'TLSCAFile=/var/lib/zabbix/enc/zabbix_server.ca' in _server_conf_lines"
@@ -153,6 +153,6 @@
 
     # The child processes load the files, after the server has started
     - name: Assert the server could load the TLS files
-      when: "'tls' in group_names"
+      when: "'cert' in group_names"
       assert:
         that: (_server_log.content | b64decode) is not search('cannot load')

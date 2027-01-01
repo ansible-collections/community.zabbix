@@ -131,6 +131,20 @@ zabbix_proxy_loadmodules: "{{ zabbix_proxy_loadmodule is defined | ternary([zabb
 zabbix_proxy_statsallowedip: "127.0.0.1"
 zabbix_proxy_tlsconnect: unencrypted
 zabbix_proxy_tlsaccept: unencrypted
+
+# TLS files. Set the contents to have the role write the files, or only the
+# *file variables to use files that are already on the host.
+# zabbix_proxy_tlsca: "{{ lookup('file', 'ca.crt') }}"
+# zabbix_proxy_tlscrl: "{{ lookup('file', 'ca.crl') }}"
+# zabbix_proxy_tlscert: "{{ lookup('file', 'proxy.crt') }}"
+# zabbix_proxy_tlskey: "{{ lookup('file', 'proxy.key') }}"
+zabbix_proxy_tlscafile: "{{ zabbix_proxy_tlsca | default('') | ternary(_zabbix_proxy_enc_dir ~ '/zabbix_proxy.ca', '') }}"
+zabbix_proxy_tlscrlfile: "{{ zabbix_proxy_tlscrl | default('') | ternary(_zabbix_proxy_enc_dir ~ '/zabbix_proxy.crl', '') }}"
+zabbix_proxy_tlsservercertissuer: ""
+zabbix_proxy_tlsservercertsubject: ""
+zabbix_proxy_tlscertfile: "{{ zabbix_proxy_tlscert | default('') | ternary(_zabbix_proxy_enc_dir ~ '/zabbix_proxy.crt', '') }}"
+zabbix_proxy_tlskeyfile: "{{ zabbix_proxy_tlskey | default('') | ternary(_zabbix_proxy_enc_dir ~ '/zabbix_proxy.key', '') }}"
+
 zabbix_proxy_include_dir: "{{ zabbix_proxy_conf_dir }}/zabbix_proxy.d"
 zabbix_proxy_include: "{{ zabbix_proxy_include_dir }}/*.conf"
 zabbix_proxy_include_mode: "0755"
@@ -155,6 +169,9 @@ zabbix_proxy_status: active # or passive
 zabbix_proxy_api_tls_connect: "{{ (zabbix_proxy_status == 'passive') | ternary(zabbix_proxy_tlsaccept.split(',') | first | trim, 'unencrypted') }}"
 # Active proxy to server
 zabbix_proxy_api_tls_accept: "{{ (zabbix_proxy_status == 'active') | ternary(zabbix_proxy_tlsconnect, 'unencrypted') }}"
+# The issuer and subject the server requires in the proxy's certificate.
+zabbix_proxy_api_tls_issuer: "{{ zabbix_proxy_ca_cert | default('') }}"
+zabbix_proxy_api_tls_subject: "{{ zabbix_proxy_tls_subject | default('') }}"
 zabbix_proxy_local_address: "{{ zabbix_proxy_hostname }}"
 zabbix_proxy_local_port: "{{ zabbix_proxy_listenport }}"
 

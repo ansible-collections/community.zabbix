@@ -104,6 +104,46 @@
   tags:
     - config
 
+- name: Create the directory for TLS files
+  file:
+    path: "{{ _zabbix_proxy_enc_dir }}"
+    owner: "{{ _zabbix_proxy_os_user }}"
+    group: "{{ _zabbix_proxy_os_user }}"
+    state: directory
+    mode: "0755"
+  become: true
+  when: >-
+    (zabbix_proxy_tlsca | default('', true) ~
+    zabbix_proxy_tlscert | default('', true) ~
+    zabbix_proxy_tlscrl | default('', true) ~
+    zabbix_proxy_tlskey | default('', true)) | length > 0
+  tags:
+    - config
+
+- name: Deploy TLS files
+  copy:
+    content: "{{ item.content }}"
+    dest: "{{ item.dest }}"
+    owner: "{{ _zabbix_proxy_os_user }}"
+    group: "{{ _zabbix_proxy_os_user }}"
+    mode: "0400"
+  loop:
+    - content: "{{ zabbix_proxy_tlsca | default('', true) }}"
+      dest: "{{ zabbix_proxy_tlscafile }}"
+    - content: "{{ zabbix_proxy_tlscert | default('', true) }}"
+      dest: "{{ zabbix_proxy_tlscertfile }}"
+    - content: "{{ zabbix_proxy_tlscrl | default('', true) }}"
+      dest: "{{ zabbix_proxy_tlscrlfile }}"
+    - content: "{{ zabbix_proxy_tlskey | default('', true) }}"
+      dest: "{{ zabbix_proxy_tlskeyfile }}"
+  when: item.content | length > 0
+  no_log: true
+  become: true
+  notify:
+    - restart zabbix-proxy
+  tags:
+    - config
+
 - name: "Configure zabbix-proxy"
   ansible.builtin.template:
     src: zabbix_proxy.conf.j2
@@ -137,7 +177,8 @@
     interface: "{{ zabbix_proxy_interface }}"
     tls_psk: "{{ zabbix_proxy_tlspsk_secret | default(omit) }}"
     tls_psk_identity: "{{ zabbix_proxy_tlspskidentity | default(omit) }}"
-    tls_subject: "{{ zabbix_proxy_tls_subject | default(omit) }}"
+    ca_cert: "{{ zabbix_proxy_api_tls_issuer | default(omit, true) }}"
+    tls_subject: "{{ zabbix_proxy_api_tls_subject | default(omit, true) }}"
     tls_connect: "{{ _zabbix_proxy_module_tls_map[zabbix_proxy_api_tls_connect | default('unencrypted', true)] }}"
     tls_accept: "{{ _zabbix_proxy_module_tls_map[zabbix_proxy_api_tls_accept | default('unencrypted', true)] }}"
   when:
@@ -217,8 +258,8 @@
     tls_accept: "{{ _zabbix_proxy_module_tls_map[zabbix_proxy_api_tls_accept | default('unencrypted', true)] }}"
     tls_psk: "{{ zabbix_proxy_tlspsk_secret | default(omit) }}"
     tls_psk_identity: "{{ zabbix_proxy_tlspskidentity | default(omit) }}"
-    ca_cert: "{{ zabbix_proxy_ca_cert | default(omit) }}"
-    tls_subject: "{{ zabbix_proxy_tls_subject | default(omit) }}"
+    ca_cert: "{{ zabbix_proxy_api_tls_issuer | default(omit, true) }}"
+    tls_subject: "{{ zabbix_proxy_api_tls_subject | default(omit, true) }}"
     proxy_group: "{{ zabbix_api_create_proxy_group | ternary(zabbix_proxy_group_name, omit) }}"
   when:
     - zabbix_api_create_proxy | bool

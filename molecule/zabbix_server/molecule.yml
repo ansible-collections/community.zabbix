@@ -19,7 +19,7 @@ platforms:
     groups:
       - ${MY_MOLECULE_DATABASE:-mysql}
       - ${MY_MOLECULE_VERSION:-v80}
-      - tls
+      - cert
 
 #  # Developer example
 #  - name: zabbix-server-mysql-v80-debian13
@@ -126,7 +126,7 @@ provisioner:
         zabbix_server_database_timescaledb_force_schema: true
         zabbix_server_dbschema: zabbix
       # Certificates from prepare.yml
-      tls:
+      cert:
         zabbix_server_tlskey: "{{ lookup('file', _pki_dir ~ '/' ~ inventory_hostname ~ '.key') }}"
         zabbix_server_tlscert: "{{ lookup('file', _pki_dir ~ '/' ~ inventory_hostname ~ '.crt') }}"
         zabbix_server_tlsca: "{{ lookup('file', _pki_dir ~ '/ca.crt') }}"

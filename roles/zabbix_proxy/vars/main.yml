@@ -3,10 +3,12 @@
 _zabbix_proxy_renamed_vars:
   enable_version_check: zabbix_proxy_version_check
   zabbix_os_user: zabbix_proxy_user
+  zabbix_proxy_ca_cert: zabbix_proxy_api_tls_issuer
   zabbix_proxy_config: zabbix_proxy_conf_file
   zabbix_proxy_libdir: zabbix_proxy_loadmodulepath
   zabbix_proxy_loadmodule: zabbix_proxy_loadmodules
   zabbix_proxy_maxconccurentchecksperpoller: zabbix_proxy_maxconcurrentchecksperpoller
+  zabbix_proxy_tls_subject: zabbix_proxy_api_tls_subject
 
 _zabbix_proxy_database_default_port:
   mysql: 3306
@@ -27,6 +29,8 @@ _zabbix_proxy_module_tls_map:
   no_encryption: "no_encryption"
   psk: "PSK"
   cert: "certificate"
+
+_zabbix_proxy_enc_dir: /var/lib/zabbix/enc
 
 _zabbix_proxy_os_key: "{{ (ansible_facts.os_family in ['RedHat', 'Suse']) | ternary(ansible_facts.os_family, ansible_facts.distribution) }}-{{ ansible_facts.distribution_major_version }}"
 _zabbix_proxy_valid_versions:

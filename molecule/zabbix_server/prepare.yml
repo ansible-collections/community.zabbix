@@ -5,7 +5,7 @@
   pre_tasks:
     # Signed on the controller by the CA from create.docker.yml
     - name: Create server certificate
-      when: "'tls' in group_names"
+      when: "'cert' in group_names"
       command: >-
         openssl req -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes
           -subj '/O=ansible_collections/OU=community.zabbix/CN={{ inventory_hostname }}' -days 365

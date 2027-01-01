@@ -55,6 +55,18 @@
           pgsql: DBPort=5432
         _proxy_conf_lines: "{{ (_proxy_conf.content | b64decode).splitlines() }}"
 
+    - name: Assert zabbix_proxy.conf uses the TLS files
+      when: "'cert' in group_names"
+      assert:
+        that:
+          - "'TLSConnect=cert' in _proxy_conf_lines"
+          - "'TLSCAFile=/var/lib/zabbix/enc/zabbix_proxy.ca' in _proxy_conf_lines"
+          - "'TLSCertFile=/var/lib/zabbix/enc/zabbix_proxy.crt' in _proxy_conf_lines"
+          - "'TLSKeyFile=/var/lib/zabbix/enc/zabbix_proxy.key' in _proxy_conf_lines"
+        quiet: true
+      vars:
+        _proxy_conf_lines: "{{ (_proxy_conf.content | b64decode).splitlines() }}"
+
     - name: Stat zabbix_proxy.d include directory
       stat:
         path: /etc/zabbix/zabbix_proxy.d
