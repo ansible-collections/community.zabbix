@@ -1,0 +1,2 @@
+deprecated_features:
+  - zabbix_proxy role - ``zabbix_proxy_config`` is deprecated, use ``zabbix_proxy_conf_file`` instead. ``zabbix_proxy_config`` will be removed in community.zabbix 5.0.0.
