@@ -324,8 +324,6 @@ These variables need to be overridden when you want to make use of the Zabbix AP
 
 The following table lists all variables that are exposed to modify the configuration of the zabbix_proxy.conf file.  Specific details of each variable can be found in the Zabbix documentation.
 
-**NOTE**:  Only variables with a default value appear in the defaults file, all others must be added.
-
 | Zabbix Name                  | Variable Name                             | Default Value                           | Notes |
 |------------------------------|-------------------------------------------|-----------------------------------------|-------|
 | ProxyMode                    | zabbix_proxy_proxymode                    | 0 (Active)                              | `0/1` |

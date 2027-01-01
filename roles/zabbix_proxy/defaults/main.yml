@@ -46,7 +46,7 @@ zabbix_proxy_version_minor: "*"
 # Yum/APT Variables
 zabbix_proxy_package_state: present
 
-# Proxy Configuration Variables (Only ones with role provided defaults)
+# Proxy Configuration Variables
 zabbix_proxy_proxymode: 0
 zabbix_proxy_server: 127.0.0.1
 zabbix_proxy_hostname: "{{ inventory_hostname }}"

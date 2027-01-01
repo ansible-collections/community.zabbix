@@ -373,8 +373,6 @@ The `zabbix_server_privileged_host` can be set to the hostname/ip of the host ru
 
 The following table lists all variables that are exposed to modify the configuration of the zabbix_server.conf file.  Specific details of each variable can be found in the Zabbix documentation.
 
-**NOTE**:  Only variables with a default value appear in the defaults file, all others must be added.
-
 | Zabbix Name                 | Variable Name                              | Default Value                           | Notes |
 |-----------------------------|--------------------------------------------|-----------------------------------------|-------|
 |ListenIP                     | zabbix_server_listenip                     | 0.0.0.0                                 |       |
