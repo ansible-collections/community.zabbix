@@ -294,6 +294,8 @@ These variables need to be overridden when you want to make use of the Zabbix AP
 * `zabbix_proxy_name`: name of the Zabbix proxy as it is seen by Zabbix server
 * `zabbix_proxy_state`: present (Default) if the proxy needs to be created or absent if you want to delete it. This only works when `zabbix_api_create_proxy` is set to `True`.
 * `zabbix_proxy_status`: active (Default) if the proxy needs to be active or passive.
+* `zabbix_proxy_api_tls_connect`: How the server connects to a passive proxy: `unencrypted`, `psk` or `cert`. Default: the first value in `zabbix_proxy_tlsaccept`. Not used for an active proxy, where it must be `unencrypted` (Default).
+* `zabbix_proxy_api_tls_accept`: What the server accepts from an active proxy: `unencrypted`, `psk` or `cert`. Default: `{{ zabbix_proxy_tlsconnect }}`. Not used for a passive proxy, where it must be `unencrypted` (Default).
 * `zabbix_api_create_proxy_group`: When you want to enable the Zabbix API to create/delete the proxy group. This has to be set to `True` if you want to make use of `zabbix_proxy_group_state`. Is using the same API connectivity options as `zabbix_api_create_proxy`. Default: `False`. Version 7.0 or Greater.
 * `zabbix_proxy_group_name`: Name of the Zabbix proxy group as it is seen by Zabbix server. Version 7.0 or Greater.
 * `zabbix_proxy_group_state`: Present (Default) if the proxy group needs to be created or absent if you want to delete it. This only works when `zabbix_api_create_proxy_group` is set to `True`. The Zabbix proxy this variable is used together with, will be automatically assigned to that `zabbix_proxy_group_name` proxy group. Version 7.0 or Greater.
@@ -398,6 +400,8 @@ The following table lists all variables that are exposed to modify the configura
 | LoadModulePath               | zabbix_proxy_loadmodulepath               | OS Specific Value                       |       |
 | LoadModule                   | zabbix_proxy_loadmodules                  | `[]`                                    | list  |
 | StatsAllowedIP               | zabbix_proxy_statsallowedip               | "127.0.0.1"                             |       |
+| TLSConnect                   | zabbix_proxy_tlsconnect                   | unencrypted                             |       |
+| TLSAccept                    | zabbix_proxy_tlsaccept                    | unencrypted                             | Comma-separated |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
 | DBTLSCipher | zabbix_proxy_dbtlscipher || |
@@ -407,7 +411,6 @@ The following table lists all variables that are exposed to modify the configura
 | Include | zabbix_proxy_include | /etc/zabbix/zabbix_proxy.conf.d/*.conf | |
 | ListenBacklog | zabbix_proxy_listenbacklog || |
 | StartBrowserPollers | zabbix_proxy_startbrowserpollers | 1 | Version 7.0 or Greater |
-| TLSAccept | zabbix_proxy_tlsaccept || |
 | TLSCAFile | zabbix_proxy_tlscafile || |
 | TLSCertFile | zabbix_proxy_tlscertfile || |
 | TLSCipherAll | zabbix_proxy_tlscipherall || |
@@ -416,7 +419,6 @@ The following table lists all variables that are exposed to modify the configura
 | TLSCipherCert13 | zabbix_proxy_tlsciphercert13 || |
 | TLSCipherPSK | zabbix_proxy_tlscipherpsk || |
 | TLSCipherPSK13 | zabbix_proxy_tlscipherpsk13 || |
-| TLSConnect | zabbix_proxy_tlsconnect || |
 | TLSCRLFile | zabbix_proxy_tlscrlfile || |
 | TLSKeyFile | zabbix_proxy_tlskeyfile || |
 | TLSPSKFile | zabbix_proxy_tlspskfile || |

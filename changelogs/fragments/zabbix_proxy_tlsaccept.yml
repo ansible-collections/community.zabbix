@@ -1,0 +1,6 @@
+minor_changes:
+  - zabbix_proxy role - added ``zabbix_proxy_api_tls_connect`` and ``zabbix_proxy_api_tls_accept`` for the server's side of the TLS connection, which the role registers through the API. They default to the value that matches ``zabbix_proxy_tlsaccept`` for a passive proxy, and ``zabbix_proxy_tlsconnect`` for an active one.
+bugfixes:
+  - zabbix_proxy role - a comma-separated ``zabbix_proxy_tlsaccept`` no longer fails when ``zabbix_api_create_proxy`` is enabled.
+  - zabbix_proxy role - an empty ``zabbix_proxy_tlsaccept`` or ``zabbix_proxy_tlsconnect`` no longer fails when ``zabbix_api_create_proxy`` is enabled.
+  - zabbix_proxy role - setting both ``zabbix_proxy_tlsconnect`` and ``zabbix_proxy_tlsaccept`` to ``psk`` or ``cert`` no longer fails when ``zabbix_api_create_proxy`` is enabled. Zabbix only accepts encryption for the direction that the proxy's mode uses.

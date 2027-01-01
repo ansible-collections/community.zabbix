@@ -129,12 +129,12 @@ zabbix_proxy_sslcalocation: ""
 zabbix_proxy_loadmodulepath: "{{ zabbix_proxy_libdir | default(_zabbix_proxy_libdir) }}/modules"
 zabbix_proxy_loadmodules: "{{ zabbix_proxy_loadmodule is defined | ternary([zabbix_proxy_loadmodule], []) }}"
 zabbix_proxy_statsallowedip: "127.0.0.1"
+zabbix_proxy_tlsconnect: unencrypted
+zabbix_proxy_tlsaccept: unencrypted
 zabbix_proxy_include_dir: "{{ zabbix_proxy_conf_dir }}/zabbix_proxy.d"
 zabbix_proxy_include: "{{ zabbix_proxy_include_dir }}/*.conf"
 zabbix_proxy_include_mode: "0755"
 zabbix_proxy_startbrowserpollers: 1
-zabbix_proxy_tlsaccept: unencrypted
-zabbix_proxy_tlsconnect: unencrypted
 zabbix_proxy_vaulturl: https://127.0.0.1:8200
 
 # Zabbix API stuff
@@ -149,6 +149,12 @@ zabbix_api_timeout: 30
 zabbix_api_create_proxy: false
 zabbix_proxy_state: present
 zabbix_proxy_status: active # or passive
+# The server's side of the TLS connection. Zabbix requires unencrypted for the
+# direction that isn't used.
+# Server to passive proxy
+zabbix_proxy_api_tls_connect: "{{ (zabbix_proxy_status == 'passive') | ternary(zabbix_proxy_tlsaccept.split(',') | first | trim, 'unencrypted') }}"
+# Active proxy to server
+zabbix_proxy_api_tls_accept: "{{ (zabbix_proxy_status == 'active') | ternary(zabbix_proxy_tlsconnect, 'unencrypted') }}"
 zabbix_proxy_local_address: "{{ zabbix_proxy_hostname }}"
 zabbix_proxy_local_port: "{{ zabbix_proxy_listenport }}"
 
