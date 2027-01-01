@@ -425,6 +425,8 @@ The following table lists all variables that are exposed to modify the configura
 | TLSServerCertSubject         | zabbix_proxy_tlsservercertsubject         |                                         |       |
 | TLSCertFile                  | zabbix_proxy_tlscertfile                  |                                         | See [TLS](#tls-specific-configuration) |
 | TLSKeyFile                   | zabbix_proxy_tlskeyfile                   |                                         | See [TLS](#tls-specific-configuration) |
+| TLSPSKIdentity               | zabbix_proxy_tlspskidentity               |                                         |       |
+| TLSPSKFile                   | zabbix_proxy_tlspskfile                   |                                         |       |
 | DBTLSCAFile | zabbix_proxy_dbtlscafile || |
 | DBTLSCertFile | zabbix_proxy_dbtlscertfile || |
 | DBTLSCipher | zabbix_proxy_dbtlscipher || |
@@ -440,8 +442,6 @@ The following table lists all variables that are exposed to modify the configura
 | TLSCipherCert13 | zabbix_proxy_tlsciphercert13 || |
 | TLSCipherPSK | zabbix_proxy_tlscipherpsk || |
 | TLSCipherPSK13 | zabbix_proxy_tlscipherpsk13 || |
-| TLSPSKFile | zabbix_proxy_tlspskfile || |
-| TLSPSKIdentity | zabbix_proxy_tlspskidentity || |
 | Vault | zabbix_proxy_vault || Version 6.2 or Greater |
 | VaultDBPath | zabbix_proxy_vaultdbpath || |
 | VaultPrefix | zabbix_proxy_vaultprefix || Version 7.0 or Greater |

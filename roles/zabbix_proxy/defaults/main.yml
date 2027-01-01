@@ -145,6 +145,8 @@ zabbix_proxy_tlsservercertsubject: ""
 zabbix_proxy_tlscertfile: "{{ zabbix_proxy_tlscert | default('') | ternary(_zabbix_proxy_enc_dir ~ '/zabbix_proxy.crt', '') }}"
 zabbix_proxy_tlskeyfile: "{{ zabbix_proxy_tlskey | default('') | ternary(_zabbix_proxy_enc_dir ~ '/zabbix_proxy.key', '') }}"
 
+zabbix_proxy_tlspskidentity: ""
+zabbix_proxy_tlspskfile: ""
 zabbix_proxy_include_dir: "{{ zabbix_proxy_conf_dir }}/zabbix_proxy.d"
 zabbix_proxy_include: "{{ zabbix_proxy_include_dir }}/*.conf"
 zabbix_proxy_include_mode: "0755"
