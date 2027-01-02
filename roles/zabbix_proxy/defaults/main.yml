@@ -138,15 +138,16 @@ zabbix_proxy_tlsaccept: unencrypted
 # zabbix_proxy_tlscrl: "{{ lookup('file', 'ca.crl') }}"
 # zabbix_proxy_tlscert: "{{ lookup('file', 'proxy.crt') }}"
 # zabbix_proxy_tlskey: "{{ lookup('file', 'proxy.key') }}"
+zabbix_proxy_tlspsk: "{{ zabbix_proxy_tlspsk_secret | default('') }}"
+
 zabbix_proxy_tlscafile: "{{ zabbix_proxy_tlsca | default('') | ternary(_zabbix_proxy_enc_dir ~ '/zabbix_proxy.ca', '') }}"
 zabbix_proxy_tlscrlfile: "{{ zabbix_proxy_tlscrl | default('') | ternary(_zabbix_proxy_enc_dir ~ '/zabbix_proxy.crl', '') }}"
 zabbix_proxy_tlsservercertissuer: ""
 zabbix_proxy_tlsservercertsubject: ""
 zabbix_proxy_tlscertfile: "{{ zabbix_proxy_tlscert | default('') | ternary(_zabbix_proxy_enc_dir ~ '/zabbix_proxy.crt', '') }}"
 zabbix_proxy_tlskeyfile: "{{ zabbix_proxy_tlskey | default('') | ternary(_zabbix_proxy_enc_dir ~ '/zabbix_proxy.key', '') }}"
-
 zabbix_proxy_tlspskidentity: ""
-zabbix_proxy_tlspskfile: ""
+zabbix_proxy_tlspskfile: "{{ zabbix_proxy_tlspsk | ternary(_zabbix_proxy_enc_dir ~ '/zabbix_proxy.psk', '') }}"
 zabbix_proxy_tlslisten: ""
 zabbix_proxy_tlsciphercert13: ""
 zabbix_proxy_tlsciphercert: ""

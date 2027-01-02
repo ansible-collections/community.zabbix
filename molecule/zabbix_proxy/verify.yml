@@ -67,6 +67,16 @@
       vars:
         _proxy_conf_lines: "{{ (_proxy_conf.content | b64decode).splitlines() }}"
 
+    - name: Assert zabbix_proxy.conf uses the PSK file
+      when: "'psk' in group_names"
+      assert:
+        that:
+          - "'TLSConnect=psk' in _proxy_conf_lines"
+          - "'TLSPSKFile=/var/lib/zabbix/enc/zabbix_proxy.psk' in _proxy_conf_lines"
+        quiet: true
+      vars:
+        _proxy_conf_lines: "{{ (_proxy_conf.content | b64decode).splitlines() }}"
+
     - name: Stat zabbix_proxy.d include directory
       stat:
         path: /etc/zabbix/zabbix_proxy.d

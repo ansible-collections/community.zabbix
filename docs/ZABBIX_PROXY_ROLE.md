@@ -137,6 +137,8 @@ The role can write the TLS files, or use files that are already on the host.
 
 * `zabbix_proxy_tlsca`, `zabbix_proxy_tlscrl`, `zabbix_proxy_tlscert`, `zabbix_proxy_tlskey`: (Optional) The contents of the CA certificate, certificate revocation list, certificate and private key. The role writes each one that is set to the matching `zabbix_proxy_tls*file`, readable only by `zabbix_proxy_user`.
 * `zabbix_proxy_tlscafile`, `zabbix_proxy_tlscrlfile`, `zabbix_proxy_tlscertfile`, `zabbix_proxy_tlskeyfile`: The path of each file on the host. Default: `zabbix_proxy.ca`, `zabbix_proxy.crl`, `zabbix_proxy.crt` and `zabbix_proxy.key` in `/var/lib/zabbix/enc` when the contents are set, otherwise empty.
+* `zabbix_proxy_tlspsk`: (Optional) The pre-shared key, as hexadecimal digits. The role writes it to `zabbix_proxy_tlspskfile`, readable only by `zabbix_proxy_user`. Set `zabbix_proxy_tlspskidentity` as well.
+* `zabbix_proxy_tlspskfile`: The path of the pre-shared key file on the host. Default: `/var/lib/zabbix/enc/zabbix_proxy.psk` when `zabbix_proxy_tlspsk` is set, otherwise empty.
 
 Example, with files from the controller:
 
@@ -144,6 +146,7 @@ Example, with files from the controller:
 zabbix_proxy_tlsca: "{{ lookup('file', 'ca.crt') }}"
 zabbix_proxy_tlscert: "{{ lookup('file', 'zabbix-proxy.crt') }}"
 zabbix_proxy_tlskey: "{{ lookup('file', 'zabbix-proxy.key') }}"
+zabbix_proxy_tlspsk: "{{ lookup('password', 'psk/' ~ inventory_hostname ~ '.psk chars=hexdigits length=64') }}"
 ```
 
 ### Yum/APT
@@ -424,7 +427,7 @@ The following table lists all variables that are exposed to modify the configura
 | TLSCertFile                  | zabbix_proxy_tlscertfile                  |                                         | See [TLS](#tls-specific-configuration) |
 | TLSKeyFile                   | zabbix_proxy_tlskeyfile                   |                                         | See [TLS](#tls-specific-configuration) |
 | TLSPSKIdentity               | zabbix_proxy_tlspskidentity               |                                         |       |
-| TLSPSKFile                   | zabbix_proxy_tlspskfile                   |                                         |       |
+| TLSPSKFile                   | zabbix_proxy_tlspskfile                   |                                         | See [TLS](#tls-specific-configuration) |
 | TLSListen                    | zabbix_proxy_tlslisten                    |                                         | v7.4+ |
 | TLSCipherCert13              | zabbix_proxy_tlsciphercert13              |                                         |       |
 | TLSCipherCert                | zabbix_proxy_tlsciphercert                |                                         |       |

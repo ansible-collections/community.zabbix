@@ -91,14 +91,14 @@
 - name: "Place TLS PSK File"
   ansible.builtin.copy:
     dest: "{{ zabbix_proxy_tlspskfile }}"
-    content: "{{ zabbix_proxy_tlspsk_secret }}"
+    content: "{{ zabbix_proxy_tlspsk }}"
     owner: "{{ _zabbix_proxy_os_user }}"
     group: "{{ _zabbix_proxy_os_user }}"
     mode: 0400
   become: true
   when:
     - zabbix_proxy_tlspskfile | length > 0
-    - zabbix_proxy_tlspsk_secret is defined
+    - zabbix_proxy_tlspsk | length > 0
   notify:
     - restart zabbix-proxy
   tags:
@@ -175,7 +175,7 @@
     proxy_name: "{{ zabbix_proxy_hostname }}"
     description: "{{ zabbix_proxy_description | default(omit) }}"
     interface: "{{ zabbix_proxy_interface }}"
-    tls_psk: "{{ zabbix_proxy_tlspsk_secret | default(omit) }}"
+    tls_psk: "{{ zabbix_proxy_tlspsk | default(omit, true) }}"
     tls_psk_identity: "{{ zabbix_proxy_tlspskidentity | default(omit, true) }}"
     ca_cert: "{{ zabbix_proxy_api_tls_issuer | default(omit, true) }}"
     tls_subject: "{{ zabbix_proxy_api_tls_subject | default(omit, true) }}"
@@ -256,7 +256,7 @@
     timeout_browser: "{{ zabbix_proxy_timeout_browser | default(omit) }}"
     tls_connect: "{{ _zabbix_proxy_module_tls_map[zabbix_proxy_api_tls_connect | default('unencrypted', true)] }}"
     tls_accept: "{{ _zabbix_proxy_module_tls_map[zabbix_proxy_api_tls_accept | default('unencrypted', true)] }}"
-    tls_psk: "{{ zabbix_proxy_tlspsk_secret | default(omit) }}"
+    tls_psk: "{{ zabbix_proxy_tlspsk | default(omit, true) }}"
     tls_psk_identity: "{{ zabbix_proxy_tlspskidentity | default(omit, true) }}"
     ca_cert: "{{ zabbix_proxy_api_tls_issuer | default(omit, true) }}"
     tls_subject: "{{ zabbix_proxy_api_tls_subject | default(omit, true) }}"

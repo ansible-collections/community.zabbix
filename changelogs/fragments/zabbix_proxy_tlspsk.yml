@@ -1,0 +1,4 @@
+minor_changes:
+  - zabbix_proxy role - added ``zabbix_proxy_tlspsk`` for the pre-shared key. The role writes it to ``/var/lib/zabbix/enc/zabbix_proxy.psk``, or to ``zabbix_proxy_tlspskfile`` when it is set. Before, the key was only written when ``zabbix_proxy_tlspskfile`` was set.
+deprecated_features:
+  - zabbix_proxy role - ``zabbix_proxy_tlspsk_secret`` is deprecated, use ``zabbix_proxy_tlspsk`` instead. ``zabbix_proxy_tlspsk_secret`` will be removed in community.zabbix 5.0.0.
