@@ -1,0 +1,3 @@
+---
+bugfixes:
+  - zabbix_agent role - no longer validate ``zabbix_agent_listenip`` against the host's IPv4 addresses, which rejected IPv6 addresses (https://github.com/ansible-collections/community.zabbix/issues/1593).

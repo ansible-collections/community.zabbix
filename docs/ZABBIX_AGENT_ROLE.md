@@ -361,7 +361,7 @@ The following table lists all variables that are exposed to modify the configura
 | HostnameItem | zabbix_agent_hostnameitem |  |  |
 | Include | zabbix_agent_include_dirs | /etc/zabbix/`{{ agent version specific }}`.d/*.conf |  |
 | ListenBacklog | zabbix_agent_listenbacklog |  | Agent Only |
-| ListenIP | zabbix_agent_listenip | 0.0.0.0  | `""` leaves ListenIP unset (agent default, all interfaces) |
+| ListenIP | zabbix_agent_listenip | 0.0.0.0  | Comma-separated IPv4 or IPv6 addresses; `""` leaves ListenIP unset (agent default, all interfaces) |
 | ListenPort | zabbix_agent_listenport | 10050 |  |
 | LoadModule | zabbix_agent_loadmodule |  | Agent On Linux Only |
 | LoadModulePath | zabbix_agent_loadmodulepath |  | Agent On Linux Only |
