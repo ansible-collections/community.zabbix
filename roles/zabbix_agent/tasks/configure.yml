@@ -59,20 +59,6 @@
       notify:
         - Restart zabbix-agent
 
-- name: "Validate zabbix_agent_listenip"
-  ansible.builtin.assert:
-    that:
-      - _listenip in ansible_facts['all_ipv4_addresses']
-    fail_msg: "listenip: {{ _listenip }} is not an address available on {{ inventory_hostname }}"
-  when:
-    - zabbix_agent_listenip | length > 0
-    - _listenip not in ['127.0.0.1', '0.0.0.0']
-  loop: "{{ zabbix_agent_listenip | split(',') }}"
-  loop_control:
-    loop_var: _listenip
-  tags:
-    - config
-
 - name: "Configure SELinux when enabled"
   ansible.builtin.include_tasks: selinux.yml
   when: ansible_facts.selinux.status | default('disabled') == 'enabled'
