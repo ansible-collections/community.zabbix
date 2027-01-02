@@ -1,0 +1,3 @@
+---
+bugfixes:
+  - zabbix_map - remove the backslash-newline line continuations that Graphviz inserts into long quoted strings, so long element and link labels are no longer broken with a stray ``\`` and line break (https://github.com/ansible-collections/community.zabbix/issues/1767).
